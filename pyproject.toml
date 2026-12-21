@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atomseek"
+version = "0.2.0"
+description = "Optical chemical structure recognition with Swin-CARBON"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "LicenseRef-AtomSeek-NC-SA-1.0"
+license-files = ["LICENSE"]
+authors = [{name = "AtomSeek contributors"}]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Scientific/Engineering :: Chemistry",
+]
+dependencies = [
+  "torch>=2.6,<3",
+  "transformers>=4.57,<5",
+  "safetensors>=0.5,<1",
+  "numpy>=1.26,<3",
+  "Pillow>=11,<13",
+  "scipy>=1.15,<2",
+  "rdkit>=2024.9,<2027",
+  "networkx>=3.4,<4",
+]
+
+[project.optional-dependencies]
+dev = ["build>=1.2", "ruff==0.17.8"]
+
+[project.scripts]
+atomseek = "atomseek.cli:main"
+
+[project.urls]
+Repository = "https://github.com/LHH90538/AtomSeek"
+Issues = "https://github.com/LHH90538/AtomSeek/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+atomseek = ["resources/*.json", "carbon_smiles/*.json"]
+swin_carbon = ["resources/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["F"]

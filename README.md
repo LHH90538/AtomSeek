@@ -1,0 +1,122 @@
+# AtomSeek
+
+**Optical chemical structure recognition with a shared Swin-CARBON training and inference stack.**
+
+AtomSeek converts a molecule drawing into a positioned molecular graph (Mol-JSON)
+and, when representable, SMILES. It combines a Swin image encoder, parallel node
+queries, direct character decoding, bond prediction, and repeat-group prediction.
+
+[中文说明](docs/README.zh-CN.md) · [Training](docs/training.md) ·
+[Inference](docs/inference.md) · [Data format](docs/data-format.md) · [License](LICENSE)
+
+## Capabilities
+
+- A single model implementation shared by training, fine-tuning, and inference.
+- Atom labels, normalized coordinates, 14 bond types, and repeat-group membership.
+- Conservative conversion of abbreviations, condensed groups, variables, and salts.
+- Graph-preserving redraw, generic Ar/Het rings, and adaptive schematic arc bonds.
+- E-SMILES and editable ChemDraw XML export for supported structures.
+- Distributed training, EMA checkpoints, deterministic sampling, and full-state resume.
+
+## Install
+
+Python 3.10 or newer is required. CUDA is recommended for production training;
+CPU inference and a small CPU training smoke test are supported.
+
+```bash
+git clone https://github.com/LHH90538/AtomSeek.git
+cd AtomSeek
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+pip install -e .
+atomseek --help
+```
+
+For CUDA, install the appropriate PyTorch build for your system before installing
+AtomSeek. No model or dataset is downloaded during installation.
+
+## Recognize a molecule
+
+Obtain an authorized checkpoint separately, then run:
+
+```bash
+atomseek predict molecule.png \
+  --weights weights/atomseek.safetensors \
+  --output prediction.json
+```
+
+The bundled defaults describe release **EMA 814004**: 384-pixel letterboxing,
+FP32 inference, 256 queries, and a 128-node capacity. Use `--device cpu` for CPU
+inference. For your own trained checkpoint, pass the generated inference config:
+
+```bash
+atomseek predict molecule.png --config runs/atomseek/inference.json \
+  --weights runs/atomseek/checkpoints/completed_step_0100000/ema.safetensors
+```
+
+Inputs should contain **one molecule**. Detecting and cropping multiple molecules
+from a page belongs to the host application. Weight access and exact compatibility
+are described in [Weights](docs/weights.md).
+
+## Train
+
+Create JSONL manifests for your own licensed data, prepare the index, and edit
+`configs/train.json` for your device, paths, batch size, and training duration:
+
+```bash
+atomseek prepare --train data/train.jsonl --valid data/valid.jsonl \
+  --output data/prepared
+atomseek train --config configs/train.json --dry-run
+atomseek train --config configs/train.json
+```
+
+[Training guide](docs/training.md) covers initialization, multiple GPUs, resume,
+and evaluation. [Data format](docs/data-format.md) explains graph coordinates,
+source sampling, and vocabulary compatibility.
+
+## Python API
+
+```python
+from PIL import Image
+from atomseek.inference import Predictor
+
+predictor = Predictor(weights="weights/atomseek.safetensors", device="cpu")
+result = predictor.predict(Image.open("molecule.png").convert("RGB"))
+print(result["carbon"])  # positioned graph
+print(result["smiles"])  # None when conversion is unsupported
+```
+
+The standalone SVG renderer is in [`browser/`](browser/README.md). It accepts the
+same Mol-JSON representation and does not use a reference image or reference graph.
+
+## Development
+
+```bash
+pip install -e '.[dev]'
+python -m unittest discover -s tests
+python -m build
+```
+
+Tests run without private datasets or released weights. They cover graph semantics,
+geometry, source sampling, conversion, dataset indexing, and an actual tiny CPU
+training/checkpoint/resume/inference pipeline. The tiny model verifies the pipeline,
+not recognition accuracy. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Limitations
+
+Predictions require review. A valid SMILES does not establish that a drawing was
+recognized correctly. Query bonds, symbolic repeats, and arc bonds may not have a
+standard molecular SMILES representation. Arc geometry is schematic because the
+graph format does not encode original curve controls. Source fonts and drawing
+styles not represented in Mol-JSON cannot be reconstructed exactly.
+
+## License
+
+Code is available under the **AtomSeek Non-Commercial Share-Alike License**:
+non-commercial use and modification are permitted; redistributed or publicly
+hosted modifications must provide corresponding source under the same license.
+Commercial use requires separate written permission. Read [LICENSE](LICENSE)
+for the exact terms.
+
+This is a source-available project, not an OSI-approved open source license.
+Weights, datasets, and third-party dependencies have separate terms.

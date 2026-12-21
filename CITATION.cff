@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use AtomSeek in research, cite this software repository and the version or commit used."
+title: AtomSeek
+type: software
+version: 0.2.0
+authors:
+  - name: LHH90538
+repository-code: "https://github.com/LHH90538/AtomSeek"
+url: "https://github.com/LHH90538/AtomSeek"
+license: LicenseRef-AtomSeek-NC-SA-1.0

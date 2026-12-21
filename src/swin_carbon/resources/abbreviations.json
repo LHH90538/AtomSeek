@@ -1,0 +1,3335 @@
+{
+  "version": "swin-carbon-abbreviations-1",
+  "default_external_degrees": [
+    1
+  ],
+  "notation": "* denotes the attachment atom outside the group; no * means a standalone component.",
+  "groups": [
+    {
+      "aliases": [
+        "1-Naph",
+        "1-Naphth",
+        "1-naphthyl"
+      ],
+      "smiles": "*c1cccc2ccccc12"
+    },
+    {
+      "aliases": [
+        "2,4-Cl2C6H3"
+      ],
+      "smiles": "*c1c(Cl)cc(Cl)cc1"
+    },
+    {
+      "aliases": [
+        "2-BrC6H4"
+      ],
+      "smiles": "*c1ccccc1Br"
+    },
+    {
+      "aliases": [
+        "2-ClC6H4"
+      ],
+      "smiles": "*c1ccccc1Cl"
+    },
+    {
+      "aliases": [
+        "2-furyl"
+      ],
+      "smiles": "*c1ccco1"
+    },
+    {
+      "aliases": [
+        "2-MeC6H4",
+        "o-MeC6H4"
+      ],
+      "smiles": "*c1ccccc1C"
+    },
+    {
+      "aliases": [
+        "2-MeOC6H4",
+        "C6H4OMe-2"
+      ],
+      "smiles": "*c1ccccc1OC"
+    },
+    {
+      "aliases": [
+        "2-Naph",
+        "2-naphthyl"
+      ],
+      "smiles": "*c1ccc2ccccc2c1"
+    },
+    {
+      "aliases": [
+        "2-Pym"
+      ],
+      "smiles": "*c1ncccn1"
+    },
+    {
+      "aliases": [
+        "2-pyridyl",
+        "2-py"
+      ],
+      "smiles": "*c1ccccn1"
+    },
+    {
+      "aliases": [
+        "2-thienyl"
+      ],
+      "smiles": "*c1cccs1"
+    },
+    {
+      "aliases": [
+        "3,4-Cl2C6H3"
+      ],
+      "smiles": "*c1cc(Cl)c(Cl)cc1"
+    },
+    {
+      "aliases": [
+        "3,5-(CF3)2C6H3",
+        "3,5-[CF3]2C6H3"
+      ],
+      "smiles": "*c1cc(C(F)(F)F)cc(C(F)(F)F)c1"
+    },
+    {
+      "aliases": [
+        "3-BrC6H4"
+      ],
+      "smiles": "*c1cccc(Br)c1"
+    },
+    {
+      "aliases": [
+        "3-CO2MeC6H4"
+      ],
+      "smiles": "*c1cccc(C(=O)OC)c1"
+    },
+    {
+      "aliases": [
+        "3-furyl"
+      ],
+      "smiles": "*c1ccoc1"
+    },
+    {
+      "aliases": [
+        "3-MeC6H4",
+        "m-MeC6H4"
+      ],
+      "smiles": "*c1cccc(C)c1"
+    },
+    {
+      "aliases": [
+        "3-OMeC6H4"
+      ],
+      "smiles": "*c1cccc(OC)c1"
+    },
+    {
+      "aliases": [
+        "3-pyridyl"
+      ],
+      "smiles": "*c1cccnc1"
+    },
+    {
+      "aliases": [
+        "3-thienyl"
+      ],
+      "smiles": "*c1ccsc1"
+    },
+    {
+      "aliases": [
+        "4-BrC6H4",
+        "p-BrC6H4",
+        "p-BrPh"
+      ],
+      "smiles": "*c1ccc(Br)cc1"
+    },
+    {
+      "aliases": [
+        "4-CF3C6H4",
+        "p-CF3C6H4"
+      ],
+      "smiles": "*c1ccc(C(F)(F)F)cc1"
+    },
+    {
+      "aliases": [
+        "4-ClC6H4",
+        "C6H4Cl-4",
+        "p-ClC6H4",
+        "C6H4p-Cl"
+      ],
+      "smiles": "*c1ccc(Cl)cc1"
+    },
+    {
+      "aliases": [
+        "4-CO2MeC6H4"
+      ],
+      "smiles": "*c1ccc(C(=O)OC)cc1"
+    },
+    {
+      "aliases": [
+        "4-FC6H4",
+        "pF-Ph",
+        "p-FC6H4"
+      ],
+      "smiles": "*c1ccc(F)cc1"
+    },
+    {
+      "aliases": [
+        "4-NO2C6H4",
+        "PNP",
+        "p-NO2C6H4",
+        "4-NO2Ph"
+      ],
+      "smiles": "*c1ccc([N+](=O)[O-])cc1"
+    },
+    {
+      "aliases": [
+        "4-pyridyl",
+        "4Py"
+      ],
+      "smiles": "*c1ccncc1"
+    },
+    {
+      "aliases": [
+        "Ac",
+        "COMe",
+        "COCH3",
+        "MeCO",
+        "CH3CO"
+      ],
+      "smiles": "*C(=O)C"
+    },
+    {
+      "aliases": [
+        "Acm"
+      ],
+      "smiles": "*CNC(=O)C"
+    },
+    {
+      "aliases": [
+        "Ad",
+        "1-adamantyl"
+      ],
+      "smiles": "*C12CC3CC(CC(C3)C1)C2"
+    },
+    {
+      "aliases": [
+        "Alloc",
+        "CO2All"
+      ],
+      "smiles": "*C(=O)OCC=C"
+    },
+    {
+      "aliases": [
+        "Allyl",
+        "All"
+      ],
+      "smiles": "*CC=C"
+    },
+    {
+      "aliases": [
+        "B(OH)2",
+        "(HO)2B"
+      ],
+      "smiles": "*B(O)O"
+    },
+    {
+      "aliases": [
+        "Bcat",
+        "B(cat)"
+      ],
+      "smiles": "*B1Oc2ccccc2O1"
+    },
+    {
+      "aliases": [
+        "Bdan"
+      ],
+      "smiles": "*B1Nc2cccc3cccc(N1)c23"
+    },
+    {
+      "aliases": [
+        "BF3Cs"
+      ],
+      "smiles": "*[B-](F)(F)F.[Cs+]"
+    },
+    {
+      "aliases": [
+        "BF3K",
+        "KF3B"
+      ],
+      "smiles": "*[B-](F)(F)F.[K+]"
+    },
+    {
+      "aliases": [
+        "BF4-"
+      ],
+      "smiles": "F[B-](F)(F)F",
+      "external_degrees": [
+        0
+      ]
+    },
+    {
+      "aliases": [
+        "BMIDA"
+      ],
+      "smiles": "*[B-]12OC(=O)C[N+]1(C)CC(=O)O2"
+    },
+    {
+      "aliases": [
+        "Bn",
+        "CH2Ph",
+        "PhCH2"
+      ],
+      "smiles": "*Cc1ccccc1"
+    },
+    {
+      "aliases": [
+        "Boc",
+        "CO2tBu",
+        "COOtBu",
+        "COOt-Bu",
+        "CO2t-Bu",
+        "tBuO2C",
+        "tBuOOC",
+        "t-BuO2C",
+        "t-BuOOC",
+        "BOC",
+        "boc"
+      ],
+      "smiles": "*C(=O)OC(C)(C)C"
+    },
+    {
+      "aliases": [
+        "BOM",
+        "CH2OBn"
+      ],
+      "smiles": "*COCc1ccccc1"
+    },
+    {
+      "aliases": [
+        "Bpin",
+        "BPin",
+        "B(pin)",
+        "B(Pin)",
+        "pinB",
+        "PinB",
+        "(pin)B"
+      ],
+      "smiles": "*B1OC(C)(C)C(C)(C)O1"
+    },
+    {
+      "aliases": [
+        "Bu",
+        "nBu",
+        "n-Bu",
+        "nC4H9"
+      ],
+      "smiles": "*CCCC"
+    },
+    {
+      "aliases": [
+        "Bu4N+",
+        "TBA+",
+        "nBu4N+"
+      ],
+      "smiles": "CCCC[N+](CCCC)(CCCC)CCCC",
+      "external_degrees": [
+        0
+      ]
+    },
+    {
+      "aliases": [
+        "Bz",
+        "COPh"
+      ],
+      "smiles": "*C(=O)c1ccccc1"
+    },
+    {
+      "aliases": [
+        "C(O)Et"
+      ],
+      "smiles": "*C(=O)CC"
+    },
+    {
+      "aliases": [
+        "C(O)NMe2",
+        "CONMe2"
+      ],
+      "smiles": "*C(=O)N(C)C"
+    },
+    {
+      "aliases": [
+        "C2F5",
+        "F5C2"
+      ],
+      "smiles": "*C(F)(F)C(F)(F)F"
+    },
+    {
+      "aliases": [
+        "C6F5"
+      ],
+      "smiles": "*c1c(F)c(F)c(F)c(F)c1F"
+    },
+    {
+      "aliases": [
+        "Cbm",
+        "CONH2",
+        "C(O)NH2",
+        "H2NOC"
+      ],
+      "smiles": "*C(=O)N"
+    },
+    {
+      "aliases": [
+        "CBr3",
+        "Br3C"
+      ],
+      "smiles": "*C(Br)(Br)Br"
+    },
+    {
+      "aliases": [
+        "cBu",
+        "c-Bu",
+        "c-C4H7"
+      ],
+      "smiles": "*C1CCC1"
+    },
+    {
+      "aliases": [
+        "Cbz",
+        "CO2Bn",
+        "COOBn",
+        "BnO2C",
+        "BnOOC"
+      ],
+      "smiles": "*C(=O)OCc1ccccc1"
+    },
+    {
+      "aliases": [
+        "CCl3",
+        "Cl3C"
+      ],
+      "smiles": "*C(Cl)(Cl)Cl"
+    },
+    {
+      "aliases": [
+        "CD3",
+        "D3C"
+      ],
+      "smiles": "*C([2H])([2H])[2H]"
+    },
+    {
+      "aliases": [
+        "CF2H",
+        "HF2C",
+        "CHF2",
+        "F2HC"
+      ],
+      "smiles": "*C(F)F"
+    },
+    {
+      "aliases": [
+        "CF3",
+        "F3C"
+      ],
+      "smiles": "*C(F)(F)F"
+    },
+    {
+      "aliases": [
+        "CF3SO2Na"
+      ],
+      "smiles": "[O-]S(=O)C(F)(F)F.[Na+]",
+      "external_degrees": [
+        0
+      ]
+    },
+    {
+      "aliases": [
+        "CH2CF3",
+        "CF3CH2"
+      ],
+      "smiles": "*CC(F)(F)F"
+    },
+    {
+      "aliases": [
+        "CH2Cl",
+        "ClCH2"
+      ],
+      "smiles": "*CCl"
+    },
+    {
+      "aliases": [
+        "CH2CN",
+        "NCCH2"
+      ],
+      "smiles": "*CC#N"
+    },
+    {
+      "aliases": [
+        "CH2CO2H",
+        "HO2CCH2"
+      ],
+      "smiles": "*CC(=O)O"
+    },
+    {
+      "aliases": [
+        "CH2D",
+        "DH2C"
+      ],
+      "smiles": "*C[2H]"
+    },
+    {
+      "aliases": [
+        "CH2F",
+        "FCH2"
+      ],
+      "smiles": "*CF"
+    },
+    {
+      "aliases": [
+        "CH2OH",
+        "HOCH2",
+        "HOH2C"
+      ],
+      "smiles": "*CO"
+    },
+    {
+      "aliases": [
+        "CH3"
+      ],
+      "smiles": "*[CH3]"
+    },
+    {
+      "aliases": [
+        "CHCl2",
+        "Cl2CH"
+      ],
+      "smiles": "*C(Cl)Cl"
+    },
+    {
+      "aliases": [
+        "CHD2",
+        "D2HC"
+      ],
+      "smiles": "*C([2H])[2H]"
+    },
+    {
+      "aliases": [
+        "CHO",
+        "OHC"
+      ],
+      "smiles": "*C=O"
+    },
+    {
+      "aliases": [
+        "CHPh2",
+        "CH(Ph)2",
+        "Dpm"
+      ],
+      "smiles": "*C(c1ccccc1)c1ccccc1"
+    },
+    {
+      "aliases": [
+        "ClO4-"
+      ],
+      "smiles": "[O-][Cl](=O)(=O)=O",
+      "external_degrees": [
+        0
+      ]
+    },
+    {
+      "aliases": [
+        "CN",
+        "NC"
+      ],
+      "smiles": "*C#N"
+    },
+    {
+      "aliases": [
+        "CO"
+      ],
+      "smiles": "*C=O",
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "CO2CH2CF3"
+      ],
+      "smiles": "*C(=O)OCC(F)(F)F"
+    },
+    {
+      "aliases": [
+        "CO2Et",
+        "COOEt",
+        "EtO2C",
+        "EtOOC",
+        "H3CH2O2C"
+      ],
+      "smiles": "*C(=O)OCC"
+    },
+    {
+      "aliases": [
+        "CO2H",
+        "HO2C",
+        "COOH",
+        "HOOC"
+      ],
+      "smiles": "*C(=O)O"
+    },
+    {
+      "aliases": [
+        "CO2iPr",
+        "COOiPr",
+        "iPrO2C"
+      ],
+      "smiles": "*C(=O)OC(C)C"
+    },
+    {
+      "aliases": [
+        "CO2Me",
+        "MeO2C",
+        "COOMe",
+        "COOCH3",
+        "CO2CH3",
+        "MeOOC",
+        "H3CO2C"
+      ],
+      "smiles": "*C(=O)OC"
+    },
+    {
+      "aliases": [
+        "CO2nBu",
+        "COOnBu",
+        "nBuO2C"
+      ],
+      "smiles": "*C(=O)OCCCC"
+    },
+    {
+      "aliases": [
+        "CO2Ph",
+        "COOPh",
+        "PhO2C"
+      ],
+      "smiles": "*C(=O)Oc1ccccc1"
+    },
+    {
+      "aliases": [
+        "COBr",
+        "BrCO"
+      ],
+      "smiles": "*C(=O)Br"
+    },
+    {
+      "aliases": [
+        "COCl",
+        "ClCO"
+      ],
+      "smiles": "*C(=O)Cl"
+    },
+    {
+      "aliases": [
+        "CONEt2"
+      ],
+      "smiles": "*C(=O)N(CC)CC"
+    },
+    {
+      "aliases": [
+        "CONHEt"
+      ],
+      "smiles": "*C(=O)NCC"
+    },
+    {
+      "aliases": [
+        "CONHMe"
+      ],
+      "smiles": "*C(=O)NC"
+    },
+    {
+      "aliases": [
+        "COO-",
+        "CO2-"
+      ],
+      "smiles": "*C(=O)[O-]"
+    },
+    {
+      "aliases": [
+        "COOK",
+        "CO2K"
+      ],
+      "smiles": "*C(=O)[O-].[K+]"
+    },
+    {
+      "aliases": [
+        "COOLi",
+        "CO2Li"
+      ],
+      "smiles": "*C(=O)[O-].[Li+]"
+    },
+    {
+      "aliases": [
+        "COONa",
+        "CO2Na",
+        "NaOOC",
+        "NaO2C"
+      ],
+      "smiles": "*C(=O)[O-].[Na+]"
+    },
+    {
+      "aliases": [
+        "cPent",
+        "cPen",
+        "c-C5H9",
+        "c-pentyl"
+      ],
+      "smiles": "*C1CCCC1"
+    },
+    {
+      "aliases": [
+        "cPr",
+        "c-Pr",
+        "c-C3H5",
+        "cyclopropyl"
+      ],
+      "smiles": "*C1CC1"
+    },
+    {
+      "aliases": [
+        "Cy",
+        "c-C6H11",
+        "c-Hex"
+      ],
+      "smiles": "*C1CCCCC1"
+    },
+    {
+      "aliases": [
+        "Cy3P+"
+      ],
+      "smiles": "*[P+](C1CCCCC1)(C1CCCCC1)C1CCCCC1"
+    },
+    {
+      "aliases": [
+        "Dipp",
+        "DIPP"
+      ],
+      "smiles": "*c1c(C(C)C)cccc1C(C)C"
+    },
+    {
+      "aliases": [
+        "DMT",
+        "DMTr"
+      ],
+      "smiles": "*C(c1ccccc1)(c1ccc(OC)cc1)c1ccc(OC)cc1"
+    },
+    {
+      "aliases": [
+        "EOM"
+      ],
+      "smiles": "*COCC"
+    },
+    {
+      "aliases": [
+        "Et",
+        "C2H5",
+        "H5C2",
+        "CH2CH3",
+        "H3CH2C"
+      ],
+      "smiles": "*CC"
+    },
+    {
+      "aliases": [
+        "Et3NH+"
+      ],
+      "smiles": "CC[NH+](CC)CC",
+      "external_degrees": [
+        0
+      ]
+    },
+    {
+      "aliases": [
+        "Fmoc"
+      ],
+      "smiles": "*C(=O)OCC1c2ccccc2-c2ccccc21"
+    },
+    {
+      "aliases": [
+        "GeEt3"
+      ],
+      "smiles": "*[Ge](CC)(CC)CC"
+    },
+    {
+      "aliases": [
+        "H2O"
+      ],
+      "smiles": "[OH2]",
+      "external_degrees": [
+        0
+      ]
+    },
+    {
+      "aliases": [
+        "HBr"
+      ],
+      "smiles": "Br",
+      "external_degrees": [
+        0
+      ]
+    },
+    {
+      "aliases": [
+        "HCl"
+      ],
+      "smiles": "Cl",
+      "external_degrees": [
+        0
+      ]
+    },
+    {
+      "aliases": [
+        "HO2S"
+      ],
+      "smiles": "*S(=O)O"
+    },
+    {
+      "aliases": [
+        "HSO4-"
+      ],
+      "smiles": "OS(=O)(=O)[O-]",
+      "external_degrees": [
+        0
+      ]
+    },
+    {
+      "aliases": [
+        "iBu",
+        "i-Bu"
+      ],
+      "smiles": "*CC(C)C"
+    },
+    {
+      "aliases": [
+        "iNoc"
+      ],
+      "smiles": "*C(=O)OCc1ccncc1"
+    },
+    {
+      "aliases": [
+        "iPr",
+        "i-Pr"
+      ],
+      "smiles": "*C(C)C"
+    },
+    {
+      "aliases": [
+        "iPrO",
+        "i-PrO",
+        "OiPr"
+      ],
+      "smiles": "*OC(C)C"
+    },
+    {
+      "aliases": [
+        "Lev"
+      ],
+      "smiles": "*C(=O)CCC(=O)C"
+    },
+    {
+      "aliases": [
+        "m-ClC6H4"
+      ],
+      "smiles": "*c1cccc(Cl)c1"
+    },
+    {
+      "aliases": [
+        "Me"
+      ],
+      "smiles": "*C"
+    },
+    {
+      "aliases": [
+        "MEM"
+      ],
+      "smiles": "*COCCOC"
+    },
+    {
+      "aliases": [
+        "MeO2CO",
+        "OCO2Me"
+      ],
+      "smiles": "*OC(=O)OC"
+    },
+    {
+      "aliases": [
+        "Mes"
+      ],
+      "smiles": "*c1c(C)cc(C)cc1C"
+    },
+    {
+      "aliases": [
+        "MgBr",
+        "BrMg"
+      ],
+      "smiles": "*[Mg]Br"
+    },
+    {
+      "aliases": [
+        "MgCl",
+        "ClMg"
+      ],
+      "smiles": "*[Mg]Cl"
+    },
+    {
+      "aliases": [
+        "MOM",
+        "CH2OMe",
+        "MeOCH2"
+      ],
+      "smiles": "*COC"
+    },
+    {
+      "aliases": [
+        "Ms",
+        "SO2Me",
+        "MeO2S",
+        "H3CO2S"
+      ],
+      "smiles": "*S(=O)(=O)C"
+    },
+    {
+      "aliases": [
+        "Mts"
+      ],
+      "smiles": "*S(=O)(=O)c1c(C)cc(C)cc1C"
+    },
+    {
+      "aliases": [
+        "N(Boc)2",
+        "Boc2N"
+      ],
+      "smiles": "*N(C(=O)OC(C)(C)C)C(=O)OC(C)(C)C"
+    },
+    {
+      "aliases": [
+        "N(iPr)2",
+        "iPr2N",
+        "i-Pr2N",
+        "NiPr2"
+      ],
+      "smiles": "*N(C(C)C)C(C)C"
+    },
+    {
+      "aliases": [
+        "N2"
+      ],
+      "smiles": "*=[N+]=[N-]",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "N2+"
+      ],
+      "smiles": "*[N+]#N"
+    },
+    {
+      "aliases": [
+        "N3"
+      ],
+      "smiles": "*N=[N+]=[N-]"
+    },
+    {
+      "aliases": [
+        "NBn",
+        "BnN"
+      ],
+      "smiles": "*NCc1ccccc1",
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "NBn2",
+        "Bn2N",
+        "N(Bn)2"
+      ],
+      "smiles": "*N(Cc1ccccc1)Cc1ccccc1"
+    },
+    {
+      "aliases": [
+        "NBoc",
+        "BocN"
+      ],
+      "smiles": "*NC(=O)OC(C)(C)C",
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "nC5H11",
+        "n-Pent",
+        "nPent",
+        "n-Pentyl",
+        "n-C5H11",
+        "n-pent"
+      ],
+      "smiles": "*CCCCC"
+    },
+    {
+      "aliases": [
+        "NCbz",
+        "CbzN"
+      ],
+      "smiles": "*NC(=O)OCc1ccccc1",
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "NCF3",
+        "F3CN"
+      ],
+      "smiles": "*NC(F)(F)F",
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "NCO"
+      ],
+      "smiles": "*N=C=O"
+    },
+    {
+      "aliases": [
+        "NCS"
+      ],
+      "smiles": "*N=C=S"
+    },
+    {
+      "aliases": [
+        "NCy",
+        "CyN"
+      ],
+      "smiles": "*NC1CCCCC1",
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "nDec",
+        "n-Dec",
+        "n-C10H21"
+      ],
+      "smiles": "*CCCCCCCCCC"
+    },
+    {
+      "aliases": [
+        "nDodec",
+        "n-C12H25",
+        "nC12H25"
+      ],
+      "smiles": "*CCCCCCCCCCCC"
+    },
+    {
+      "aliases": [
+        "NEt",
+        "EtN"
+      ],
+      "smiles": "*NCC",
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "NEt2",
+        "Et2N"
+      ],
+      "smiles": "*N(CC)CC"
+    },
+    {
+      "aliases": [
+        "NFmoc",
+        "FmocN"
+      ],
+      "smiles": "*NC(=O)OCC1c2ccccc2-c2ccccc21",
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "NH2"
+      ],
+      "smiles": "*[NH2]"
+    },
+    {
+      "aliases": [
+        "NHAc",
+        "AcNH",
+        "NHCOCH3",
+        "AcHN"
+      ],
+      "smiles": "*NC(=O)C"
+    },
+    {
+      "aliases": [
+        "NHAlloc",
+        "AllocNH"
+      ],
+      "smiles": "*NC(=O)OCC=C"
+    },
+    {
+      "aliases": [
+        "NHBn",
+        "BnNH"
+      ],
+      "smiles": "*NCC1=CC=CC=C1"
+    },
+    {
+      "aliases": [
+        "NHBoc",
+        "BocNH",
+        "BocHN"
+      ],
+      "smiles": "*NC(=O)OC(C)(C)C"
+    },
+    {
+      "aliases": [
+        "NHBz",
+        "BzNH",
+        "BzHN"
+      ],
+      "smiles": "*NC(=O)c1ccccc1"
+    },
+    {
+      "aliases": [
+        "NHCbz",
+        "CbzNH",
+        "CbzHN"
+      ],
+      "smiles": "*NC(=O)OCc1ccccc1"
+    },
+    {
+      "aliases": [
+        "NHCHO"
+      ],
+      "smiles": "*NC=O"
+    },
+    {
+      "aliases": [
+        "NHCO2Et",
+        "EtO2CHN"
+      ],
+      "smiles": "*NC(=O)OCC"
+    },
+    {
+      "aliases": [
+        "NHCO2Me"
+      ],
+      "smiles": "*NC(=O)OC"
+    },
+    {
+      "aliases": [
+        "NHCOtBu"
+      ],
+      "smiles": "*NC(=O)C(C)(C)C"
+    },
+    {
+      "aliases": [
+        "NHCy",
+        "CyNH"
+      ],
+      "smiles": "*NC1CCCCC1"
+    },
+    {
+      "aliases": [
+        "nHept",
+        "n-Hept",
+        "n-C7H15"
+      ],
+      "smiles": "*CCCCCCC"
+    },
+    {
+      "aliases": [
+        "NHEt",
+        "EtNH",
+        "EtHN"
+      ],
+      "smiles": "*NCC"
+    },
+    {
+      "aliases": [
+        "nHex",
+        "n-Hex",
+        "n-C6H13",
+        "nC6H13",
+        "nhexyl",
+        "nhex",
+        "n-hexyl",
+        "n-hex"
+      ],
+      "smiles": "*CCCCCC"
+    },
+    {
+      "aliases": [
+        "NHFmoc",
+        "FmocNH",
+        "FmocHN"
+      ],
+      "smiles": "*NC(=O)OCC1c2ccccc2-c2ccccc21"
+    },
+    {
+      "aliases": [
+        "NHiPr",
+        "iPrNH"
+      ],
+      "smiles": "*NC(C)C"
+    },
+    {
+      "aliases": [
+        "NHMe",
+        "MeNH",
+        "NHCH3",
+        "MeHN",
+        "H3CHN"
+      ],
+      "smiles": "*NC"
+    },
+    {
+      "aliases": [
+        "NHnBu",
+        "nBuNH"
+      ],
+      "smiles": "*NCCCC"
+    },
+    {
+      "aliases": [
+        "NHNH2",
+        "H2NNH"
+      ],
+      "smiles": "*NN"
+    },
+    {
+      "aliases": [
+        "NHOH",
+        "HOHN"
+      ],
+      "smiles": "*NO"
+    },
+    {
+      "aliases": [
+        "NHOMe"
+      ],
+      "smiles": "*NOC"
+    },
+    {
+      "aliases": [
+        "NHP(O)Ph2",
+        "NHP(=O)Ph2"
+      ],
+      "smiles": "*NP(=O)(c1ccccc1)c1ccccc1"
+    },
+    {
+      "aliases": [
+        "NHPh",
+        "PhNH",
+        "PhHN"
+      ],
+      "smiles": "*Nc1ccccc1"
+    },
+    {
+      "aliases": [
+        "NHPMP",
+        "PMPNH"
+      ],
+      "smiles": "*Nc1ccc(OC)cc1"
+    },
+    {
+      "aliases": [
+        "NHSO2Ph",
+        "PhSO2NH"
+      ],
+      "smiles": "*NS(=O)(=O)c1ccccc1"
+    },
+    {
+      "aliases": [
+        "NHtBu",
+        "tBuNH"
+      ],
+      "smiles": "*NC(C)(C)C"
+    },
+    {
+      "aliases": [
+        "NHTroc",
+        "TrocNH"
+      ],
+      "smiles": "*NC(=O)OCC(Cl)(Cl)Cl"
+    },
+    {
+      "aliases": [
+        "NHTs",
+        "TsHN",
+        "TsNH"
+      ],
+      "smiles": "*NS(=O)(=O)c1ccc(C)cc1"
+    },
+    {
+      "aliases": [
+        "NMe",
+        "MeN",
+        "NCH3",
+        "CH3N"
+      ],
+      "smiles": "*NC",
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "NMe2",
+        "Me2N",
+        "N(CH3)2",
+        "N(Me)2"
+      ],
+      "smiles": "*N(C)C"
+    },
+    {
+      "aliases": [
+        "NMe2+"
+      ],
+      "smiles": "*[N+](C)C",
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "NMe3+"
+      ],
+      "smiles": "*[N+](C)(C)C"
+    },
+    {
+      "aliases": [
+        "NNH2",
+        "H2NN"
+      ],
+      "smiles": "*NN",
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "NNHBn",
+        "BnHNN"
+      ],
+      "smiles": "*NNCc1ccccc1",
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "NNHBoc",
+        "BocHNN"
+      ],
+      "smiles": "*NNC(=O)OC(C)(C)C",
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "NNHCbz",
+        "CbzHNN"
+      ],
+      "smiles": "*NNC(=O)OCc1ccccc1",
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "NNHMe",
+        "MeHNN"
+      ],
+      "smiles": "*NNC",
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "NNHPh",
+        "PhHNN"
+      ],
+      "smiles": "*NNc1ccccc1",
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "NNHTs",
+        "TsHNN"
+      ],
+      "smiles": "*NNS(=O)(=O)c1ccc(C)cc1",
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "NNMe2",
+        "Me2NN"
+      ],
+      "smiles": "*NN(C)C",
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "NO",
+        "ON"
+      ],
+      "smiles": "*N=O"
+    },
+    {
+      "aliases": [
+        "NO2",
+        "O2N"
+      ],
+      "smiles": "*[N+](=O)[O-]"
+    },
+    {
+      "aliases": [
+        "NOBn",
+        "BnON"
+      ],
+      "smiles": "*NOCc1ccccc1",
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "nOct",
+        "n-Oct",
+        "n-C8H17",
+        "n-octyl"
+      ],
+      "smiles": "*CCCCCCCC"
+    },
+    {
+      "aliases": [
+        "NOEt",
+        "EtON"
+      ],
+      "smiles": "*NOCC",
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "NOH",
+        "HON"
+      ],
+      "smiles": "*NO",
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "NOMe",
+        "MeON"
+      ],
+      "smiles": "*NOC",
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "NPh",
+        "PhN"
+      ],
+      "smiles": "*Nc1ccccc1",
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "NPh2",
+        "Ph2N"
+      ],
+      "smiles": "*N(c1ccccc1)c1ccccc1"
+    },
+    {
+      "aliases": [
+        "NPhth",
+        "PhthN"
+      ],
+      "smiles": "*N1C(=O)c2ccccc2C1=O"
+    },
+    {
+      "aliases": [
+        "NPMP",
+        "PMPN"
+      ],
+      "smiles": "*Nc1ccc(OC)cc1",
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "NtBu",
+        "tBuN",
+        "Nt-Bu",
+        "t-BuN"
+      ],
+      "smiles": "*NC(C)(C)C",
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "o-Ns",
+        "2-Ns"
+      ],
+      "smiles": "*S(=O)(=O)c1ccccc1[N+](=O)[O-]"
+    },
+    {
+      "aliases": [
+        "OAc",
+        "OCOCH3",
+        "AcO"
+      ],
+      "smiles": "*OC(=O)C"
+    },
+    {
+      "aliases": [
+        "OAc-"
+      ],
+      "smiles": "[O-]C(=O)C",
+      "external_degrees": [
+        0
+      ]
+    },
+    {
+      "aliases": [
+        "OAll"
+      ],
+      "smiles": "*OCC=C"
+    },
+    {
+      "aliases": [
+        "OAlloc"
+      ],
+      "smiles": "*OC(=O)OCC=C"
+    },
+    {
+      "aliases": [
+        "OBn",
+        "BnO",
+        "OCH2Ph"
+      ],
+      "smiles": "*OCc1ccccc1"
+    },
+    {
+      "aliases": [
+        "OBoc",
+        "BocO"
+      ],
+      "smiles": "*OC(=O)OC(C)(C)C"
+    },
+    {
+      "aliases": [
+        "OBu",
+        "OnBu",
+        "On-Bu",
+        "nBuO",
+        "n-BuO"
+      ],
+      "smiles": "*OCCCC"
+    },
+    {
+      "aliases": [
+        "OBz",
+        "BzO",
+        "OCOPh"
+      ],
+      "smiles": "*OC(=O)c1ccccc1"
+    },
+    {
+      "aliases": [
+        "OC6Cl5"
+      ],
+      "smiles": "*Oc1c(Cl)c(Cl)c(Cl)c(Cl)c1Cl"
+    },
+    {
+      "aliases": [
+        "OCbz",
+        "CbzO"
+      ],
+      "smiles": "*OC(=O)OCc1ccccc1"
+    },
+    {
+      "aliases": [
+        "OCF2H",
+        "OCHF2"
+      ],
+      "smiles": "*OC(F)F"
+    },
+    {
+      "aliases": [
+        "OCF3",
+        "F3CO",
+        "CF3O"
+      ],
+      "smiles": "*OC(F)(F)F"
+    },
+    {
+      "aliases": [
+        "OCH2CF3",
+        "OCCF3"
+      ],
+      "smiles": "*OCC(F)(F)F"
+    },
+    {
+      "aliases": [
+        "OCHO"
+      ],
+      "smiles": "*OC=O"
+    },
+    {
+      "aliases": [
+        "OCy"
+      ],
+      "smiles": "*OC1CCCCC1"
+    },
+    {
+      "aliases": [
+        "ODMT",
+        "ODMTr"
+      ],
+      "smiles": "*OC(c1ccccc1)(c1ccc(OC)cc1)c1ccc(OC)cc1"
+    },
+    {
+      "aliases": [
+        "OEOM"
+      ],
+      "smiles": "*OCOCC"
+    },
+    {
+      "aliases": [
+        "OEt",
+        "EtO",
+        "OC2H5"
+      ],
+      "smiles": "*OCC"
+    },
+    {
+      "aliases": [
+        "OiBu",
+        "iBuO"
+      ],
+      "smiles": "*OCC(C)C"
+    },
+    {
+      "aliases": [
+        "OK",
+        "KO"
+      ],
+      "smiles": "*[O-].[K+]"
+    },
+    {
+      "aliases": [
+        "OLev",
+        "LevO"
+      ],
+      "smiles": "*OC(=O)CCC(=O)C"
+    },
+    {
+      "aliases": [
+        "OLi",
+        "LiO"
+      ],
+      "smiles": "*[O-].[Li+]"
+    },
+    {
+      "aliases": [
+        "OMe",
+        "MeO",
+        "OCH3",
+        "H3CO",
+        "CH3O"
+      ],
+      "smiles": "*OC"
+    },
+    {
+      "aliases": [
+        "OMEM",
+        "MEMO"
+      ],
+      "smiles": "*OCOCCOC"
+    },
+    {
+      "aliases": [
+        "OMOM",
+        "MOMO",
+        "MeOCH2O"
+      ],
+      "smiles": "*OCOC"
+    },
+    {
+      "aliases": [
+        "OMs",
+        "MsO",
+        "OSO2Me"
+      ],
+      "smiles": "*OS(=O)(=O)C"
+    },
+    {
+      "aliases": [
+        "OMs-",
+        "MsO-"
+      ],
+      "smiles": "[O-]S(=O)(=O)C",
+      "external_degrees": [
+        0
+      ]
+    },
+    {
+      "aliases": [
+        "ONa",
+        "NaO"
+      ],
+      "smiles": "*[O-].[Na+]"
+    },
+    {
+      "aliases": [
+        "ONf"
+      ],
+      "smiles": "*OS(=O)(=O)C(F)(F)C(F)(F)C(F)(F)C(F)(F)F"
+    },
+    {
+      "aliases": [
+        "ONO2"
+      ],
+      "smiles": "*O[N+](=O)[O-]"
+    },
+    {
+      "aliases": [
+        "OPh",
+        "PhO"
+      ],
+      "smiles": "*Oc1ccccc1"
+    },
+    {
+      "aliases": [
+        "OPMB",
+        "PMBO"
+      ],
+      "smiles": "*OCc1ccc(OC)cc1"
+    },
+    {
+      "aliases": [
+        "OPMP"
+      ],
+      "smiles": "*Oc1ccc(OC)cc1"
+    },
+    {
+      "aliases": [
+        "OPO(OEt)2"
+      ],
+      "smiles": "*OP(=O)(OCC)OCC"
+    },
+    {
+      "aliases": [
+        "OPO(OMe)2"
+      ],
+      "smiles": "*OP(=O)(OC)OC"
+    },
+    {
+      "aliases": [
+        "OPOM"
+      ],
+      "smiles": "*OCOC(=O)C(C)(C)C"
+    },
+    {
+      "aliases": [
+        "OSEM",
+        "SEMO"
+      ],
+      "smiles": "*OCOCC[Si](C)(C)C"
+    },
+    {
+      "aliases": [
+        "OTBBn"
+      ],
+      "smiles": "*OCc1ccc(C(C)(C)C)cc1"
+    },
+    {
+      "aliases": [
+        "OTBS",
+        "OTBDMS",
+        "TBSO",
+        "TBDMSO"
+      ],
+      "smiles": "*O[Si](C)(C)C(C)(C)C"
+    },
+    {
+      "aliases": [
+        "OtBu",
+        "tBuO",
+        "t-BuO",
+        "Ot-Bu"
+      ],
+      "smiles": "*OC(C)(C)C"
+    },
+    {
+      "aliases": [
+        "OTCE"
+      ],
+      "smiles": "*OCC(Cl)(Cl)Cl"
+    },
+    {
+      "aliases": [
+        "OTES",
+        "TESO",
+        "OSiEt3",
+        "Et3SiO"
+      ],
+      "smiles": "*O[Si](CC)(CC)CC"
+    },
+    {
+      "aliases": [
+        "OTf",
+        "TfO"
+      ],
+      "smiles": "*OS(=O)(=O)C(F)(F)F"
+    },
+    {
+      "aliases": [
+        "OTf-",
+        "TfO-",
+        "SO3CF3-"
+      ],
+      "smiles": "[O-]S(=O)(=O)C(F)(F)F",
+      "external_degrees": [
+        0
+      ]
+    },
+    {
+      "aliases": [
+        "OTHP"
+      ],
+      "smiles": "*OC1OCCCC1"
+    },
+    {
+      "aliases": [
+        "OTIPS",
+        "TIPSO"
+      ],
+      "smiles": "*O[Si](C(C)C)(C(C)C)C(C)C"
+    },
+    {
+      "aliases": [
+        "OTMS",
+        "Me3SiO",
+        "TMSO",
+        "OSiMe3"
+      ],
+      "smiles": "*O[Si](C)(C)C"
+    },
+    {
+      "aliases": [
+        "OTr",
+        "TrO",
+        "OTrt"
+      ],
+      "smiles": "*OC(c1ccccc1)(c1ccccc1)c1ccccc1"
+    },
+    {
+      "aliases": [
+        "OTroc",
+        "TrocO"
+      ],
+      "smiles": "*OC(=O)OCC(Cl)(Cl)Cl"
+    },
+    {
+      "aliases": [
+        "OTs",
+        "TsO",
+        "OTos",
+        "TosO"
+      ],
+      "smiles": "*OS(=O)(=O)c1ccc(C)cc1"
+    },
+    {
+      "aliases": [
+        "OTs-",
+        "TsO-"
+      ],
+      "smiles": "[O-]S(=O)(=O)c1ccc(C)cc1",
+      "external_degrees": [
+        0
+      ]
+    },
+    {
+      "aliases": [
+        "P(O)(OEt)2",
+        "PO(OEt)2"
+      ],
+      "smiles": "*P(=O)(OCC)OCC"
+    },
+    {
+      "aliases": [
+        "P(O)(OMe)2",
+        "PO(OMe)2"
+      ],
+      "smiles": "*P(=O)(OC)OC"
+    },
+    {
+      "aliases": [
+        "p-BnOC6H4"
+      ],
+      "smiles": "*c1ccc(OCc2ccccc2)cc1"
+    },
+    {
+      "aliases": [
+        "p-Ns",
+        "4-Ns"
+      ],
+      "smiles": "*S(=O)(=O)c1ccc([N+](=O)[O-])cc1"
+    },
+    {
+      "aliases": [
+        "PCy2"
+      ],
+      "smiles": "*P(C1CCCCC1)C1CCCCC1"
+    },
+    {
+      "aliases": [
+        "PF6-"
+      ],
+      "smiles": "F[P-](F)(F)(F)(F)F",
+      "external_degrees": [
+        0
+      ]
+    },
+    {
+      "aliases": [
+        "Ph",
+        "C6H5"
+      ],
+      "smiles": "*c1ccccc1"
+    },
+    {
+      "aliases": [
+        "Ph4P+"
+      ],
+      "smiles": "[P+](c1ccccc1)(c1ccccc1)(c1ccccc1)c1ccccc1",
+      "external_degrees": [
+        0
+      ]
+    },
+    {
+      "aliases": [
+        "Piv"
+      ],
+      "smiles": "*C(=O)C(C)(C)C"
+    },
+    {
+      "aliases": [
+        "PivO",
+        "OPiv"
+      ],
+      "smiles": "*OC(=O)C(C)(C)C"
+    },
+    {
+      "aliases": [
+        "PMB"
+      ],
+      "smiles": "*Cc1ccc(OC)cc1"
+    },
+    {
+      "aliases": [
+        "PMBHN",
+        "PMBNH"
+      ],
+      "smiles": "*NCc1ccc(OC)cc1"
+    },
+    {
+      "aliases": [
+        "PMBN",
+        "NPMB"
+      ],
+      "smiles": "*NCc1ccc(OC)cc1",
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "PMP",
+        "4-OMeC6H4",
+        "4-MeOC6H4",
+        "p-MeO-C6H4",
+        "p-MeOC6H4",
+        "4-MeOPh"
+      ],
+      "smiles": "*c1ccc(OC)cc1"
+    },
+    {
+      "aliases": [
+        "POM"
+      ],
+      "smiles": "*COC(=O)C(C)(C)C"
+    },
+    {
+      "aliases": [
+        "PPh2",
+        "Ph2P"
+      ],
+      "smiles": "*P(c1ccccc1)c1ccccc1"
+    },
+    {
+      "aliases": [
+        "PPh3+",
+        "Ph3P+"
+      ],
+      "smiles": "*[P+](c1ccccc1)(c1ccccc1)c1ccccc1"
+    },
+    {
+      "aliases": [
+        "Pr",
+        "nPr",
+        "n-Pr"
+      ],
+      "smiles": "*CCC"
+    },
+    {
+      "aliases": [
+        "Propargyl"
+      ],
+      "smiles": "*CC#C"
+    },
+    {
+      "aliases": [
+        "pTol",
+        "4-MeC6H4",
+        "p-Tol",
+        "p-tolyl",
+        "p-Tolyl",
+        "p-MeC6H4",
+        "4-MePh",
+        "p-tol"
+      ],
+      "smiles": "*c1ccc(C)cc1"
+    },
+    {
+      "aliases": [
+        "SAc",
+        "AcS"
+      ],
+      "smiles": "*SC(=O)C"
+    },
+    {
+      "aliases": [
+        "SbF6-"
+      ],
+      "smiles": "F[Sb-](F)(F)(F)(F)F",
+      "external_degrees": [
+        0
+      ]
+    },
+    {
+      "aliases": [
+        "sBu",
+        "s-Bu",
+        "sec-Bu"
+      ],
+      "smiles": "*C(C)CC"
+    },
+    {
+      "aliases": [
+        "SCF3",
+        "F3CS"
+      ],
+      "smiles": "*SC(F)(F)F"
+    },
+    {
+      "aliases": [
+        "SCN"
+      ],
+      "smiles": "*SC#N"
+    },
+    {
+      "aliases": [
+        "SEM"
+      ],
+      "smiles": "*COCC[Si](C)(C)C"
+    },
+    {
+      "aliases": [
+        "SePh",
+        "PhSe"
+      ],
+      "smiles": "*[Se]c1ccccc1"
+    },
+    {
+      "aliases": [
+        "SES"
+      ],
+      "smiles": "*S(=O)(=O)CC[Si](C)(C)C"
+    },
+    {
+      "aliases": [
+        "SEt",
+        "EtS"
+      ],
+      "smiles": "*SCC"
+    },
+    {
+      "aliases": [
+        "SF5",
+        "F5S"
+      ],
+      "smiles": "*S(F)(F)(F)(F)F"
+    },
+    {
+      "aliases": [
+        "SiMe2",
+        "Me2Si"
+      ],
+      "smiles": "*[Si](C)C",
+      "external_degrees": [
+        2
+      ]
+    },
+    {
+      "aliases": [
+        "SiMe2Ph",
+        "SiPhMe2",
+        "PhMe2Si"
+      ],
+      "smiles": "*[Si](C)(C)c1ccccc1"
+    },
+    {
+      "aliases": [
+        "SMe",
+        "MeS",
+        "SCH3",
+        "H3CS"
+      ],
+      "smiles": "*SC"
+    },
+    {
+      "aliases": [
+        "SnBu3",
+        "Bu3Sn"
+      ],
+      "smiles": "*[Sn](CCCC)(CCCC)CCCC"
+    },
+    {
+      "aliases": [
+        "SnMe3",
+        "Sn(Me)3"
+      ],
+      "smiles": "*[Sn](C)(C)C"
+    },
+    {
+      "aliases": [
+        "SO2",
+        "O2S"
+      ],
+      "smiles": "*S(=O)=O",
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "SO2Cl"
+      ],
+      "smiles": "*S(=O)(=O)Cl"
+    },
+    {
+      "aliases": [
+        "SO2Et"
+      ],
+      "smiles": "*S(=O)(=O)CC"
+    },
+    {
+      "aliases": [
+        "SO2F"
+      ],
+      "smiles": "*S(=O)(=O)F"
+    },
+    {
+      "aliases": [
+        "SO2iPr"
+      ],
+      "smiles": "*S(=O)(=O)C(C)C"
+    },
+    {
+      "aliases": [
+        "SO2NH2",
+        "H2NO2S"
+      ],
+      "smiles": "*S(=O)(=O)N"
+    },
+    {
+      "aliases": [
+        "SO2NHMe"
+      ],
+      "smiles": "*S(=O)(=O)NC"
+    },
+    {
+      "aliases": [
+        "SO2NMe2"
+      ],
+      "smiles": "*S(=O)(=O)N(C)C"
+    },
+    {
+      "aliases": [
+        "SO2Ph",
+        "PhSO2",
+        "PhO2S"
+      ],
+      "smiles": "*S(=O)(=O)c1ccccc1"
+    },
+    {
+      "aliases": [
+        "SO2tBu"
+      ],
+      "smiles": "*S(=O)(=O)C(C)(C)C"
+    },
+    {
+      "aliases": [
+        "SO3H",
+        "HO3S",
+        "HSO3"
+      ],
+      "smiles": "*S(=O)(=O)O"
+    },
+    {
+      "aliases": [
+        "SO3Na",
+        "NaO3S"
+      ],
+      "smiles": "*S(=O)(=O)[O-].[Na+]"
+    },
+    {
+      "aliases": [
+        "SO42-"
+      ],
+      "smiles": "[O-]S(=O)(=O)[O-]",
+      "external_degrees": [
+        0
+      ]
+    },
+    {
+      "aliases": [
+        "SPh",
+        "PhS"
+      ],
+      "smiles": "*Sc1ccccc1"
+    },
+    {
+      "aliases": [
+        "StBu",
+        "tBuS"
+      ],
+      "smiles": "*SC(C)(C)C"
+    },
+    {
+      "aliases": [
+        "Suc"
+      ],
+      "smiles": "*C(=O)CCC(=O)O"
+    },
+    {
+      "aliases": [
+        "TBDPS",
+        "tBuPh2Si"
+      ],
+      "smiles": "*[Si](C(C)(C)C)(c1ccccc1)c1ccccc1"
+    },
+    {
+      "aliases": [
+        "TBDPSO",
+        "OTBDPS",
+        "t-BuPh2SiO"
+      ],
+      "smiles": "*O[Si](C(C)(C)C)(c1ccccc1)c1ccccc1"
+    },
+    {
+      "aliases": [
+        "TBS",
+        "TBDMS"
+      ],
+      "smiles": "*[Si](C)(C)C(C)(C)C"
+    },
+    {
+      "aliases": [
+        "tBu",
+        "t-Bu",
+        "ᵗBu"
+      ],
+      "smiles": "*C(C)(C)C"
+    },
+    {
+      "aliases": [
+        "Teoc"
+      ],
+      "smiles": "*C(=O)OCC[Si](C)(C)C"
+    },
+    {
+      "aliases": [
+        "TePh",
+        "PhTe"
+      ],
+      "smiles": "*[Te]c1ccccc1"
+    },
+    {
+      "aliases": [
+        "TES",
+        "Et3Si",
+        "SiEt3"
+      ],
+      "smiles": "*[Si](CC)(CC)CC"
+    },
+    {
+      "aliases": [
+        "Tf",
+        "SO2CF3",
+        "F3CO2S"
+      ],
+      "smiles": "*S(=O)(=O)C(F)(F)F"
+    },
+    {
+      "aliases": [
+        "Tf2N-"
+      ],
+      "smiles": "[N-](S(=O)(=O)C(F)(F)F)S(=O)(=O)C(F)(F)F",
+      "external_degrees": [
+        0
+      ]
+    },
+    {
+      "aliases": [
+        "TFA"
+      ],
+      "smiles": "*C(=O)C(F)(F)F"
+    },
+    {
+      "aliases": [
+        "THP"
+      ],
+      "smiles": "*C1OCCCC1"
+    },
+    {
+      "aliases": [
+        "TIPS",
+        "SiiPr3",
+        "iPr3Si"
+      ],
+      "smiles": "*[Si](C(C)C)(C(C)C)C(C)C"
+    },
+    {
+      "aliases": [
+        "TMEDA"
+      ],
+      "smiles": "CN(C)CCN(C)C",
+      "external_degrees": [
+        0
+      ]
+    },
+    {
+      "aliases": [
+        "TMS",
+        "Me3Si",
+        "SiMe3"
+      ],
+      "smiles": "*[Si](C)(C)C"
+    },
+    {
+      "aliases": [
+        "TMSE"
+      ],
+      "smiles": "*CC[Si](C)(C)C"
+    },
+    {
+      "aliases": [
+        "TMSEO"
+      ],
+      "smiles": "*OCC[Si](C)(C)C"
+    },
+    {
+      "aliases": [
+        "Tr",
+        "Trt",
+        "CPh3",
+        "Ph3C"
+      ],
+      "smiles": "*C(c1ccccc1)(c1ccccc1)c1ccccc1"
+    },
+    {
+      "aliases": [
+        "Troc",
+        "CO2CH2CCl3"
+      ],
+      "smiles": "*C(=O)OCC(Cl)(Cl)Cl"
+    },
+    {
+      "aliases": [
+        "Ts",
+        "Tos"
+      ],
+      "smiles": "*S(=O)(=O)c1ccc(C)cc1"
+    },
+    {
+      "aliases": [
+        "NTs"
+      ],
+      "smiles": "*NS(=O)(=O)c1ccc(C)cc1",
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "(CH2)2CH3"
+      ],
+      "smiles": "*CCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "CH2CH2CH3"
+      ],
+      "smiles": "*CCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "(CH2)3CH3"
+      ],
+      "smiles": "*CCCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "CH2CH2CH2CH3"
+      ],
+      "smiles": "*CCCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "(CH2)4CH3"
+      ],
+      "smiles": "*CCCCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "CH2CH2CH2CH2CH3"
+      ],
+      "smiles": "*CCCCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "(CH2)5CH3"
+      ],
+      "smiles": "*CCCCCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "CH2CH2CH2CH2CH2CH3"
+      ],
+      "smiles": "*CCCCCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "(CH2)6CH3"
+      ],
+      "smiles": "*CCCCCCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "(CH2)7CH3"
+      ],
+      "smiles": "*CCCCCCCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "(CH2)8CH3"
+      ],
+      "smiles": "*CCCCCCCCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "(CH2)9CH3"
+      ],
+      "smiles": "*CCCCCCCCCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "(CH2)10CH3"
+      ],
+      "smiles": "*CCCCCCCCCCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "(CH2)11CH3"
+      ],
+      "smiles": "*CCCCCCCCCCCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "(CH2)12CH3"
+      ],
+      "smiles": "*CCCCCCCCCCCCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "(CH2)13CH3"
+      ],
+      "smiles": "*CCCCCCCCCCCCCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "(CH2)14CH3"
+      ],
+      "smiles": "*CCCCCCCCCCCCCCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "(CH2)15CH3"
+      ],
+      "smiles": "*CCCCCCCCCCCCCCCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "(CH2)16CH3"
+      ],
+      "smiles": "*CCCCCCCCCCCCCCCCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "(CH2)17CH3"
+      ],
+      "smiles": "*CCCCCCCCCCCCCCCCCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "(CH2)18CH3"
+      ],
+      "smiles": "*CCCCCCCCCCCCCCCCCCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "(CH2)19CH3"
+      ],
+      "smiles": "*CCCCCCCCCCCCCCCCCCCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "(CH2)20CH3"
+      ],
+      "smiles": "*CCCCCCCCCCCCCCCCCCCCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "(CH2)21CH3"
+      ],
+      "smiles": "*CCCCCCCCCCCCCCCCCCCCCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "(CH2)22CH3"
+      ],
+      "smiles": "*CCCCCCCCCCCCCCCCCCCCCCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "(CH2)23CH3"
+      ],
+      "smiles": "*CCCCCCCCCCCCCCCCCCCCCCCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "(CH2)24CH3"
+      ],
+      "smiles": "*CCCCCCCCCCCCCCCCCCCCCCCCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "(CH2)25CH3"
+      ],
+      "smiles": "*CCCCCCCCCCCCCCCCCCCCCCCCCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "(CH2)26CH3"
+      ],
+      "smiles": "*CCCCCCCCCCCCCCCCCCCCCCCCCCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "(CH2)27CH3"
+      ],
+      "smiles": "*CCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "(CH2)28CH3"
+      ],
+      "smiles": "*CCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "(CH2)29CH3"
+      ],
+      "smiles": "*CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "(CH2)30CH3"
+      ],
+      "smiles": "*CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "(CH2)31CH3"
+      ],
+      "smiles": "*CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "(CH2)32CH3"
+      ],
+      "smiles": "*CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    }
+  ],
+  "variable_groups": [
+    {
+      "examples": [
+        "OR",
+        "RO",
+        "OR'",
+        "OR''",
+        "OR1"
+      ],
+      "patterns": [
+        "O(?P<r>R(?:\\d+|'+)?)",
+        "(?P<r>R(?:\\d+|'+)?)O"
+      ],
+      "smiles": "*O[*:1]",
+      "query_labels": {
+        "1": "{r}"
+      }
+    },
+    {
+      "examples": [
+        "SR",
+        "SR'",
+        "RS"
+      ],
+      "patterns": [
+        "S(?P<r>R(?:\\d+|'+)?)",
+        "(?P<r>R(?:\\d+|'+)?)S"
+      ],
+      "smiles": "*S[*:1]",
+      "query_labels": {
+        "1": "{r}"
+      }
+    },
+    {
+      "examples": [
+        "CO2R",
+        "CO2R'",
+        "COOR2",
+        "RO2C"
+      ],
+      "patterns": [
+        "(?:CO2|COO)(?P<r>R(?:\\d+|'+)?)",
+        "(?P<r>R(?:\\d+|'+)?)(?:O2C|OOC)"
+      ],
+      "smiles": "*C(=O)O[*:1]",
+      "query_labels": {
+        "1": "{r}"
+      }
+    },
+    {
+      "examples": [
+        "NHR",
+        "RHN",
+        "NHR2"
+      ],
+      "patterns": [
+        "NH(?P<r>R(?:\\d+|'+)?)",
+        "(?P<r>R(?:\\d+|'+)?)HN"
+      ],
+      "smiles": "*[NH][*:1]",
+      "query_labels": {
+        "1": "{r}"
+      }
+    },
+    {
+      "examples": [
+        "R1R2N",
+        "N(R1)(R2)",
+        "R'R''N"
+      ],
+      "patterns": [
+        "(?P<r1>R(?:\\d+|'+)?)(?P<r2>R(?:\\d+|'+)?)N",
+        "N\\((?P<r1>R(?:\\d+|'+)?)\\)\\((?P<r2>R(?:\\d+|'+)?)\\)"
+      ],
+      "smiles": "*N([*:1])[*:2]",
+      "query_labels": {
+        "1": "{r1}",
+        "2": "{r2}"
+      }
+    },
+    {
+      "examples": [
+        "NAr",
+        "NAr1"
+      ],
+      "patterns": [
+        "N(?P<ar>Ar(?:\\d+|'+)?)"
+      ],
+      "smiles": "*N[*:1]",
+      "query_labels": {
+        "1": "{ar}"
+      },
+      "external_degrees": [
+        1,
+        2
+      ]
+    },
+    {
+      "examples": [
+        "Ar2P(O)",
+        "P(O)Ar2"
+      ],
+      "patterns": [
+        "(?P<ar>Ar)2P\\(O\\)",
+        "P\\(O\\)(?P<ar>Ar)2"
+      ],
+      "smiles": "*P(=O)([*:1])[*:2]",
+      "query_labels": {
+        "1": "{ar}",
+        "2": "{ar}"
+      }
+    }
+  ],
+  "variable_group_notation": "Only the unmapped * is the external attachment. Mapped dummy atoms are named variables instantiated from query_labels/captured text; variable identity is preserved, never replaced with carbon.",
+  "deferred_groups": [
+    {
+      "aliases": [
+        "OCN"
+      ],
+      "reason": "Attachment at O gives cyanate *OC#N; attachment at N gives isocyanate *N=C=O. A label-only lookup cannot choose the anchor; requires explicit orientation/port evidence. Not installed as a universal alias."
+    },
+    {
+      "aliases": [
+        "C7H",
+        "SP",
+        "CO"
+      ],
+      "reason": "C7H is clipped, SP is undefined, and CO requires its declared two-port/double-bond context. CnH(2n+1) is now explicitly covered by the user-authorized terminal straight-chain convention."
+    }
+  ],
+  "formula_rules": {
+    "linear_alkyl": {
+      "max_carbons": 256,
+      "reversed_formula": true,
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ]
+    }
+  }
+}

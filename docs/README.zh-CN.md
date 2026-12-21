@@ -1,0 +1,34 @@
+# AtomSeek
+
+AtomSeek 使用 Swin-CARBON 将单个分子结构图片识别为带坐标的 Mol-JSON，
+并对可表示的结构输出 SMILES。训练、微调和推理使用同一份模型实现。
+
+## 安装与推理
+
+```bash
+pip install -e .
+atomseek predict molecule.png --weights weights/atomseek.safetensors --output prediction.json
+```
+
+权重需要单独获取；默认模型配置对应 EMA 814004。CPU 推理增加 `--device cpu`。
+输入应为单个分子裁剪图，多分子页面检测由上层应用负责。
+
+## 训练与评估
+
+```bash
+atomseek prepare --train data/train.jsonl --valid data/valid.jsonl --output data/prepared
+atomseek train --config configs/train.json --dry-run
+atomseek train --config configs/train.json
+```
+
+先修改配置中的数据路径、设备、批量大小和训练时长。`initial_weights: null`
+表示随机初始化，微调需要明确提供兼容权重；完整续训通过 `--resume` 恢复优化器、
+随机数和采样状态。[训练说明](training.md)、[数据格式](data-format.md)和
+[推理说明](inference.md)给出了完整操作方法。
+
+## 许可
+
+采用 [AtomSeek 非商业源码共享许可](../LICENSE)：允许非商业使用、修改、
+发布改进版；分发或公开部署衍生版本时须提供相应源码并沿用相同许可。
+商业使用需要单独书面授权。这属于源码可用许可，不是 MIT，也不属于
+OSI 定义的开源许可。权重、数据集和第三方依赖的授权分别处理。

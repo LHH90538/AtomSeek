@@ -1,0 +1,85 @@
+AtomSeek Non-Commercial Share-Alike License
+Version 1.0
+SPDX-License-Identifier: LicenseRef-AtomSeek-NC-SA-1.0
+
+Copyright (c) 2026 LHH90538 and AtomSeek contributors
+
+1. Permission
+
+You may use, study, copy, modify, and distribute this software and its
+associated documentation (the "Software"), including modified versions,
+without a fee, solely for Non-Commercial Purposes and subject to this license.
+You may publish improvements under the same conditions. No payment or
+permission is needed for uses that comply with these conditions.
+
+2. Non-Commercial Purposes
+
+Non-Commercial Purposes are personal learning, teaching, academic research,
+and other activities that are not primarily intended for or directed toward
+commercial advantage or monetary compensation. Commercial use requires a
+separate prior written license from the copyright holder. Commercial use
+includes selling or licensing the Software for compensation; incorporating it
+into paid products or services; commercial hosting, consulting, or contract
+work; and internal use by or on behalf of a for-profit business for its
+business operations. Charging solely for documented distribution costs does
+not, by itself, make distribution commercial.
+
+3. Attribution and Changes
+
+Retain this license and all applicable copyright and attribution notices in
+copies and substantial portions of the Software. Clearly identify modified
+versions and describe the material changes. Do not imply that the original
+authors endorse your version or grant rights to their names or trademarks.
+
+4. Source Availability and Share-Alike
+
+When you distribute the Software or a modified version, provide its complete
+corresponding source under this same license, at no additional charge, to
+all recipients. For any version you make publicly available, also make that
+source publicly accessible for as long as you offer that version. A public
+source repository accompanying the release satisfies this requirement.
+
+Corresponding source means the preferred form for making modifications,
+including changes to the Software, build and installation scripts, and
+configuration needed to build and run that version. Compiled binaries,
+minified or obfuscated code, patches without their base source, or an offer
+to provide source only on request do not satisfy this requirement.
+
+License derivative works of the Software under this same license. Do not add
+terms that remove source availability, permit commercial use, or prevent
+recipients from exercising these permissions. Independent programs that are
+merely distributed alongside the Software are not derivative works for this
+purpose and may retain their own licenses.
+
+Private modifications need not be published unless you distribute them or
+make them available to others. If you operate a modified version for access
+by others over a network, provide those users a prominent, free means to
+obtain the corresponding source under this license.
+
+5. Scope and Other Materials
+
+This license covers only copyright rights held by the licensors in the
+Software. Model weights, datasets, trademarks, patents, and third-party
+components are not licensed by this document. Their respective terms apply.
+No commercial rights are granted by publication of the source or by access
+to model outputs. Requests for commercial licensing may be directed to the
+maintainer at https://github.com/LHH90538.
+
+6. Termination
+
+The permissions granted here terminate automatically if you violate this
+license. Reinstatement requires written permission from the copyright holder.
+Rights of downstream recipients who independently comply are not terminated
+solely because a distributor violates this license.
+
+7. Disclaimer
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE, AND NON-INFRINGEMENT. TO THE EXTENT PERMITTED BY LAW,
+THE AUTHORS AND COPYRIGHT HOLDERS ARE NOT LIABLE FOR ANY CLAIM, DAMAGES,
+OR OTHER LIABILITY ARISING FROM USE OF OR INABILITY TO USE THE SOFTWARE.
+
+This is a custom source-available software license with non-commercial and
+source-sharing requirements. It is not the MIT License, a Creative Commons
+license, or an OSI-approved open source license.

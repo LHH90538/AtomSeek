@@ -1,0 +1,27 @@
+{
+  "dataset": "../data/prepared",
+  "run": "../runs/atomseek",
+  "device": "cuda",
+  "devices": [
+    "0"
+  ],
+  "seed": 42,
+  "image_size": 384,
+  "model": "release",
+  "global_microbatch": 4,
+  "accumulation": 4,
+  "effective_batch": 16,
+  "workers_per_rank": 4,
+  "cpu_threads_per_rank": 4,
+  "max_steps": 100000,
+  "budget_seconds": 86400,
+  "checkpoint_every_seconds": 1800,
+  "checkpoint_reserve_seconds": 30,
+  "lr_encoder": 1e-05,
+  "lr_heads": 0.0001,
+  "weight_decay": 0.01,
+  "ema_decay": 0.999,
+  "warmup_fraction": 0.02,
+  "minimum_lr_ratio": 0.1,
+  "initial_weights": null
+}
