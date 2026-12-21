@@ -23,7 +23,7 @@ class Predictor:
         from safetensors.torch import load_file
         from swin_carbon.model import Carbon2Model, ModelConfig
         from swin_carbon.data import Vocabulary, letterbox_image
-        from .gpu_decode import decode_batch
+        from swin_carbon.inference import decode_batch
         from .postprocess import final_display_graph
         from .carbon_smiles import from_carbon, safe, VERSION
 

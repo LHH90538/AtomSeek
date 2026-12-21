@@ -34,15 +34,16 @@ def decode_batch(
                 {"graph": None, "status": "node_capacity_exceeded", "node_count": len(keep)}
             )
             continue
+        kept_classes = classes[keep].tolist()
         symbols = [
-            ELEMENTS[int(classes[i])]
-            if int(classes[i]) < LABEL_CLASS
-            else MARKERS[int(classes[i]) - LABEL_CLASS - 1]
-            if int(classes[i]) > LABEL_CLASS
+            ELEMENTS[c]
+            if c < LABEL_CLASS
+            else MARKERS[c - LABEL_CLASS - 1]
+            if c > LABEL_CLASS
             else None
-            for i in keep
+            for c in kept_classes
         ]
-        text_positions = [i for i, k in enumerate(keep) if int(classes[k]) == LABEL_CLASS]
+        text_positions = [i for i, c in enumerate(kept_classes) if c == LABEL_CLASS]
         text_confidence = []
         if text_positions:
             text_ids = keep[torch.tensor(text_positions, device=images.device)]
@@ -66,15 +67,15 @@ def decode_batch(
         edge = model.bonds(out["features"], out["states"][b, keep], xy, b)
         bonds = []
         edge_conf = []
-        for pair, p, direction in zip(
-            edge["pairs"].tolist(), edge["types"].float().softmax(-1), edge["direction"]
-        ):
+        edge_probabilities = edge["types"].float().softmax(-1).cpu()
+        edge_directions = edge["direction"].argmax(-1).tolist()
+        for pair, p, direction in zip(edge["pairs"].tolist(), edge_probabilities, edge_directions):
             index = int(p.argmax())
             public = mapping[index]
             if public is None:
                 continue
             a, c = pair
-            if BONDS[public].direction != "undirected" and int(direction.argmax()) == 1:
+            if BONDS[public].direction != "undirected" and direction == 1:
                 a, c = c, a
             bonds.append([a, c, public])
             edge_conf.append(float(p[index]))
@@ -99,11 +100,12 @@ def decode_batch(
         if "repeats" in out:
             vocabulary_tokens = repeat_vocabulary(model.config)
             brackets = []
-            for text, members in zip(out["repeats"]["text"][b], out["repeats"]["members"][b]):
-                token = int(text.argmax())
+            repeat_tokens = out["repeats"]["text"][b].argmax(-1).tolist()
+            repeat_members = out["repeats"]["members"][b][:, keep].sigmoid().ge(0.5).cpu()
+            for token, members in zip(repeat_tokens, repeat_members):
                 if token == 0:
                     continue
-                atoms = (members[keep].sigmoid() >= 0.5).nonzero().flatten().tolist()
+                atoms = members.nonzero().flatten().tolist()
                 if not atoms:
                     brackets = None
                     break
