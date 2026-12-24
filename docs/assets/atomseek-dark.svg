@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 676 152" width="676" height="152" role="img" aria-label="AtomSeek">
+  <defs>
+    <linearGradient id="s" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#76A6FF"/><stop offset="1" stop-color="#39E2CE"/>
+    </linearGradient>
+    <path id="e" d="M0 83H44C44 48 0 48 0 84C0 110 25 117 41 103"/>
+  </defs>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <g stroke="url(#s)" stroke-width="13">
+      <path d="M116 50L75 26Q70 23 65 26L26 49Q21 52 21 58V101L65 126Q70 129 75 126L115 103Q120 100 120 94V73"/>
+      <path d="M22 101L70 74L117 101" stroke-width="10"/>
+    </g>
+    <circle cx="70" cy="74" r="13" fill="#76A6FF"/>
+    <circle cx="117" cy="50" r="12" fill="#39E2CE"/>
+    <g stroke="#F0F6FF" stroke-width="12">
+      <path d="M154 109L183 37H188L217 109M164 87H207M235 43V94Q235 110 250 109M226 59H250"/>
+      <circle cx="290" cy="84" r="25"/>
+      <path d="M334 109V60M334 79C334 53 371 50 371 77V109M371 79C371 53 408 50 408 77V109"/>
+    </g>
+    <g stroke="#76A6FF" stroke-width="12" transform="translate(14 0)">
+      <path d="M466 45C452 31 423 34 423 54C423 77 468 67 468 91C468 113 436 116 420 101"/>
+      <use href="#e" x="482"/>
+      <use href="#e" x="541"/>
+      <path d="M604 34V109M605 88L638 59M616 79L641 109"/>
+    </g>
+  </g>
+</svg>

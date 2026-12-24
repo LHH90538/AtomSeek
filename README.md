@@ -1,13 +1,23 @@
-# AtomSeek
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/atomseek-dark.svg">
+    <img src="docs/assets/atomseek-light.svg" width="420" alt="AtomSeek">
+  </picture>
+</p>
 
-**Optical chemical structure recognition with a shared Swin-CARBON training and inference stack.**
+<p align="center"><strong>Optical Chemical Structure Recognition</strong></p>
+
+<p align="center">
+  <a href="https://huggingface.co/docs/transformers/model_doc/swin"><img alt="Hugging Face Transformers" src="https://img.shields.io/badge/Hugging%20Face-Transformers-FFD45E?logo=huggingface&amp;logoColor=FFD45E&amp;labelColor=24344E&amp;style=flat"></a>
+  <a href="src/atomseek/resources/model.json"><img alt="103,952,941 parameters" src="https://img.shields.io/badge/Parameters-0.1B-2855D9?labelColor=24344E&amp;style=flat"></a>
+  <a href="LICENSE"><img alt="Code: Non-Commercial Share-Alike" src="https://img.shields.io/badge/Code-Non--Commercial%20Share--Alike-087E78?labelColor=24344E&amp;style=flat"></a>
+</p>
+
+<p align="center"><a href="docs/README.zh-CN.md">中文说明</a> · <a href="docs/inference.md">Inference</a> · <a href="docs/training.md">Training</a> · <a href="docs/weights.md">Weights</a> · <a href="docs/data-format.md">Data format</a> · <a href="LICENSE">License</a></p>
 
 AtomSeek converts a molecule drawing into a positioned molecular graph (Mol-JSON)
 and, when representable, SMILES. It combines a Swin image encoder, parallel node
 queries, direct character decoding, bond prediction, and repeat-group prediction.
-
-[中文说明](docs/README.zh-CN.md) · [Training](docs/training.md) ·
-[Inference](docs/inference.md) · [Data format](docs/data-format.md) · [License](LICENSE)
 
 ## Capabilities
 

@@ -1,4 +1,19 @@
-# AtomSeek
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/atomseek-dark.svg">
+    <img src="assets/atomseek-light.svg" width="420" alt="AtomSeek">
+  </picture>
+</p>
+
+<p align="center"><strong>化学结构图识别</strong></p>
+
+<p align="center">
+  <a href="https://huggingface.co/docs/transformers/model_doc/swin"><img alt="Hugging Face Transformers" src="https://img.shields.io/badge/Hugging%20Face-Transformers-FFD45E?logo=huggingface&amp;logoColor=FFD45E&amp;labelColor=24344E&amp;style=flat"></a>
+  <a href="../src/atomseek/resources/model.json"><img alt="103,952,941 parameters" src="https://img.shields.io/badge/Parameters-0.1B-2855D9?labelColor=24344E&amp;style=flat"></a>
+  <a href="../LICENSE"><img alt="Code: Non-Commercial Share-Alike" src="https://img.shields.io/badge/Code-Non--Commercial%20Share--Alike-087E78?labelColor=24344E&amp;style=flat"></a>
+</p>
+
+<p align="center"><a href="../README.md">English</a> · <a href="weights.md">模型权重</a> · <a href="../LICENSE">代码许可</a></p>
 
 AtomSeek 使用 Swin-CARBON 将单个分子结构图片识别为带坐标的 Mol-JSON，
 并对可表示的结构输出 SMILES。训练、微调和推理使用同一份模型实现。
