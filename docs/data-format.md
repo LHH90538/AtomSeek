@@ -48,9 +48,8 @@ You can obtain the bundled vocabulary with
 Preparation rejects training characters absent from a supplied vocabulary.
 
 Sources initially receive sample-count-proportional sampling weights. This makes
-each training sample equally likely. Adjust source weights in a separately
-prepared, audited dataset if a different distribution is required; changing
-prepared files invalidates their checksums.
+each training sample equally likely. Use `source_sampling` in the [training configuration](training.md)
+to change this distribution. Editing prepared files invalidates their checksums.
 
 Prepared paths refer to your local images. Move or regenerate the index when
 moving the underlying images to another machine.

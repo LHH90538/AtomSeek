@@ -71,6 +71,21 @@ def learning_rate_ratio(config, started, now):
     )
 
 
+def source_weights(config, audit):
+    """Preserve the dataset pool order used to seed each source permutation."""
+    pools = audit["source_sampling"]
+    weights = config.get("source_sampling")
+    if weights is None:
+        return pools
+    if not isinstance(weights, dict) or set(weights) != set(pools):
+        raise ValueError("source_sampling must name every prepared training source exactly once")
+    if any(
+        type(w) not in (float, int) or not math.isfinite(w) or w < 0 for w in weights.values()
+    ) or not math.isclose(sum(weights.values()), 1.0):
+        raise ValueError("source_sampling must contain nonnegative probabilities summing to one")
+    return {name: weights[name] for name in pools}
+
+
 def validate_launch(config):
     if config.get("max_steps", 0) <= 0:
         raise ValueError("max_steps must be positive")
@@ -185,7 +200,7 @@ def train(config_path, resume=None):
         weight_decay=config["weight_decay"],
     )
     ema = {k: v.detach().clone() for k, v in model.state_dict().items()}
-    sampling = audit["source_sampling"]
+    sampling = source_weights(config, audit)
     state = dict(next_microbatch=0, source_positions=dict.fromkeys(sampling, 0))
     step = 0
     code = {p.name: sha256(p) for p in Path(__file__).parent.glob("*.py")}

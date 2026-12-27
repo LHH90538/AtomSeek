@@ -29,7 +29,7 @@ NODE_CLASSES = BACKGROUND_CLASS + 1
 SCHEMA_VERSION = "carbon2-separated-graph-v1"
 
 
-def validate(graph, active=None, max_nodes=128, allow_empty=False):
+def validate(graph, active=None, max_nodes=256, allow_empty=False):
     active = tuple(BONDS) if active is None else active
     if (
         not isinstance(graph, dict)
@@ -91,7 +91,7 @@ def validate(graph, active=None, max_nodes=128, allow_empty=False):
     return graph
 
 
-def canonicalize(graph, active=None, max_nodes=128):
+def canonicalize(graph, active=None, max_nodes=256):
     """Quantize to one decimal BEFORE deciding traversal order; preserve directions."""
     xy = []
     for point in graph["coords"]:

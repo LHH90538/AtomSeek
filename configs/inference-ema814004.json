@@ -1,0 +1,9 @@
+{
+  "weights": "../weights/atomseek.safetensors",
+  "checkpoint_step": 814004,
+  "image_size": 384,
+  "node_threshold": 0.5,
+  "node_condition_scale": 1.0,
+  "extra_padding_fraction": 0,
+  "model_config": "../src/atomseek/resources/model-ema814004.json"
+}

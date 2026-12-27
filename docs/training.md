@@ -15,7 +15,19 @@ it does not install services or control other processes.
 5. Set `max_steps`, `budget_seconds`, and checkpoint interval. The first reached
    step or time limit ends the run. A small time reserve is kept for checkpointing.
 
-`model: "release"` selects the bundled architecture; it does not load weights.
+The `"release"` model uses 256 heatmap-guided queries and accepts up to 256
+nodes. The default input size is 384 pixels, including for 768-pixel source
+images. Set `initial_weights` separately to initialize from a checkpoint.
+
+For mixed training, `configs/train-drug5.json` assigns 5% of draws to
+`drug5` and 20% to `chemdraw`. The optional `source_sampling` map must name
+every training `dataset_source` exactly once, with nonnegative probabilities
+summing to one. Omit it for sample-count-proportional sampling. To replicate
+the large-molecule validation split, reserve 500 distinct Drug-5 molecules
+with 129–256 nodes for validation and exclude all renderings of those molecules
+from training. The data and split manifest are distributed separately.
+
+`model` defaults to `"release"`.
 You may instead supply a model object or the path to a model JSON file. The
 training vocabulary determines the character-head size. A small `backbone: "test"`
 configuration exists for pipeline tests and has no released recognition weights.

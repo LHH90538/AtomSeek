@@ -1,6 +1,5 @@
 {
   "weights": "../weights/atomseek.safetensors",
-  "checkpoint_step": 814004,
   "image_size": 384,
   "node_threshold": 0.5,
   "node_condition_scale": 1.0,

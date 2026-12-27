@@ -55,8 +55,9 @@ atomseek predict molecule.png \
   --output prediction.json
 ```
 
-The bundled defaults describe release **EMA 814004**: 384-pixel letterboxing,
-FP32 inference, 256 queries, and a 128-node capacity. Use `--device cpu` for CPU
+The default model uses 256 heatmap-guided queries, a 256-node capacity,
+384-pixel letterboxing and FP32 inference. For legacy EMA 814004 weights,
+see [weight compatibility](docs/weights.md). Use `--device cpu` for CPU
 inference. For your own trained checkpoint, pass the generated inference config:
 
 ```bash

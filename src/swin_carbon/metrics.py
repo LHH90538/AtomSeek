@@ -253,8 +253,10 @@ def grouped_summary(records):
             else "nodes:17-32"
             if r["gt_nodes"] <= 32
             else "nodes:33-128"
+            if r["gt_nodes"] <= 128
+            else "nodes:129-256"
         ].append(r)
-        for low, high in [(17, 24), (25, 32), (33, 40), (41, 48), (49, 64), (65, 128)]:
+        for low, high in [(17, 24), (25, 32), (33, 40), (41, 48), (49, 64), (65, 128), (129, 256)]:
             if low <= r["gt_nodes"] <= high:
                 groups[f"detail_nodes:{low}-{high}"].append(r)
         features = r.get("features", {})

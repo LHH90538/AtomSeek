@@ -5,7 +5,14 @@ or source archives. Contact [the maintainer](https://github.com/LHH90538) for
 availability and applicable weight terms. There is currently no anonymous
 weight download promised by this repository.
 
-The bundled release architecture and character vocabulary correspond to:
+The default architecture supports 256 nodes and guides all 256 queries
+with heatmap peaks. Learned fallback positions remain available when peaks
+are scarce. Weight shapes alone cannot identify the query split.
+
+## Legacy EMA 814004
+
+Use `--config configs/inference-ema814004.json` with `--weights` for this
+checkpoint. It guides 128 of its 256 queries with heatmap peaks.
 
 | Field | Value |
 | --- | --- |

@@ -16,7 +16,7 @@ class ModelConfig:
     backbone: str = "base"
     hidden_dim: int = 256
     queries: int = 256
-    max_nodes: int = 128
+    max_nodes: int = 256
     decoder_layers: int = 6
     heads: int = 8
     sample_points: int = 4
@@ -38,7 +38,7 @@ class ModelConfig:
     max_repeat_count: int = 256
     repeat_symbols: tuple = ("m", "n", "x", "y", "z")
     heatmap_guidance: bool = True
-    heatmap_queries: int = 128
+    heatmap_queries: int = 256
     strip_bonds: bool = True
     gradient_checkpointing: bool = True
 

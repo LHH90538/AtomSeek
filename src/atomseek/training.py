@@ -11,7 +11,7 @@ from importlib.resources import files
 
 from swin_carbon.data import Vocabulary, atomic_json, read_jsonl, sha256
 from swin_carbon.model import ModelConfig, repeat_vocabulary
-from swin_carbon.engine import validate_launch
+from swin_carbon.engine import source_weights, validate_launch
 
 
 def load_config(path):
@@ -53,6 +53,7 @@ def validate_dataset(config):
             raise ValueError(f"Dataset checksum mismatch: {name}")
     if sha256(dataset / "audit.json") != ready["audit_sha256"]:
         raise ValueError("Dataset audit checksum mismatch")
+    source_weights(config, json.loads((dataset / "audit.json").read_text()))
     vocabulary = Vocabulary.load(dataset / "characters.json")
     model = ModelConfig.load(config["model"])
     model.character_classes = len(vocabulary.tokens)

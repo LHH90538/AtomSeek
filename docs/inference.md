@@ -7,8 +7,12 @@ atomseek predict molecule.png --weights weights/atomseek.safetensors \
   --device cuda:0 --output prediction.json
 ```
 
-Weights are required explicitly. Without `--config`, the bundled release model
-and character vocabulary are used. Pass an inference JSON for a custom model.
+Weights are required explicitly. An explicit `model_config` takes precedence
+over `model_config` in a checkpoint's adjacent `metadata.json`. If neither is
+available, inference uses the bundled 256-query, 256-node model. Keep metadata
+with its matching weights. For standalone EMA 814004 weights, pass
+`--config configs/inference-ema814004.json`. The bundled vocabulary is used
+unless you specify a custom one.
 Relative `model_config`, `vocabulary`, and `weights` paths inside a configuration
 resolve against that configuration, not the working directory. A `--weights`
 argument resolves against the working directory and overrides the config.

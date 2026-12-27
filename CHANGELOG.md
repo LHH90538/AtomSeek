@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Guide all 256 queries with heatmap peaks and raise the node limit to 256.
+- Report 129–256 node graphs separately and preserve legacy EMA 814004 inference.
+- Add configurable source sampling and a Drug-5 training example.
+
 ## 0.2.0
 
 - Consolidate training and inference around a single model implementation.

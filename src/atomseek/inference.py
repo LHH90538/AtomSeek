@@ -58,7 +58,6 @@ class Predictor:
             if config.get("model_config")
             else resource_path("model.json")
         )
-        model_config = ModelConfig.load(json.loads(model_path.read_text(encoding="utf-8")))
         weight_path = (
             Path(weights).expanduser().resolve()
             if weights
@@ -69,8 +68,15 @@ class Predictor:
                 f"Model weights not found: {weight_path}. Pass --weights or set weights in the inference config."
             )
         metadata = weight_path.parent / "metadata.json"
-        if metadata.is_file():
-            config["checkpoint_step"] = json.loads(metadata.read_text())["step"]
+        snapshot = json.loads(metadata.read_text()) if metadata.is_file() else {}
+        if "step" in snapshot:
+            config["checkpoint_step"] = snapshot["step"]
+        # Older and newer query splits have identical tensor shapes.
+        saved_model = snapshot.get("model_config")
+        if not config.get("model_config") and saved_model:
+            model_config = ModelConfig.load(saved_model)
+        else:
+            model_config = ModelConfig.load(json.loads(model_path.read_text(encoding="utf-8")))
         if model_config.character_classes != len(self.vocabulary.tokens):
             raise ValueError("Model character classes do not match the vocabulary")
         model_config.pretrained_path = None

@@ -25,7 +25,9 @@ pip install -e .
 atomseek predict molecule.png --weights weights/atomseek.safetensors --output prediction.json
 ```
 
-权重需要单独获取；默认模型配置对应 EMA 814004。CPU 推理增加 `--device cpu`。
+权重需要单独获取。默认模型在 384 像素输入上使用 256 个热图引导 Query，最多支持 256 个节点。
+旧版 EMA 814004 推理请加 `--config configs/inference-ema814004.json`。CPU 推理增加 `--device cpu`。
+`configs/train-drug5.json` 提供 Drug-5 占 5%、ChemDraw 占 20% 的训练采样示例。
 输入应为单个分子裁剪图，多分子页面检测由上层应用负责。
 
 ## 训练与评估
