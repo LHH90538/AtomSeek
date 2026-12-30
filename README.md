@@ -13,7 +13,7 @@
   <a href="LICENSE"><img alt="Code: Non-Commercial Share-Alike" src="https://img.shields.io/badge/Code-Non--Commercial%20Share--Alike-087E78?labelColor=24344E&amp;style=flat"></a>
 </p>
 
-<p align="center"><a href="docs/README.zh-CN.md">中文说明</a> · <a href="docs/inference.md">Inference</a> · <a href="docs/training.md">Training</a> · <a href="docs/weights.md">Weights</a> · <a href="docs/data-format.md">Data format</a> · <a href="LICENSE">License</a></p>
+<p align="center"><a href="docs/README.zh-CN.md">中文说明</a> · <a href="docs/inference.md">Inference</a> · <a href="docs/training.md">Training</a> · <a href="https://huggingface.co/Lanva/AtomSeek">Hugging Face</a> · <a href="docs/weights.md">Weights</a> · <a href="docs/data-format.md">Data format</a> · <a href="LICENSE">License</a></p>
 
 AtomSeek converts a molecule drawing into a positioned molecular graph (Mol-JSON)
 and, when representable, SMILES. It combines a Swin image encoder, parallel node
@@ -47,12 +47,14 @@ AtomSeek. No model or dataset is downloaded during installation.
 
 ## Recognize a molecule
 
-Obtain an authorized checkpoint separately, then run:
+Download the public [AtomSeek Q256 EMA 969312 checkpoint](https://huggingface.co/Lanva/AtomSeek) and
+its matching configuration and character vocabulary. No login is required.
+Run these commands from the repository root with a single cropped molecule image.
 
 ```bash
-atomseek predict molecule.png \
-  --weights weights/atomseek.safetensors \
-  --output prediction.json
+python -m pip install huggingface_hub
+python -c "from huggingface_hub import snapshot_download; snapshot_download('Lanva/AtomSeek', revision='q256-ema969312-20261228', local_dir='weights', token=False)"
+atomseek predict molecule.png --weights weights/atomseek.safetensors --config weights/inference.json --output prediction.json
 ```
 
 The default model uses 256 heatmap-guided queries, a 256-node capacity,
@@ -91,7 +93,7 @@ source sampling, and vocabulary compatibility.
 from PIL import Image
 from atomseek.inference import Predictor
 
-predictor = Predictor(weights="weights/atomseek.safetensors", device="cpu")
+predictor = Predictor("weights/inference.json", device="cpu")
 result = predictor.predict(Image.open("molecule.png").convert("RGB"))
 print(result["carbon"])  # positioned graph
 print(result["smiles"])  # None when conversion is unsupported

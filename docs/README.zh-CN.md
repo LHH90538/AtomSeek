@@ -13,19 +13,26 @@
   <a href="../LICENSE"><img alt="Code: Non-Commercial Share-Alike" src="https://img.shields.io/badge/Code-Non--Commercial%20Share--Alike-087E78?labelColor=24344E&amp;style=flat"></a>
 </p>
 
-<p align="center"><a href="../README.md">English</a> · <a href="weights.md">模型权重</a> · <a href="../LICENSE">代码许可</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="https://huggingface.co/Lanva/AtomSeek">Hugging Face</a> · <a href="weights.md">模型权重</a> · <a href="../LICENSE">代码许可</a></p>
 
 AtomSeek 使用 Swin-CARBON 将单个分子结构图片识别为带坐标的 Mol-JSON，
 并对可表示的结构输出 SMILES。训练、微调和推理使用同一份模型实现。
 
 ## 安装与推理
 
+从 [Hugging Face](https://huggingface.co/Lanva/AtomSeek) 下载公开的 Q256 EMA 969312 权重、字符表及配套配置，无需登录。
+在 Python 3.10 或更高版本的虚拟环境中运行以下命令。请将 molecule.png 替换为单个分子的结构图路径。
+
 ```bash
-pip install -e .
-atomseek predict molecule.png --weights weights/atomseek.safetensors --output prediction.json
+git clone https://github.com/LHH90538/AtomSeek.git
+cd AtomSeek
+python -m pip install -e .
+python -m pip install huggingface_hub
+python -c "from huggingface_hub import snapshot_download; snapshot_download('Lanva/AtomSeek', revision='q256-ema969312-20261228', local_dir='weights', token=False)"
+atomseek predict molecule.png --weights weights/atomseek.safetensors --config weights/inference.json --output prediction.json
 ```
 
-权重需要单独获取。默认模型在 384 像素输入上使用 256 个热图引导 Query，最多支持 256 个节点。
+默认模型在 384 像素输入上使用 256 个热图引导 Query，最多支持 256 个节点。
 旧版 EMA 814004 推理请加 `--config configs/inference-ema814004.json`。CPU 推理增加 `--device cpu`。
 `configs/train-drug5.json` 提供 Drug-5 占 5%、ChemDraw 占 20% 的训练采样示例。
 输入应为单个分子裁剪图，多分子页面检测由上层应用负责。
