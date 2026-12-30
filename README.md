@@ -13,11 +13,38 @@
   <a href="LICENSE"><img alt="Code: Non-Commercial Share-Alike" src="https://img.shields.io/badge/Code-Non--Commercial%20Share--Alike-087E78?labelColor=24344E&amp;style=flat"></a>
 </p>
 
+<p align="center"><a href="https://app.atomseek.top/"><strong>Website</strong></a> · <a href="https://app.atomseek.top/#recognize"><strong>Recognize online</strong></a> · <a href="https://app.atomseek.top/demo/atomseek-en.mp4?v=638-outputs">Watch the demo (35s)</a> · <a href="https://app.atomseek.top/#setup">Customize the setup prompt</a></p>
+
 <p align="center"><a href="docs/README.zh-CN.md">中文说明</a> · <a href="docs/inference.md">Inference</a> · <a href="docs/training.md">Training</a> · <a href="https://huggingface.co/Lanva/AtomSeek">Hugging Face</a> · <a href="docs/weights.md">Weights</a> · <a href="docs/data-format.md">Data format</a> · <a href="LICENSE">License</a></p>
 
 AtomSeek converts a molecule drawing into a positioned molecular graph (Mol-JSON)
 and, when representable, SMILES. It combines a Swin image encoder, parallel node
 queries, direct character decoding, bond prediction, and repeat-group prediction.
+
+<p align="center">
+  <a href="https://app.atomseek.top/demo/atomseek-en.mp4?v=638-outputs"><img src="docs/assets/atomseek-demo-en.webp" width="800" alt="AtomSeek web demo showing multi-panel detection, layout and stereochemistry, SMILES, Mol-JSON and ChemDraw paste"></a>
+</p>
+
+The video shows the hosted workspace. This repository provides single-molecule recognition, redraw and export components. The full web app and multi-panel detector are separate.
+
+## Set up AtomSeek locally with AI
+
+Copy the prompt below into an AI assistant with terminal access. You can also [choose your operating system, device and launch method](https://app.atomseek.top/#setup).
+
+<details>
+<summary>Show the deployment prompt</summary>
+
+```text
+Deploy AtomSeek locally and open the recognition page in my browser. Use https://app.atomseek.top/#recognize as the UI reference. Keep images and inference on my machine.
+
+1. Check my OS, Python 3.10+, hardware and existing checkout. If needed, clone https://github.com/LHH90538/AtomSeek and follow its README in a virtual environment. Prefer CUDA when available, otherwise use CPU.
+2. Download revision mol-json-q256-ema969312 from https://huggingface.co/Lanva/AtomSeek with the matching weights, configuration and vocabulary. Test atomseek predict on one cropped molecule.
+3. If the full workspace is available, follow its instructions to start the original UI and backend. With only the public repository, build a local page using a persistent Predictor and the renderer in browser/. Support upload, paste, side-by-side original and redraw, Mol-JSON, SMILES when available and ChemDraw CDXML export.
+4. Check for a compatible multi-panel detector and authorized weights. If present, recognize each crop and let me switch between molecules. Otherwise provide manual cropping and list the missing components.
+5. Bind only to 127.0.0.1. Open http://127.0.0.1:18110/#recognize once ready. If the port is busy, use a free one and update the URL. Test a single molecule and a multi-panel image. Report the device, working features, limitations and start/stop commands. Create a one-click launcher. If you cannot execute commands, give step-by-step instructions.
+```
+
+</details>
 
 ## Capabilities
 

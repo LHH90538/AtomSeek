@@ -13,10 +13,37 @@
   <a href="../LICENSE"><img alt="Code: Non-Commercial Share-Alike" src="https://img.shields.io/badge/Code-Non--Commercial%20Share--Alike-087E78?labelColor=24344E&amp;style=flat"></a>
 </p>
 
+<p align="center"><a href="https://app.atomseek.top/"><strong>官网</strong></a> · <a href="https://app.atomseek.top/#recognize"><strong>在线识别</strong></a> · <a href="https://app.atomseek.top/demo/atomseek-zh.mp4?v=638-outputs">观看介绍视频（35 秒）</a> · <a href="https://app.atomseek.top/#setup">定制部署提示词</a></p>
+
 <p align="center"><a href="../README.md">English</a> · <a href="https://huggingface.co/Lanva/AtomSeek">Hugging Face</a> · <a href="weights.md">模型权重</a> · <a href="../LICENSE">代码许可</a></p>
 
 AtomSeek 使用 Swin-B 将单个分子结构图片识别为带坐标的 Mol-JSON，
 并对可表示的结构输出 SMILES。训练、微调和推理使用同一份模型实现。
+
+<p align="center">
+  <a href="https://app.atomseek.top/demo/atomseek-zh.mp4?v=638-outputs"><img src="assets/atomseek-demo-zh.webp" width="800" alt="AtomSeek 官网演示，定位组图中的分子、保留布局与手性、导出 SMILES 和 Mol-JSON 并粘贴到 ChemDraw"></a>
+</p>
+
+视频展示官网工作台。公开仓库提供单分子识别、重绘和导出组件。完整工作台和组图检测器需要另行提供。
+
+## 用 AI 在本地部署 AtomSeek
+
+将下面的提示词复制给能操作本机的 AI 助手。也可以在[官网选择系统、推理设备和启动方式](https://app.atomseek.top/#setup)。
+
+<details>
+<summary>展开并复制部署提示词</summary>
+
+```text
+请在本机部署 AtomSeek，完成后在浏览器打开识别页。参考 https://app.atomseek.top/#recognize ，图片和推理都留在本机。
+
+1. 检查操作系统、Python 3.10+、硬件和现有项目。缺少源码时克隆 https://github.com/LHH90538/AtomSeek 。在独立虚拟环境中按 README 安装。优先使用可用的 CUDA，否则用 CPU。
+2. 从 https://huggingface.co/Lanva/AtomSeek 下载 mol-json-q256-ema969312 版本，保留配套的权重、配置和字符表。先用一张单分子图测试 atomseek predict。
+3. 若已有完整工作台，按其文档启动前后端，保留原版识别界面。若只有公开仓库，请用 Predictor 和 browser/ 下的渲染器搭建本地识别页，复用已加载的模型。支持上传、粘贴、原图与重绘对比、Mol-JSON、可转换时的 SMILES 和 ChemDraw CDXML 导出。
+4. 检查是否已安装兼容的组图检测器和授权权重。有则逐框识别并允许切换分子。缺少时提供手动裁剪并说明还需哪些组件。
+5. 仅监听 127.0.0.1，优先用 18110 端口。服务就绪后打开 http://127.0.0.1:18110/#recognize ，若端口冲突请同步更新地址。测试单分子和组图，报告实际设备、可用功能、限制和启停命令，并创建一键启动入口。无法直接操作时请给出分步命令。
+```
+
+</details>
 
 ## 安装与推理
 
