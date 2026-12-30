@@ -1,8 +1,10 @@
 <p align="center">
+  <a href="https://app.atomseek.top/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/atomseek-dark.svg">
     <img src="assets/atomseek-light.svg" width="420" alt="AtomSeek">
   </picture>
+  </a>
 </p>
 
 <p align="center"><strong>化学结构图识别</strong></p>
@@ -13,7 +15,7 @@
   <a href="../LICENSE"><img alt="Code: Non-Commercial Share-Alike" src="https://img.shields.io/badge/Code-Non--Commercial%20Share--Alike-087E78?labelColor=24344E&amp;style=flat"></a>
 </p>
 
-<p align="center"><a href="https://app.atomseek.top/"><strong>官网</strong></a> · <a href="https://app.atomseek.top/#recognize"><strong>在线识别</strong></a> · <a href="https://app.atomseek.top/demo/atomseek-zh.mp4?v=638-outputs">观看介绍视频（35 秒）</a> · <a href="https://app.atomseek.top/#setup">定制部署提示词</a></p>
+<h2 align="center"><a href="https://app.atomseek.top/">app.atomseek.top</a> &nbsp;·&nbsp; <a href="https://app.atomseek.top/#recognize">在线识别 →</a></h2>
 
 <p align="center"><a href="../README.md">English</a> · <a href="https://huggingface.co/Lanva/AtomSeek">Hugging Face</a> · <a href="weights.md">模型权重</a> · <a href="../LICENSE">代码许可</a></p>
 

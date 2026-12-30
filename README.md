@@ -1,8 +1,10 @@
 <p align="center">
+  <a href="https://app.atomseek.top/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/atomseek-dark.svg">
     <img src="docs/assets/atomseek-light.svg" width="420" alt="AtomSeek">
   </picture>
+  </a>
 </p>
 
 <p align="center"><strong>Optical Chemical Structure Recognition</strong></p>
@@ -13,9 +15,9 @@
   <a href="LICENSE"><img alt="Code: Non-Commercial Share-Alike" src="https://img.shields.io/badge/Code-Non--Commercial%20Share--Alike-087E78?labelColor=24344E&amp;style=flat"></a>
 </p>
 
-<p align="center"><a href="https://app.atomseek.top/"><strong>Website</strong></a> · <a href="https://app.atomseek.top/#recognize"><strong>Recognize online</strong></a> · <a href="https://app.atomseek.top/demo/atomseek-en.mp4?v=638-outputs">Watch the demo (35s)</a> · <a href="https://app.atomseek.top/#setup">Customize the setup prompt</a></p>
+<h2 align="center"><a href="https://app.atomseek.top/">app.atomseek.top</a> &nbsp;·&nbsp; <a href="https://app.atomseek.top/#recognize">Recognize online →</a></h2>
 
-<p align="center"><a href="docs/README.zh-CN.md">中文说明</a> · <a href="docs/inference.md">Inference</a> · <a href="docs/training.md">Training</a> · <a href="https://huggingface.co/Lanva/AtomSeek">Hugging Face</a> · <a href="docs/weights.md">Weights</a> · <a href="docs/data-format.md">Data format</a> · <a href="LICENSE">License</a></p>
+<p align="center"><a href="docs/README.zh-CN.md">中文说明</a> · <a href="docs/inference.md">Inference</a> · <a href="https://huggingface.co/Lanva/AtomSeek">Hugging Face</a> · <a href="docs/weights.md">Weights</a> · <a href="LICENSE">License</a></p>
 
 AtomSeek converts a molecule drawing into a positioned molecular graph (Mol-JSON)
 and, when representable, SMILES. It combines a Swin image encoder, parallel node
