@@ -6,9 +6,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from swin_carbon.schema import generic_ring_atom, canonicalize, label_text, node_class, LABEL_CLASS
-from swin_carbon.soft_adaptive import deduplicate, text_width
-from swin_carbon.soft import deduplicate as fixed_deduplicate
+from swin_mol_json.schema import (
+    generic_ring_atom,
+    canonicalize,
+    label_text,
+    node_class,
+    LABEL_CLASS,
+)
+from swin_mol_json.soft_adaptive import deduplicate, text_width
+from swin_mol_json.soft import deduplicate as fixed_deduplicate
 from atomseek.postprocess import final_display_graph
 
 

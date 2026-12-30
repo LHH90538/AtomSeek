@@ -8,11 +8,11 @@ import ast
 import math
 import re
 from rdkit import Chem
-from .carbon_smiles.converter import from_carbon
+from .mol_json_smiles.converter import from_mol_json
 
 
 def from_graph(graph, image_size=(768, 768)):
-    from swin_carbon.schema import validate
+    from swin_mol_json.schema import validate
 
     validate(graph)
     if len(image_size) != 2 or any(not math.isfinite(v) or v <= 0 for v in image_size):
@@ -39,7 +39,7 @@ def from_graph(graph, image_size=(768, 768)):
         ],
     }
     captured = []
-    from_carbon(
+    from_mol_json(
         reduced,
         image_size,
         remove_isolated_h=False,

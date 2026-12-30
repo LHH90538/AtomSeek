@@ -19,8 +19,8 @@ import torch.distributed as dist
 from torch import nn
 from torch.nn.parallel import DistributedDataParallel
 from safetensors.torch import load_file, save_file
-from .model import Carbon2Model, ModelConfig
-from .bond_upgrade import upgrade_carbon_state
+from .model import AtomSeekModel, ModelConfig
+from .bond_upgrade import upgrade_mol_json_state
 from .registry import LEGACY_BONDS
 from .losses import Criterion
 from .mixture import Dataset, BatchSampler, collate, MultiScaleSchedule
@@ -174,7 +174,7 @@ def train(config_path, resume=None):
     mc = ModelConfig.load(config["model"])
     mc.character_classes = len(vocabulary.tokens)
     mc.pretrained_path = None
-    model = Carbon2Model(mc).to(device)
+    model = AtomSeekModel(mc).to(device)
     # A full resume checkpoint supplies every parameter, including expanded heads.
     if not resume:
         initial_path = config.get("initial_weights")
@@ -184,7 +184,7 @@ def train(config_path, resume=None):
         if rows != len(mc.active_bonds) + 1:
             if rows != len(LEGACY_BONDS) + 1:
                 raise ValueError("Unknown initial bond vocabulary")
-            initial = upgrade_carbon_state(initial, LEGACY_BONDS, mc.active_bonds)
+            initial = upgrade_mol_json_state(initial, LEGACY_BONDS, mc.active_bonds)
         model.load_state_dict(initial)
     encoder = list(model.backbone.encoder.parameters())
     ids = {id(p) for p in encoder}

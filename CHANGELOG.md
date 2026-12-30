@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Breaking API change: use `result["mol_json"]` for the cleaned graph and
+  `result["raw_mol_json"]` for the unprocessed graph. Update downstream readers
+  when upgrading. Graph fields and model tensor names are unchanged.
+- Use `atomseek.mol_json_smiles.from_mol_json` for conversion and
+  `window.MolJSON` from `browser/mol_json_renderer.js` for browser rendering.
+
 - Guide all 256 queries with heatmap peaks and raise the node limit to 256.
 - Report 129–256 node graphs separately and preserve legacy EMA 814004 inference.
 - Add configurable source sampling and a Drug-5 training example.

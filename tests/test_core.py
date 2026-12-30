@@ -10,8 +10,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from swin_carbon.soft import scores, deduplicate
-from swin_carbon.mixture import BatchSampler
+from swin_mol_json.soft import scores, deduplicate
+from swin_mol_json.mixture import BatchSampler
 
 
 class SoftPolicyTests(unittest.TestCase):
@@ -82,9 +82,9 @@ class SamplerTests(unittest.TestCase):
 class DirectTextTests(unittest.TestCase):
     def test_teacher_causality_and_repeated_characters(self):
         import torch
-        from swin_carbon.data import Vocabulary
-        from swin_carbon.model import ModelConfig
-        from swin_carbon.text import NodeTextDecoder
+        from swin_mol_json.data import Vocabulary
+        from swin_mol_json.model import ModelConfig
+        from swin_mol_json.text import NodeTextDecoder
 
         torch.set_num_threads(1)
         torch.manual_seed(1)
@@ -118,10 +118,10 @@ class DirectTextTests(unittest.TestCase):
 
     def test_box_free_graph_character_backward_without_optimizer(self):
         import torch
-        from swin_carbon.data import Vocabulary
-        from swin_carbon.model import ModelConfig, Carbon2Model
-        from swin_carbon.losses import Criterion
-        from swin_carbon.schema import node_class
+        from swin_mol_json.data import Vocabulary
+        from swin_mol_json.model import ModelConfig, AtomSeekModel
+        from swin_mol_json.losses import Criterion
+        from swin_mol_json.schema import node_class
 
         torch.set_num_threads(1)
         torch.manual_seed(2)
@@ -143,7 +143,7 @@ class DirectTextTests(unittest.TestCase):
             dropout=0,
             gradient_checkpointing=False,
         )
-        model = Carbon2Model(c)
+        model = AtomSeekModel(c)
         images = torch.rand(1, 3, 64, 64)
         target = dict(
             classes=torch.tensor([node_class("C"), node_class("[Me]")]),

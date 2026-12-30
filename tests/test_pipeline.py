@@ -11,7 +11,7 @@ import unittest
 from PIL import Image
 from atomseek.datasets import prepare_dataset
 from atomseek.training import launch
-from swin_carbon.data import sha256
+from swin_mol_json.data import sha256
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -160,6 +160,8 @@ class CommandTests(unittest.TestCase):
             )
             self.assertEqual(inference.returncode, 0, inference.stdout + inference.stderr)
             result = json.loads(inference.stdout)
+            self.assertIn("mol_json", result)
+            self.assertIn("raw_mol_json", result)
             self.assertEqual(result["checkpoint_step"], 1)
             self.assertEqual(result["image_size"], [64, 64])
             evaluation = subprocess.run(

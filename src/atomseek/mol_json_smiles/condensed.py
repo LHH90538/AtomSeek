@@ -487,5 +487,5 @@ def inspect_condensed(text):
         "atoms": f.mol.GetNumAtoms(),
         "note": "Ellipsis is not expanded into a fabricated molecule."
         if match
-        else "Ports must be bound to the actual external CARBON neighbors.",
+        else "Ports must be bound to the actual external Mol-JSON neighbors.",
     }

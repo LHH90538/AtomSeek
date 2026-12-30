@@ -31,7 +31,7 @@ BONDS = {
 }
 LEGACY_BONDS = tuple(range(1, 14))
 ACTIVE_BONDS = (*LEGACY_BONDS, 14)
-REGISTRY_VERSION = "carbon14-user-bonds-1-14-arc-v4"
+REGISTRY_VERSION = "mol-json-bonds-1-14-arc-v4"
 
 
 def class_mapping(active=ACTIVE_BONDS):

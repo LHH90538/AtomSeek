@@ -1,4 +1,4 @@
-/* Independent compact-carbon-v1.3 renderer. No source image, molecule or scene input. */
+/* Independent mol-json-v1 renderer. No source image, molecule or scene input. */
 (() => {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg';
@@ -18,7 +18,7 @@
     return e;
   }
   function validate(g) {
-    const fail=s=>{throw Error('CARBON-1.3：'+s)};
+    const fail=s=>{throw Error('Mol-JSON：'+s)};
     if(!g||typeof g!=='object'||Array.isArray(g))fail('需要图对象');
     const keys=Object.keys(g);
     if(['symbols','coords','bonds'].some(k=>!keys.includes(k))||keys.some(k=>!['symbols','coords','bonds','brackets'].includes(k)))fail('字段应为 symbols / coords / bonds，可选 brackets');
@@ -91,7 +91,7 @@
     const coords=g.coords.map(([x,y])=>[x*width/1000,y*height/1000]);
     const bondLength=median(g.bonds.filter(e=>e[2]!==9).map(([a,b])=>dist(coords[a],coords[b])));
     const sw=bondLength*.028,fs=bondLength*.39,sep=bondLength*.095,black='#202020';
-    const svg=element('svg',{xmlns:NS,viewBox:`0 0 ${width} ${height}`,width,height,role:'img','aria-label':'CARBON-1.3 标注重绘','data-renderer':'compact-carbon-v1.3'});
+    const svg=element('svg',{xmlns:NS,viewBox:`0 0 ${width} ${height}`,width,height,role:'img','aria-label':'Mol-JSON 标注重绘','data-renderer':'mol-json-v1'});
     svg.append(element('rect',{width,height,fill:'white'}));
     const annotations=element('g',{'data-layer':'annotations'}),bonds=element('g',{'data-layer':'bonds'}),labels=element('g',{'data-layer':'nodes'});
     const ctx=document.createElement('canvas').getContext('2d');
@@ -281,7 +281,7 @@
     }
     // Port is the existing endpoint at the center of a perpendicular wavy boundary.
     infos.forEach((info,i)=>{if(!info.port)return;const edge=g.bonds.find(e=>e[0]===i||e[1]===i),p=coords[i],neighbor=edge?coords[edge[0]===i?edge[1]:edge[0]]:[p[0]-bondLength,p[1]],l=dist(neighbor,p)||1,nx=-(p[1]-neighbor[1])/l,ny=(p[0]-neighbor[0])/l,ux=ny,uy=-nx,span=bondLength*.55,steps=8;let d='';for(let k=0;k<=steps*4;k++){const s=(k/(steps*4)-.5)*span,amp=Math.sin(s/span*4*Math.PI)*bondLength*.035,pt=[p[0]+nx*s+ux*amp,p[1]+ny*s+uy*amp];d+=(k?' L ':'M ')+pt.join(' ')}path(annotations,d,{'data-port':i})});
-    // CARBON stores membership, not bracket geometry: reconstruct orientation from crossing bonds.
+    // Mol-JSON stores membership, not bracket geometry: reconstruct orientation from crossing bonds.
     const repeatBoxes=[];
     for(const [index,bracket] of (g.brackets||[]).entries()) {
       const inside=new Set(bracket.atoms),crossings=g.bonds.filter(([a,b,t])=>t!==9&&(inside.has(a)!==inside.has(b))),center=mean(bracket.atoms.map(i=>coords[i]));
@@ -320,10 +320,10 @@
     return svg;
   }
   function renderBundle(bundle,options={}) {
-    if(!bundle||bundle.format!=='carbon13-render-bundle-v1'||bundle.coordinate_system!=='original_image_independent_xy_0_1000')throw Error('需要原图独立归一化坐标的重绘包');
+    if(!bundle||bundle.format!=='mol-json-render-bundle-v1'||bundle.coordinate_system!=='original_image_independent_xy_0_1000')throw Error('需要原图独立归一化坐标的重绘包');
     const size=bundle.image_size;
     if(!Array.isArray(size)||size.length!==2||size.some(v=>!Number.isFinite(v)||v<=0))throw Error('重绘包缺少有效的原图宽高');
     return render(bundle.graph,{...options,width:size[0],height:size[1]});
   }
-  window.Carbon13=Object.freeze({render,renderBundle,validate,version:'compact-carbon-v1.3',revision:'aligned-main-20261221',arcLayoutVersion:'adaptive-v1',genericRingVersion:'generic-ring-vertices-v2'});
+  window.MolJSON=Object.freeze({render,renderBundle,validate,version:'mol-json-v1',revision:'aligned-main-20261221',arcLayoutVersion:'adaptive-v1',genericRingVersion:'generic-ring-vertices-v2'});
 })();

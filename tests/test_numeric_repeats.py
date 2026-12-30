@@ -3,7 +3,7 @@
 import copy
 import unittest
 from rdkit import Chem
-from atomseek.carbon_smiles import from_carbon, safe
+from atomseek.mol_json_smiles import from_mol_json, safe
 
 
 def chain(symbols, brackets):
@@ -18,7 +18,7 @@ def chain(symbols, brackets):
 class NumericRepeatTests(unittest.TestCase):
     def assertSmiles(self, graph, expected):
         before = copy.deepcopy(graph)
-        result = from_carbon(graph)
+        result = from_mol_json(graph)
         self.assertEqual(result["canonical_smiles"], Chem.MolToSmiles(Chem.MolFromSmiles(expected)))
         self.assertEqual(graph, before)
         return result
@@ -98,34 +98,34 @@ class NumericRepeatTests(unittest.TestCase):
     def test_invalid_numeric_forms_are_not_coerced(self):
         for count in [True, 3.5, "-1", "n=3"]:
             graph = chain(["C", "C", "O"], [{"atoms": [1], "repeat": count}])
-            self.assertFalse(safe(from_carbon, graph)["ok"])
+            self.assertFalse(safe(from_mol_json, graph)["ok"])
 
     def test_mismatched_boundary_order_and_disconnected_units_fail(self):
         graph = chain(["C", "C", "O"], [{"atoms": [1], "repeat": "2"}])
         graph["bonds"][0][2] = 2
-        self.assertFalse(safe(from_carbon, graph)["ok"])
+        self.assertFalse(safe(from_mol_json, graph)["ok"])
         graph = chain(["C"] * 5, [{"atoms": [1, 3], "repeat": "2"}])
-        self.assertFalse(safe(from_carbon, graph)["ok"])
+        self.assertFalse(safe(from_mol_json, graph)["ok"])
 
     def test_variable_and_range_remain_non_smiles(self):
         for count in ["n", "m", "2-4", "3.5"]:
             graph = chain(["C", "C", "O"], [{"atoms": [1], "repeat": count}])
-            self.assertFalse(safe(from_carbon, graph)["ok"])
+            self.assertFalse(safe(from_mol_json, graph)["ok"])
 
     def test_ambiguous_attachment_and_partial_overlap_fail(self):
         graph = chain(["C", "C", "O"], [{"atoms": [0], "repeat": "3"}])
-        self.assertFalse(safe(from_carbon, graph)["ok"])
+        self.assertFalse(safe(from_mol_json, graph)["ok"])
         graph = chain(
             ["C"] * 5, [{"atoms": [1, 2], "repeat": "2"}, {"atoms": [2, 3], "repeat": "2"}]
         )
-        self.assertFalse(safe(from_carbon, graph)["ok"])
+        self.assertFalse(safe(from_mol_json, graph)["ok"])
 
     def test_count_and_size_are_bounded(self):
         self.assertFalse(
-            safe(from_carbon, chain(["C", "C", "O"], [{"atoms": [1], "repeat": "257"}]))["ok"]
+            safe(from_mol_json, chain(["C", "C", "O"], [{"atoms": [1], "repeat": "257"}]))["ok"]
         )
         self.assertFalse(
-            safe(from_carbon, chain(["C"] * 10, [{"atoms": list(range(1, 9)), "repeat": "256"}]))[
+            safe(from_mol_json, chain(["C"] * 10, [{"atoms": list(range(1, 9)), "repeat": "256"}]))[
                 "ok"
             ]
         )
@@ -148,9 +148,11 @@ class NumericRepeatTests(unittest.TestCase):
         original = copy.deepcopy(graph)
         original.pop("brackets")
         old = Chem.FindMolChiralCenters(
-            Chem.MolFromSmiles(from_carbon(original)["canonical_smiles"])
+            Chem.MolFromSmiles(from_mol_json(original)["canonical_smiles"])
         )
-        new = Chem.FindMolChiralCenters(Chem.MolFromSmiles(from_carbon(graph)["canonical_smiles"]))
+        new = Chem.FindMolChiralCenters(
+            Chem.MolFromSmiles(from_mol_json(graph)["canonical_smiles"])
+        )
         self.assertTrue(old)
         self.assertEqual([label for _, label in old], [label for _, label in new])
 
@@ -162,7 +164,7 @@ class NumericRepeatTests(unittest.TestCase):
         original.pop("brackets")
 
         def stereo(value):
-            mol = Chem.MolFromSmiles(from_carbon(value)["canonical_smiles"])
+            mol = Chem.MolFromSmiles(from_mol_json(value)["canonical_smiles"])
             return [
                 bond.GetStereo()
                 for bond in mol.GetBonds()
@@ -181,9 +183,11 @@ class NumericRepeatTests(unittest.TestCase):
         original = copy.deepcopy(graph)
         original.pop("brackets")
         old = Chem.FindMolChiralCenters(
-            Chem.MolFromSmiles(from_carbon(original)["canonical_smiles"])
+            Chem.MolFromSmiles(from_mol_json(original)["canonical_smiles"])
         )
-        new = Chem.FindMolChiralCenters(Chem.MolFromSmiles(from_carbon(graph)["canonical_smiles"]))
+        new = Chem.FindMolChiralCenters(
+            Chem.MolFromSmiles(from_mol_json(graph)["canonical_smiles"])
+        )
         self.assertEqual([label for _, label in old] * 2, [label for _, label in new])
 
     def test_zero_repeat_preserves_both_external_stereocenters(self):
@@ -215,9 +219,11 @@ class NumericRepeatTests(unittest.TestCase):
         original = copy.deepcopy(graph)
         original.pop("brackets")
         old = Chem.FindMolChiralCenters(
-            Chem.MolFromSmiles(from_carbon(original)["canonical_smiles"])
+            Chem.MolFromSmiles(from_mol_json(original)["canonical_smiles"])
         )
-        new = Chem.FindMolChiralCenters(Chem.MolFromSmiles(from_carbon(graph)["canonical_smiles"]))
+        new = Chem.FindMolChiralCenters(
+            Chem.MolFromSmiles(from_mol_json(graph)["canonical_smiles"])
+        )
         self.assertEqual(sorted(label for _, label in old), sorted(label for _, label in new))
 
     def test_internal_stereochemistry_is_copied(self):
@@ -238,9 +244,11 @@ class NumericRepeatTests(unittest.TestCase):
         original = copy.deepcopy(graph)
         original.pop("brackets")
         old = Chem.FindMolChiralCenters(
-            Chem.MolFromSmiles(from_carbon(original)["canonical_smiles"])
+            Chem.MolFromSmiles(from_mol_json(original)["canonical_smiles"])
         )
-        new = Chem.FindMolChiralCenters(Chem.MolFromSmiles(from_carbon(graph)["canonical_smiles"]))
+        new = Chem.FindMolChiralCenters(
+            Chem.MolFromSmiles(from_mol_json(graph)["canonical_smiles"])
+        )
         self.assertEqual(len(old), 1)
         self.assertEqual([old[0][1]] * 2, [label for _, label in new])
 

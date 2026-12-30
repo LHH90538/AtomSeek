@@ -15,7 +15,7 @@
 
 <p align="center"><a href="../README.md">English</a> · <a href="https://huggingface.co/Lanva/AtomSeek">Hugging Face</a> · <a href="weights.md">模型权重</a> · <a href="../LICENSE">代码许可</a></p>
 
-AtomSeek 使用 Swin-CARBON 将单个分子结构图片识别为带坐标的 Mol-JSON，
+AtomSeek 使用 Swin-B 将单个分子结构图片识别为带坐标的 Mol-JSON，
 并对可表示的结构输出 SMILES。训练、微调和推理使用同一份模型实现。
 
 ## 安装与推理
@@ -28,11 +28,12 @@ git clone https://github.com/LHH90538/AtomSeek.git
 cd AtomSeek
 python -m pip install -e .
 python -m pip install huggingface_hub
-python -c "from huggingface_hub import snapshot_download; snapshot_download('Lanva/AtomSeek', revision='q256-ema969312-20261228', local_dir='weights', token=False)"
+python -c "from huggingface_hub import snapshot_download; snapshot_download('Lanva/AtomSeek', revision='mol-json-q256-ema969312', local_dir='weights', token=False)"
 atomseek predict molecule.png --weights weights/atomseek.safetensors --config weights/inference.json --output prediction.json
 ```
 
 默认模型在 384 像素输入上使用 256 个热图引导 Query，最多支持 256 个节点。
+推理结果中的 `mol_json` 为后处理后的分子图，`raw_mol_json` 为原始预测图。详见 [Mol-JSON 格式](data-format.md)。
 旧版 EMA 814004 推理请加 `--config configs/inference-ema814004.json`。CPU 推理增加 `--device cpu`。
 `configs/train-drug5.json` 提供 Drug-5 占 5%、ChemDraw 占 20% 的训练采样示例。
 输入应为单个分子裁剪图，多分子页面检测由上层应用负责。

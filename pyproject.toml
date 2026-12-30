@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "atomseek"
 version = "0.2.0"
-description = "Optical chemical structure recognition with Swin-CARBON"
+description = "Optical chemical structure recognition with AtomSeek"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "LicenseRef-AtomSeek-NC-SA-1.0"
@@ -42,8 +42,8 @@ Issues = "https://github.com/LHH90538/AtomSeek/issues"
 where = ["src"]
 
 [tool.setuptools.package-data]
-atomseek = ["resources/*.json", "carbon_smiles/*.json"]
-swin_carbon = ["resources/*.json"]
+atomseek = ["resources/*.json", "mol_json_smiles/*.json"]
+swin_mol_json = ["resources/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

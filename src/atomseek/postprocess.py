@@ -29,7 +29,7 @@ def normalize(graph):
 
 """Remove prediction-only, bond-isolated ordinary C/H/O/N nodes after deduplication."""
 
-from swin_carbon.schema import validate
+from swin_mol_json.schema import validate
 
 ISOLATED_VERSION = "prediction-isolated-ordinary-chon-v2"
 
@@ -92,8 +92,8 @@ def after_dedup(graph, info):
 
 
 """Final prediction cleanup, preserving every surviving original bond type."""
-from swin_carbon.soft_adaptive import deduplicate as adaptive_deduplicate
-from swin_carbon.soft import deduplicate as fixed_deduplicate
+from swin_mol_json.soft_adaptive import deduplicate as adaptive_deduplicate
+from swin_mol_json.soft import deduplicate as fixed_deduplicate
 
 VERSION = "display-dedup-neutral-metal-isolated-chon-preserve-bonds-v3"
 

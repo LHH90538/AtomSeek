@@ -3,7 +3,7 @@
 from functools import lru_cache
 from collections import Counter
 from rdkit import Chem
-from .carbon_smiles.compat import all_aliases, POLICIES, TABLE_LABELS
+from .mol_json_smiles.compat import all_aliases, POLICIES, TABLE_LABELS
 
 
 def _replacement(fragment, root: int, degree: int, orders=None) -> str:

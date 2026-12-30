@@ -1,15 +1,15 @@
 # SVG renderer
 
-Load `carbon_renderer.js` in a browser. It has no build step or external runtime
-dependency and exposes `window.Carbon13` for compatibility with existing hosts.
+Load `mol_json_renderer.js` in a browser. It has no build step or external runtime
+dependency and exposes `window.MolJSON` for rendering Mol-JSON graphs.
 
 ```html
-<script src="carbon_renderer.js"></script>
+<script src="mol_json_renderer.js"></script>
 <script>
 const graph = {
   symbols: ["C", "O"], coords: [[250, 500], [750, 500]], bonds: [[0, 1, 1]]
 };
-document.body.append(Carbon13.render(graph, {width: 384, height: 384}));
+document.body.append(MolJSON.render(graph, {width: 384, height: 384}));
 </script>
 ```
 

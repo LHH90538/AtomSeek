@@ -53,7 +53,7 @@ Run these commands from the repository root with a single cropped molecule image
 
 ```bash
 python -m pip install huggingface_hub
-python -c "from huggingface_hub import snapshot_download; snapshot_download('Lanva/AtomSeek', revision='q256-ema969312-20261228', local_dir='weights', token=False)"
+python -c "from huggingface_hub import snapshot_download; snapshot_download('Lanva/AtomSeek', revision='mol-json-q256-ema969312', local_dir='weights', token=False)"
 atomseek predict molecule.png --weights weights/atomseek.safetensors --config weights/inference.json --output prediction.json
 ```
 
@@ -95,7 +95,7 @@ from atomseek.inference import Predictor
 
 predictor = Predictor("weights/inference.json", device="cpu")
 result = predictor.predict(Image.open("molecule.png").convert("RGB"))
-print(result["carbon"])  # positioned graph
+print(result["mol_json"])  # positioned graph
 print(result["smiles"])  # None when conversion is unsupported
 ```
 

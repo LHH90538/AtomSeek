@@ -62,7 +62,7 @@ def expand_optimizer(optimizer, parameter_names, old_state, new_state):
     return result
 
 
-def upgrade_carbon_state(state, old_active, new_active):
+def upgrade_mol_json_state(state, old_active, new_active):
     return expand_state(
         state,
         [None, *old_active],

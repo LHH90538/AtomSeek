@@ -1,5 +1,5 @@
-"""Evaluation-only CARBON converter with condensed formulas and directed wedges.
-Original CARBON schema, training source, labels and checkpoints are unchanged.
+"""Evaluation-only Mol-JSON converter with condensed formulas and directed wedges.
+Original Mol-JSON schema, training source, labels and checkpoints are unchanged.
 """
 
 import copy, math, threading, hashlib
@@ -265,7 +265,7 @@ def infer_wedges(rw, positions, edges, collapsed_centers, *, infer_type13):
     return records.get(13, []), records[8]
 
 
-def from_carbon(
+def from_mol_json(
     graph,
     image_size=(768, 768),
     *,
@@ -402,7 +402,7 @@ def from_carbon(
             # RDKit cannot also use a wedged single bond as a double-bond slash hint:
             # leaving it wedged here can erase a neighboring, explicitly assigned E/Z.
             # Release only those consumed drawing hints, retaining the atom chiral tags,
-            # uncertain bonds and all original CARBON bond types/directions.
+            # uncertain bonds and all original Mol-JSON bond types/directions.
             for bond in mol.GetBonds():
                 if bond.GetBondDir() in (Chem.BondDir.BEGINWEDGE, Chem.BondDir.BEGINDASH):
                     bond.SetBondDir(Chem.BondDir.NONE)
@@ -484,7 +484,7 @@ identity = compat.identity
 def policy():
     return {
         "version": VERSION,
-        "wedge_adjacent_ez": "Consume wedge directions into tetrahedral atom tags before generating double-bond neighbor directions; preserve both tetrahedral and E/Z stereo without changing CARBON graphs.",
+        "wedge_adjacent_ez": "Consume wedge directions into tetrahedral atom tags before generating double-bond neighbor directions; preserve both tetrahedral and E/Z stereo without changing Mol-JSON graphs.",
         "base_compatibility": compat.policy(),
         "type13": "Unique potential tetrahedral carbon endpoint becomes narrow/start endpoint of hashed wedge; no/both candidate endpoints, conflicting indicators or degenerate geometry remain unresolved. No gold-guided stereo inference.",
         "condensed": "Fallback after fixed abbreviation lookup; shared table templates plus named/numbered/primed R/Ar atoms compose with explicit-H, halogen, carbonyl, branch and numeric-repeat grammar. Fixed one/two-port fragments reuse their attachment contracts. No ellipsis completion or guessed formula branching. Two different external ports require symmetry or explicit neighbor order.",

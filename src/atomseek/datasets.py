@@ -11,8 +11,8 @@ import tempfile
 
 import numpy as np
 from PIL import Image
-from swin_carbon.data import Vocabulary, atomic_json, sha256
-from swin_carbon.schema import label_text, validate
+from swin_mol_json.data import Vocabulary, atomic_json, sha256
+from swin_mol_json.schema import label_text, validate
 
 
 def prepare_dataset(train, output, valid=None, vocabulary=None):

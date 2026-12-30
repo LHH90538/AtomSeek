@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 
 from PIL import Image
-from swin_carbon.data import read_jsonl
-from swin_carbon.soft import scores
+from swin_mol_json.data import read_jsonl
+from swin_mol_json.soft import scores
 
 
 def evaluate(predictor, dataset, split="valid", output=None):
@@ -21,7 +21,7 @@ def evaluate(predictor, dataset, split="valid", output=None):
             with Image.open(row["image"]) as image:
                 images.append(image.convert("RGB"))
         for row, prediction in zip(group, predictor.predict_many(images)):
-            graph = prediction.get("carbon")
+            graph = prediction.get("mol_json")
             if graph is None:
                 invalid += 1
                 comparison = None
@@ -35,7 +35,7 @@ def evaluate(predictor, dataset, split="valid", output=None):
         invalid=invalid,
         strict_accuracy=strict / len(rows),
         soft_accuracy=soft / len(rows),
-        soft_policy="swin_carbon.soft",
+        soft_policy="swin_mol_json.soft",
         prediction_graph="postprocessed_bond_types_preserved",
         model=predictor.details,
     )

@@ -1,6 +1,6 @@
 # Training and evaluation
 
-The training and inference packages use the same `swin_carbon` model classes.
+The training and inference packages use the same `swin_mol_json` model classes.
 This repository starts training only when you explicitly run `atomseek train`;
 it does not install services or control other processes.
 
@@ -88,6 +88,6 @@ The report includes strict/soft graph accuracy and invalid counts. All samples
 remain in the denominator, including invalid predictions. Per-sample predictions
 and comparisons are written beside the report as `.predictions.jsonl`. Evaluation
 uses displayed postprocessing that preserves surviving original bond types;
-soft equivalence is defined in `swin_carbon.soft`. It does not silently select
+soft equivalence is defined in `swin_mol_json.soft`. It does not silently select
 checkpoints or alter labels. Evaluation manifests and molecules should be held
 out from training according to your intended scientific protocol.

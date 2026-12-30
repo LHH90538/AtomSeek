@@ -1,4 +1,4 @@
-"""Explicit, target-independent CARBON/extended-SMILES conversion for ACS evaluation.
+"""Explicit, target-independent Mol-JSON/extended-SMILES conversion for ACS evaluation.
 
 No valence repair, salt stripping, tautomer merging, or GT-guided graph changes.
 Query labels have stable atom-map IDs so R, R1, R2 and R' remain distinct.
@@ -12,10 +12,10 @@ from pathlib import Path
 import re
 from rdkit import Chem, rdBase
 from rdkit.Geometry import Point3D
-from swin_carbon.schema import ELEMENTS, validate
+from swin_mol_json.schema import ELEMENTS, validate
 
 RULE_PATH = Path(__file__).resolve().parent / "resources/abbreviations.json"
-VERSION = "acs-carbon-to-smiles-v1"
+VERSION = "acs-mol-json-to-smiles-v1"
 NEUTRAL_H = {
     "OH": "O",
     "HO": "O",
@@ -102,9 +102,9 @@ def atom_for_symbol(symbol):
         if m[5]:
             atom.SetFormalCharge(int(m[4] or 1) * (1 if m[5] == "+" else -1))
         return atom, None
-    # Bare bracketed element labels are not CARBON radical notation: [N] is
+    # Bare bracketed element labels are not Mol-JSON radical notation: [N] is
     # an unrecognized literal label, not the SMILES three-radical nitrogen.
-    # Actual CARBON radicals require the explicit dot, e.g. [N•].
+    # Actual Mol-JSON radicals require the explicit dot, e.g. [N•].
     if text not in ELEMENTS and not re.fullmatch(
         r"(R\d*|R\'+|X\d*|Y\d*|Z\d*|Ar\d*|G|M|L|EDG|EWG|TAG\w*)", text
     ):
@@ -240,7 +240,7 @@ def from_reference(smiles):
     return result
 
 
-def from_carbon(graph, image_size=(768, 768)):
+def from_mol_json(graph, image_size=(768, 768)):
     validate(graph)
     if any(t == 14 for a, b, t in graph["bonds"]):
         raise ConversionError("arc_bond_has_no_defined_molecular_order")
@@ -360,7 +360,7 @@ def policy():
         "stereo": "Tetrahedral stereo from5/6 narrow-to-wide wedges and y-inverted2D coordinates; E/Z from definite2 double-bond substituent geometry; retain uncertain10/11 as unassigned",
         "bonds": "1/2/3/4 conventional;5/6 single with tetra stereo;8/13 single visual styles;12 directed dative;7/9 or repeats fail conversion explicitly",
         "secondary_metric": "Remove stereochemistry only, preserving isotope and charge information",
-        "CARBON_predictions_modified": False,
+        "mol_json_predictions_modified": False,
         "reference_used_to_repair_predictions": False,
         "documentation": [
             "https://www.rdkit.org/docs/RDKit_Book.html",

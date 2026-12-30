@@ -8,7 +8,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from swin_carbon.mixture import BatchSampler, Dataset, MultiScaleSchedule, collate
+from swin_mol_json.mixture import BatchSampler, Dataset, MultiScaleSchedule, collate
 
 POLICY = dict(sizes=[384, 512, 768], probabilities=[1 / 3] * 3, selection="per_global_microbatch")
 

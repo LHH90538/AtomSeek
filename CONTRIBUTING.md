@@ -19,7 +19,7 @@ released weights, or allocated GPUs. Tiny CPU model fixtures are for correctness
 checks only. Do not include personal paths, credentials, checkpoints, generated
 results, or one-off service/cluster administration scripts.
 
-Model architecture lives in `src/swin_carbon`; public inference, conversion,
+Model architecture lives in `src/swin_mol_json`; public inference, conversion,
 data preparation, and CLI modules live in `src/atomseek`. Share model code between
 training and inference instead of copying it. Preserve graph identity and explicit
 failure reasons for unsupported chemistry. Do not infer structures using labels

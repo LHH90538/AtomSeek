@@ -428,7 +428,7 @@ class RepeatPredictor(nn.Module):
         return {"text": self.text(query), "members": members}
 
 
-class Carbon2Model(nn.Module):
+class AtomSeekModel(nn.Module):
     def __init__(self, config: ModelConfig):
         super().__init__()
         self.config = config

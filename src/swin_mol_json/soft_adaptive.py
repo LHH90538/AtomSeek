@@ -1,7 +1,7 @@
 """Prediction-only label-aware deduplication; strict and soft15 stay untouched.
 
 Ports the adaptive_c rule validated on Dino-ViT-DirectText LHH-993 (81.57% ->
-82.78%, 12 fixed / 0 broken) into Swin-CARBON as a separate view. The radius is
+82.78%, 12 fixed / 0 broken) into AtomSeek as a separate view. The radius is
 per-node instead of a single 15px constant:
 
     radius(symbol) = max(floor, 0.55 * width(symbol))
@@ -27,7 +27,7 @@ from .metrics import compare
 from .registry import BONDS
 
 # `floor` mirrors the 8px minimum of the DirectText A/B. Exposed so the same
-# rule can be scored against Swin-CARBON's existing 15px baseline.
+# rule can be scored against AtomSeek's existing 15px baseline.
 POLICY = dict(
     version="literal-bond18-bond613-adaptive-input768-v1",
     radius="per-symbol text width, floor 8px, C floor 0.35*median bond",

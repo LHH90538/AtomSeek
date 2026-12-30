@@ -1,4 +1,4 @@
-"""Portable, explicit launch of the shared Swin-CARBON training engine."""
+"""Portable, explicit launch of the shared AtomSeek training engine."""
 
 from __future__ import annotations
 
@@ -9,9 +9,9 @@ import subprocess
 import sys
 from importlib.resources import files
 
-from swin_carbon.data import Vocabulary, atomic_json, read_jsonl, sha256
-from swin_carbon.model import ModelConfig, repeat_vocabulary
-from swin_carbon.engine import source_weights, validate_launch
+from swin_mol_json.data import Vocabulary, atomic_json, read_jsonl, sha256
+from swin_mol_json.model import ModelConfig, repeat_vocabulary
+from swin_mol_json.engine import source_weights, validate_launch
 
 
 def load_config(path):
@@ -123,7 +123,7 @@ def launch(config_path, resume=None, dry_run=False):
             "--standalone",
             f"--nproc_per_node={config['world_size']}",
             "--module",
-            "swin_carbon.engine",
+            "swin_mol_json.engine",
             "--config",
             str(resolved),
         ]

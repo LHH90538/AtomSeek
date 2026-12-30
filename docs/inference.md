@@ -17,7 +17,7 @@ Relative `model_config`, `vocabulary`, and `weights` paths inside a configuratio
 resolve against that configuration, not the working directory. A `--weights`
 argument resolves against the working directory and overrides the config.
 
-The output includes the raw model graph, cleaned graph, original-image geometry,
+The output includes the raw graph (`raw_mol_json`), cleaned Mol-JSON graph (`mol_json`), original-image geometry,
 conversion status/reason, optional SMILES, and checkpoint metadata. Normalized
 coordinates use the original crop's separate horizontal and vertical scales.
 Inputs are RGB-letterboxed to a square; drawing aspect ratio is preserved.
@@ -41,12 +41,12 @@ conversion reasons when SMILES cannot represent a result.
 ## Graph export
 
 ```python
-from atomseek.carbon_smiles import from_carbon
+from atomseek.mol_json_smiles import from_mol_json
 from atomseek.chemdraw import to_cdxml
 from atomseek.esmiles import from_graph
 
-# graph is the Mol-JSON object, not the entire prediction envelope.
-standard = from_carbon(graph)
+graph = results[0]["mol_json"]  # Check for None before exporting.
+standard = from_mol_json(graph)
 cdxml = to_cdxml(graph, image_size=(384, 384))
 extended = from_graph(graph)
 ```

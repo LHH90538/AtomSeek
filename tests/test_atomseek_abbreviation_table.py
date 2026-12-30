@@ -3,8 +3,8 @@
 import unittest
 import xml.etree.ElementTree as ET
 from rdkit import Chem
-from atomseek.carbon_smiles import from_carbon
-from atomseek.carbon_smiles.compat import TABLE, TABLE_LABELS, all_aliases, allows_external_bonds
+from atomseek.mol_json_smiles import from_mol_json
+from atomseek.mol_json_smiles.compat import TABLE, TABLE_LABELS, all_aliases, allows_external_bonds
 from atomseek.abbreviations import abbreviation_entries
 from atomseek.chemdraw import to_cdxml
 
@@ -55,7 +55,7 @@ class AuthorAbbreviationTests(unittest.TestCase):
                 for label in row["aliases"]:
                     with self.subTest(label=label, orders=orders):
                         self.assertEqual(
-                            from_carbon(graph(label, orders))["canonical_smiles"], target
+                            from_mol_json(graph(label, orders))["canonical_smiles"], target
                         )
 
     def test_charged_iminium_accepts_exact_bond_patterns_only(self):
@@ -70,7 +70,7 @@ class AuthorAbbreviationTests(unittest.TestCase):
             with self.assertRaisesRegex(
                 ValueError, "port_mismatch|empty_after_isolated_node_removal"
             ):
-                from_carbon(graph("NMe2+", orders))
+                from_mol_json(graph("NMe2+", orders))
 
     def test_no_hydrogen_labels_support_two_singles_or_one_double(self):
         labels = [
@@ -102,7 +102,7 @@ class AuthorAbbreviationTests(unittest.TestCase):
                 with self.subTest(label=label, orders=orders):
                     self.assertTrue(allows_external_bonds(label, orders))
                     captured = []
-                    from_carbon(graph(label, orders), capture_molecule=captured.append)
+                    from_mol_json(graph(label, orders), capture_molecule=captured.append)
                     root = captured[0].GetAtomWithIdx(0)
                     self.assertEqual(root.GetTotalNumHs(), 0)
                     self.assertEqual(root.GetFormalCharge(), 0)
@@ -116,7 +116,7 @@ class AuthorAbbreviationTests(unittest.TestCase):
                     with self.assertRaisesRegex(
                         ValueError, "port_mismatch|empty_after_isolated_node_removal"
                     ):
-                        from_carbon(graph(label, orders))
+                        from_mol_json(graph(label, orders))
 
     def test_explicit_h_and_neutral_dialkyl_amines_do_not_gain_double_ports(self):
         for label in [
@@ -136,7 +136,7 @@ class AuthorAbbreviationTests(unittest.TestCase):
                 with self.assertRaisesRegex(
                     ValueError, "port_mismatch|empty_after_isolated_node_removal"
                 ):
-                    from_carbon(graph(label, [2]))
+                    from_mol_json(graph(label, [2]))
 
     def test_shared_ui_and_native_definitions_include_new_spellings(self):
         rows = {r["abbreviation"]: r["replacement"] for r in abbreviation_entries()}

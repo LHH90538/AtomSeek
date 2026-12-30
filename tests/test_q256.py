@@ -4,10 +4,10 @@ from pathlib import Path
 import torch
 
 from atomseek.training import load_config
-from swin_carbon.engine import source_weights
-from swin_carbon.inference import decode_batch
-from swin_carbon.model import ModelConfig
-from swin_carbon.schema import BACKGROUND_CLASS, ELEMENTS, NODE_CLASSES, validate
+from swin_mol_json.engine import source_weights
+from swin_mol_json.inference import decode_batch
+from swin_mol_json.model import ModelConfig
+from swin_mol_json.schema import BACKGROUND_CLASS, ELEMENTS, NODE_CLASSES, validate
 
 CONFIGS = Path(__file__).resolve().parents[1] / "configs"
 

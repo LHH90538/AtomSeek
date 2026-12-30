@@ -1,4 +1,4 @@
-"""Prediction-only deduplication; literal CARBON comparison otherwise unchanged."""
+"""Prediction-only deduplication; literal Mol-JSON comparison otherwise unchanged."""
 
 import copy
 import math

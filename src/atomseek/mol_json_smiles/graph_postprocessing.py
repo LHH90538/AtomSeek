@@ -1,4 +1,4 @@
-"""Prediction-only molecular cleanup; source CARBON graphs remain unchanged."""
+"""Prediction-only molecular cleanup; source Mol-JSON graphs remain unchanged."""
 
 import copy, json, re
 from functools import lru_cache
@@ -28,7 +28,7 @@ def standalone_aliases():
     from importlib.resources import files
 
     table = json.loads(
-        files("swin_carbon").joinpath("resources/abbreviations.json").read_text(encoding="utf-8")
+        files("swin_mol_json").joinpath("resources/abbreviations.json").read_text(encoding="utf-8")
     )
     allowed = set()
     for row in table["groups"]:

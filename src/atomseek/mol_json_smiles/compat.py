@@ -6,9 +6,9 @@ from functools import lru_cache
 from rdkit import Chem, rdBase
 from rdkit.Chem import rdDepictor
 from rdkit.Geometry import Point3D
-import swin_carbon
+import swin_mol_json
 
-ROOT = Path(swin_carbon.__file__).resolve().parent
+ROOT = Path(swin_mol_json.__file__).resolve().parent
 HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("_compat_molecular_base", ROOT / "molecular.py")
 base = importlib.util.module_from_spec(spec)
@@ -17,7 +17,7 @@ VERSION = "molecular-compat-unified-table-v6"
 VARIABLE = re.compile(r"(?:Ar(?:\d+|'+)?|R(?:\d+|'+)?|[XYZ]\d*)")
 TABLE_PATH = ROOT / "resources/abbreviations.json"
 TABLE = json.loads(TABLE_PATH.read_text())
-if TABLE["version"] != "swin-carbon-abbreviations-1":
+if TABLE["version"] != "mol-json-abbreviations-1":
     raise ValueError("Unsupported abbreviation-table format")
 SPECS = []
 EXTRAS = {}
@@ -233,8 +233,8 @@ def expand(rw, index, label, positions=None):
 base.expand_at = expand
 
 
-def from_carbon(g, size):
-    return base.from_carbon(g, size)
+def from_mol_json(g, size):
+    return base.from_mol_json(g, size)
 
 
 def from_reference(s):

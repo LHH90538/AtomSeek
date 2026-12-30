@@ -1,4 +1,4 @@
-# Data format
+# Mol-JSON data format
 
 Each nonempty line of a manifest is a JSON object:
 
@@ -16,7 +16,7 @@ Each nonempty line of a manifest is a JSON object:
   endpoint order carries the direction for directed types.
 - Optional `graph.brackets`: `[{"atoms":[0,1],"repeat":"n"}]`.
 
-The reference schema and bond registry are in `src/swin_carbon/schema.py` and
+The reference schema and bond registry are in `src/swin_mol_json/schema.py` and
 `registry.py`. Types: 1 single, 2 double, 3 triple, 4 aromatic, 5 solid wedge,
 6 hashed wedge, 7 dashed/query, 8 bold, 9 alternative attachment, 10 wavy,
 11 crossed double, 12 dative, 13 hashed, 14 undirected arc.

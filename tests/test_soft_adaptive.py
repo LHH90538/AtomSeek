@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from swin_carbon.soft_adaptive import deduplicate, radii, scores
+from swin_mol_json.soft_adaptive import deduplicate, radii, scores
 
 
 class AdaptivePolicyTests(unittest.TestCase):
@@ -35,9 +35,9 @@ class AdaptivePolicyTests(unittest.TestCase):
         fixed, info = deduplicate(g, [768, 768])
         self.assertEqual(info["removed_nodes"], 1)
         self.assertEqual(fixed["symbols"], ["C", "[CO2Et]"])
-        legacy, legacy_info = __import__("swin_carbon.soft", fromlist=["deduplicate"]).deduplicate(
-            g, [768, 768]
-        )
+        legacy, legacy_info = __import__(
+            "swin_mol_json.soft", fromlist=["deduplicate"]
+        ).deduplicate(g, [768, 768])
         self.assertEqual(legacy_info["removed_nodes"], 0)
 
     def test_single_character_symbols_keep_the_conservative_floor(self):

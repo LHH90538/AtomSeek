@@ -192,7 +192,7 @@ class Criterion:
         return loss
 
     def character_loss(self, output, targets, matches):
-        # Supervise literal CARBON text on LABEL_CLASS nodes, even with no box.
+        # Supervise literal Mol-JSON text on LABEL_CLASS nodes, even with no box.
         # Ordinary elements and semantic colour/port markers use node classification.
         states = []
         coords = []
@@ -206,7 +206,7 @@ class Criterion:
                 continue
             symbols = target.get("symbols", target.get("graph", {}).get("symbols"))
             if symbols is None:
-                raise ValueError("Direct text supervision requires CARBON symbols")
+                raise ValueError("Direct text supervision requires Mol-JSON symbols")
             states.append(output["states"][batch, pred[mask]])
             coords.append(output["coords"][batch, pred[mask]])
             images.extend([batch] * len(selected))

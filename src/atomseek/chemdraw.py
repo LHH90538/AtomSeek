@@ -6,8 +6,8 @@ import re
 import statistics
 import xml.etree.ElementTree as ET
 from rdkit import Chem
-from swin_carbon.schema import ELEMENTS, validate
-from .carbon_smiles.compat import all_aliases, allows_external_bonds
+from swin_mol_json.schema import ELEMENTS, validate
+from .mol_json_smiles.compat import all_aliases, allows_external_bonds
 
 COLORS = {
     "Red": "#e32124",

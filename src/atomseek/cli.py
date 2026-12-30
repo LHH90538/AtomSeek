@@ -11,7 +11,7 @@ from . import __version__
 
 def parser():
     root = argparse.ArgumentParser(
-        prog="atomseek", description="Optical chemical structure recognition with Swin-CARBON."
+        prog="atomseek", description="Optical chemical structure recognition with AtomSeek."
     )
     root.add_argument("--version", action="version", version=f"AtomSeek {__version__}")
     commands = root.add_subparsers(dest="command", required=True)

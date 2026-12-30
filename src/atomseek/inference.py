@@ -21,15 +21,15 @@ class Predictor:
         import numpy as np
         import torch
         from safetensors.torch import load_file
-        from swin_carbon.model import Carbon2Model, ModelConfig
-        from swin_carbon.data import Vocabulary, letterbox_image
-        from swin_carbon.inference import decode_batch
+        from swin_mol_json.model import AtomSeekModel, ModelConfig
+        from swin_mol_json.data import Vocabulary, letterbox_image
+        from swin_mol_json.inference import decode_batch
         from .postprocess import final_display_graph
-        from .carbon_smiles import from_carbon, safe, VERSION
+        from .mol_json_smiles import from_mol_json, safe, VERSION
 
         self.np, self.torch = np, torch
         self.letterbox, self.decode = letterbox_image, decode_batch
-        self.cleanup, self.convert, self.safe = final_display_graph, from_carbon, safe
+        self.cleanup, self.convert, self.safe = final_display_graph, from_mol_json, safe
         self.converter_version = VERSION
         torch.set_num_threads(4)
         # Thread pools may already be initialized by a host application.
@@ -80,7 +80,7 @@ class Predictor:
         if model_config.character_classes != len(self.vocabulary.tokens):
             raise ValueError("Model character classes do not match the vocabulary")
         model_config.pretrained_path = None
-        self.model = Carbon2Model(model_config)
+        self.model = AtomSeekModel(model_config)
         self.model.load_state_dict(load_file(str(weight_path)), strict=True)
         self.device = torch.device(
             device
@@ -171,8 +171,8 @@ class Predictor:
             "image_size": size,
             "geometry": geometry,
             "prediction": prediction,
-            "raw_carbon": raw,
-            "carbon": cleaned,
+            "raw_mol_json": raw,
+            "mol_json": cleaned,
             "postprocessing": cleanup,
             "molecular_raw": molecular_raw,
             "molecular": molecular,
@@ -191,7 +191,8 @@ def error_result(exc):
         "engine": "atomseek",
         "status": "error",
         "error": str(exc),
-        "carbon": None,
+        "raw_mol_json": None,
+        "mol_json": None,
         "smiles": None,
         "smiles_status": "non_smiles",
     }

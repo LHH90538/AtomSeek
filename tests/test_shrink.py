@@ -8,14 +8,14 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from swin_carbon.augmentation import (
+from swin_mol_json.augmentation import (
     DEFAULT_POLICY,
     BALL_MARKERS,
     plan,
     shrink_canvas,
     validate_policy,
 )
-from swin_carbon.mixture import Dataset
+from swin_mol_json.mixture import Dataset
 
 
 class ShrinkTests(unittest.TestCase):

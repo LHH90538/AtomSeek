@@ -1,4 +1,4 @@
-"""CARBON-1.3 public graph, optional repeats and one-decimal coordinates."""
+"""Mol-JSON public graph, optional repeats and one-decimal coordinates."""
 
 import math
 import re
@@ -26,7 +26,7 @@ MARKERS = tuple(
 )
 BACKGROUND_CLASS = LABEL_CLASS + 1 + len(MARKERS)
 NODE_CLASSES = BACKGROUND_CLASS + 1
-SCHEMA_VERSION = "carbon2-separated-graph-v1"
+SCHEMA_VERSION = "mol-json-v1"
 
 
 def validate(graph, active=None, max_nodes=256, allow_empty=False):
