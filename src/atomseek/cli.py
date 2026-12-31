@@ -93,7 +93,8 @@ def main(argv=None):
                 from .evaluation import evaluate
 
                 result = evaluate(predictor, args.data, args.split, args.output)
-        print(json.dumps(result, ensure_ascii=False, indent=2))
+        encoding = getattr(sys.stdout, "encoding", None) or "utf-8"
+        print(json.dumps(result, ensure_ascii=encoding.lower() not in {"utf-8", "utf8"}, indent=2))
         return 0
     except (OSError, ValueError, RuntimeError) as exc:
         command_parser.exit(1, f"atomseek: {exc}\n")

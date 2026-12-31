@@ -16,7 +16,7 @@ spec.loader.exec_module(base)
 VERSION = "molecular-compat-unified-table-v6"
 VARIABLE = re.compile(r"(?:Ar(?:\d+|'+)?|R(?:\d+|'+)?|[XYZ]\d*)")
 TABLE_PATH = ROOT / "resources/abbreviations.json"
-TABLE = json.loads(TABLE_PATH.read_text())
+TABLE = json.loads(TABLE_PATH.read_text(encoding="utf-8"))
 if TABLE["version"] != "mol-json-abbreviations-1":
     raise ValueError("Unsupported abbreviation-table format")
 SPECS = []

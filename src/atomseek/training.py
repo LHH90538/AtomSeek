@@ -25,7 +25,9 @@ def load_config(path):
             )
     model = config.get("model", "release")
     if model == "release":
-        model = json.loads(files("atomseek").joinpath("resources/model.json").read_text())
+        model = json.loads(
+            files("atomseek").joinpath("resources/model.json").read_text(encoding="utf-8")
+        )
     elif isinstance(model, str):
         model = json.loads((path.parent / model).read_text(encoding="utf-8"))
     config["model"] = ModelConfig.load(model).dump()
@@ -47,13 +49,13 @@ def load_config(path):
 
 def validate_dataset(config):
     dataset = Path(config["dataset"])
-    ready = json.loads((dataset / "READY.json").read_text())
+    ready = json.loads((dataset / "READY.json").read_text(encoding="utf-8"))
     for name, expected in ready["files"].items():
         if sha256(dataset / name) != expected:
             raise ValueError(f"Dataset checksum mismatch: {name}")
     if sha256(dataset / "audit.json") != ready["audit_sha256"]:
         raise ValueError("Dataset audit checksum mismatch")
-    source_weights(config, json.loads((dataset / "audit.json").read_text()))
+    source_weights(config, json.loads((dataset / "audit.json").read_text(encoding="utf-8")))
     vocabulary = Vocabulary.load(dataset / "characters.json")
     model = ModelConfig.load(config["model"])
     model.character_classes = len(vocabulary.tokens)
@@ -94,7 +96,7 @@ def launch(config_path, resume=None, dry_run=False):
             raise FileExistsError("Run already has checkpoints; supply --resume")
         if resume:
             checkpoint = Path(resume).resolve()
-            metadata = json.loads((checkpoint / "metadata.json").read_text())
+            metadata = json.loads((checkpoint / "metadata.json").read_text(encoding="utf-8"))
             if metadata["config"] != config:
                 raise ValueError("Resume configuration differs from checkpoint")
         atomic_json(resolved, config)

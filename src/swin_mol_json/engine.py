@@ -142,7 +142,7 @@ def restore_rng(r, device):
 
 
 def train(config_path, resume=None):
-    config = json.loads(Path(config_path).read_text())
+    config = json.loads(Path(config_path).read_text(encoding="utf-8"))
     validate_launch(config)
     rank = int(os.environ["RANK"])
     world = int(os.environ["WORLD_SIZE"])
@@ -165,11 +165,11 @@ def train(config_path, resume=None):
     torch.backends.cuda.matmul.allow_tf32 = True
     run = Path(config["run"])
     run.mkdir(parents=True, exist_ok=True)
-    ready = json.loads((Path(config["dataset"]) / "READY.json").read_text())
+    ready = json.loads((Path(config["dataset"]) / "READY.json").read_text(encoding="utf-8"))
     audit_path = Path(config["dataset"]) / "audit.json"
     if sha256(audit_path) != ready["audit_sha256"]:
         raise ValueError("Dataset audit changed")
-    audit = json.loads(audit_path.read_text())
+    audit = json.loads(audit_path.read_text(encoding="utf-8"))
     vocabulary = Vocabulary.load(Path(config["dataset"]) / "characters.json")
     mc = ModelConfig.load(config["model"])
     mc.character_classes = len(vocabulary.tokens)
@@ -207,8 +207,8 @@ def train(config_path, resume=None):
     resume_rng = None
     if resume:
         checkpoint = Path(resume)
-        meta = json.loads((checkpoint / "metadata.json").read_text())
-        latest = json.loads((run / "latest.json").read_text())
+        meta = json.loads((checkpoint / "metadata.json").read_text(encoding="utf-8"))
+        latest = json.loads((run / "latest.json").read_text(encoding="utf-8"))
         if checkpoint.resolve() != Path(latest["checkpoint"]).resolve():
             raise ValueError("Only the latest checkpoint may resume")
         if meta["code_sha256"] != code or meta["dataset_audit_sha256"] != ready["audit_sha256"]:
@@ -289,7 +289,9 @@ def train(config_path, resume=None):
             run / "started.json", dict(started_at=started, deadline_at=deadline, rank_pids=pids)
         )
     next_save = time.time() + config["checkpoint_every_seconds"]
-    history = (run / "history.jsonl").open("a", buffering=1) if rank == 0 else None
+    history = (
+        (run / "history.jsonl").open("a", buffering=1, encoding="utf-8") if rank == 0 else None
+    )
 
     def publish(status, **extra):
         if rank == 0:

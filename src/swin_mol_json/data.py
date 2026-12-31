@@ -7,7 +7,7 @@ from PIL import Image
 
 
 def read_jsonl(path):
-    with Path(path).open() as f:
+    with Path(path).open(encoding="utf-8") as f:
         for line in f:
             if line.strip():
                 yield json.loads(line)
@@ -25,7 +25,7 @@ def atomic_json(path, value):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_name(path.name + ".tmp")
-    temp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
+    temp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     temp.replace(path)
 
 
@@ -66,4 +66,4 @@ class Vocabulary:
 
     @classmethod
     def load(cls, path):
-        return cls(json.loads(Path(path).read_text())["characters"])
+        return cls(json.loads(Path(path).read_text(encoding="utf-8"))["characters"])

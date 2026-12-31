@@ -68,7 +68,7 @@ class Predictor:
                 f"Model weights not found: {weight_path}. Pass --weights or set weights in the inference config."
             )
         metadata = weight_path.parent / "metadata.json"
-        snapshot = json.loads(metadata.read_text()) if metadata.is_file() else {}
+        snapshot = json.loads(metadata.read_text(encoding="utf-8")) if metadata.is_file() else {}
         if "step" in snapshot:
             config["checkpoint_step"] = snapshot["step"]
         # Older and newer query splits have identical tensor shapes.
