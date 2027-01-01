@@ -17,7 +17,7 @@
 
 <h2 align="center"><a href="https://app.atomseek.top/">app.atomseek.top</a> &nbsp;·&nbsp; <a href="https://app.atomseek.top/#recognize">Recognize online →</a></h2>
 
-<p align="center"><a href="docs/README.zh-CN.md">中文说明</a> · <a href="docs/inference.md">Inference</a> · <a href="https://huggingface.co/Lanva/AtomSeek">Hugging Face</a> · <a href="docs/weights.md">Weights</a> · <a href="LICENSE">License</a></p>
+<p align="center"><a href="docs/README.zh-CN.md">中文说明</a> · <a href="docs/inference.md">Inference</a> · <a href="#benchmarks">Benchmarks</a> · <a href="https://huggingface.co/Lanva/AtomSeek">Hugging Face</a> · <a href="docs/weights.md">Weights</a> · <a href="LICENSE">License</a></p>
 
 AtomSeek converts a molecule drawing into a positioned molecular graph (Mol-JSON)
 and, when representable, SMILES. It combines a Swin image encoder, parallel node
@@ -54,6 +54,71 @@ Create a one-click launcher.
 - Graph-preserving redraw, generic Ar/Het rings, and adaptive schematic arc bonds.
 - E-SMILES and editable ChemDraw XML export for supported structures.
 - Distributed training, EMA checkpoints, deterministic sampling, and full-state resume.
+
+## Benchmarks
+
+Across **19,880 images**, AtomSeek ranked first on **6 of 8 datasets** with EMA 979055.
+COMO led on CLEF and USPTO-10K. The [local setup](docs/weights.md) downloads EMA 969312.
+
+![Accuracy in percent for six models across eight datasets. AtomSeek leads on Indigo, ACS, Drug and Wild-A through Wild-C.](docs/benchmarks/accuracy-ema979055.png)
+
+**Bold** marks the best score in each column. Underlines mark the next distinct score.
+Ranks use the scores before rounding for display. [Download the full table](docs/benchmarks/accuracy-ema979055.csv).
+The primary metric retains atom chirality and ignores E/Z. The three Wild subsets use
+the official MolRecBench scorer on 2,392 images.
+
+<details>
+<summary>Compare with the website results from 1 January 2027</summary>
+
+The [website](https://app.atomseek.top/#benchmark) reports different AtomSeek scores on
+Drug (96.9%), Wild-A (95.7%) and Wild-C (62.8%). The website does not identify the
+checkpoint for this table. [Download the website scores](docs/benchmarks/accuracy-website.csv).
+
+![Website accuracy table with dataset sizes and all six models](docs/benchmarks/site.png)
+
+</details>
+
+### Diverse-1000
+
+On [Diverse-1000](https://huggingface.co/Lanva/AtomSeek/blob/main/datasets/Diverse-1000.zip),
+the [website benchmark](https://app.atomseek.top/#benchmark) reports **94.4% accuracy**
+and **1.68 px node error** for AtomSeek. GPT-6.3 Astra had the highest accuracy at 95.9%.
+
+![AtomSeek and eight LLMs compared on accuracy, node error, throughput and cost](docs/benchmarks/diverse.png)
+
+AtomSeek processed **3,020 images/min** on an NVIDIA RTX 4090. Each LLM used eight
+concurrent requests with high reasoning effort for DeepSeek and medium for the others.
+The slash indicates unreported cost. [Download the results](docs/benchmarks/diverse-1000.csv).
+
+<details>
+<summary>Five recognition examples with errors highlighted</summary>
+
+Each row pairs the input with four schematic redraws. Red boxes mark errors in repeat
+units, Fmoc attachment, ring labels, attachment positions or colored placeholders.
+[Compare the predictions online](https://app.atomseek.top/#recognition-examples).
+
+![Five selected examples comparing AtomSeek, GPT-6.1 Sol, Claude Sonnet 5.6 and Gemini 4 Hydrogen](docs/benchmarks/examples.png)
+
+</details>
+
+### Mol-JSON and annotation sources
+
+<details>
+<summary>Which details does Mol-JSON preserve?</summary>
+
+In these [four examples](https://app.atomseek.top/#format-comparison), a check mark means
+the representation preserves the highlighted feature. See the [Mol-JSON schema](docs/data-format.md).
+
+![Six formats compared on unlocalized groups, colored placeholders, Ar or Het ring labels and special bonds](docs/benchmarks/formats.png)
+
+</details>
+
+The six leading journals contributed **3,039 articles**, or **96.2%** of the articles
+across the 12 journals surveyed for manual annotation. Each cell counts articles.
+An article can contain multiple structures. [Journal counts by period](docs/benchmarks/journals.csv)
+· [Website heatmap](https://app.atomseek.top/#sources)
+
+![Article counts by publication period. Organic Letters contributed 741 articles and The Journal of Organic Chemistry contributed 720.](docs/benchmarks/journals.png)
 
 ## Install
 

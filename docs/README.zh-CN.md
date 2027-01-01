@@ -17,7 +17,7 @@
 
 <h2 align="center"><a href="https://app.atomseek.top/">app.atomseek.top</a> &nbsp;·&nbsp; <a href="https://app.atomseek.top/#recognize">在线识别 →</a></h2>
 
-<p align="center"><a href="../README.md">English</a> · <a href="https://huggingface.co/Lanva/AtomSeek">Hugging Face</a> · <a href="weights.md">模型权重</a> · <a href="../LICENSE">代码许可</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="#基准测试">基准测试</a> · <a href="https://huggingface.co/Lanva/AtomSeek">Hugging Face</a> · <a href="weights.md">模型权重</a> · <a href="../LICENSE">代码许可</a></p>
 
 AtomSeek 使用 Swin-B 将单个分子结构图片识别为带坐标的 Mol-JSON，
 并对可表示的结构输出 SMILES。训练、微调和推理使用同一份模型实现。
@@ -44,6 +44,64 @@ AtomSeek 使用 Swin-B 将单个分子结构图片识别为带坐标的 Mol-JSON
 ```
 
 </details>
+
+## 基准测试
+
+在 **8 个数据集的 19,880 张图片**中，AtomSeek（EMA 979055）在 **6 个数据集**上准确率最高。
+COMO 在 CLEF 和 USPTO-10K 上排名第一。[本地部署](weights.md)默认下载的权重为 EMA 969312。
+
+![六种模型在八个数据集上的准确率（%）。AtomSeek 在 Indigo、ACS、Drug 和三个 Wild 子集上排名第一。](benchmarks/accuracy-ema979055.png)
+
+每列**粗体**表示最高分，下划线表示第二高的不同分数，排名按显示前的精度计算。[下载完整数据](benchmarks/accuracy-ema979055.csv)
+主指标保留原子手性，忽略 E/Z。三个 Wild 子集共 2,392 张图片，采用 MolRecBench 官方评分程序。
+
+<details>
+<summary>查看 2027 年 1 月 1 日的官网数据及差异</summary>
+
+[官网](https://app.atomseek.top/#benchmark)的 AtomSeek 数据有三项与上表不同，分别为 Drug（96.9%）、Wild-A（95.7%）和 Wild-C（62.8%）。
+官网未标明该表使用的权重版本。[下载官网准确率表](benchmarks/accuracy-website.csv)
+
+![官网列出的六种模型准确率及各数据集样本量](benchmarks/site.png)
+
+</details>
+
+### Diverse-1000
+
+在 [Diverse-1000](https://huggingface.co/Lanva/AtomSeek/blob/main/datasets/Diverse-1000.zip) 上，
+[官网测试](https://app.atomseek.top/#benchmark)中 AtomSeek 的准确率为 **94.4%**，节点误差为 **1.68 像素**。
+GPT-6.3 Astra 准确率最高，达到 95.9%。
+
+![AtomSeek 与八个大模型的准确率、节点误差、速度和费用对比](benchmarks/diverse.png)
+
+AtomSeek 在 NVIDIA RTX 4090 上的速度为 **3,020 张/分钟**。大模型均使用 8 并发，DeepSeek 的推理强度为 high，其余为 medium。
+费用栏的斜杠表示未报告费用。[下载对比数据](benchmarks/diverse-1000.csv)
+
+<details>
+<summary>查看五组识别结果与错误标注</summary>
+
+每行左侧为输入图片，右侧为四个模型预测结果的重绘示意。红框标出了重复单元、Fmoc 连接方式、环标签、连接位置和彩色占位符等识别错误。
+[在线对比](https://app.atomseek.top/#recognition-examples)
+
+![AtomSeek、GPT-6.1 Sol、Claude Sonnet 5.6 和 Gemini 4 Hydrogen 的五组识别实例](benchmarks/examples.png)
+
+</details>
+
+### Mol-JSON 与人工标注来源
+
+<details>
+<summary>查看 Mol-JSON 与其他五种格式对特殊结构的表示能力</summary>
+
+在[这四个示例](https://app.atomseek.top/#format-comparison)中，勾号表示该格式可以保留图中标出的特征。
+[查看 Mol-JSON 数据格式](data-format.md)
+
+![六种格式对不定位基团、彩色占位符、Ar 或 Het 环标签和特殊键的表示能力](benchmarks/formats.png)
+
+</details>
+
+人工标注的文献来自多本期刊。统计的 12 本期刊中，前六本共提供 **3,039 篇论文**，占 **96.2%**。
+热图按论文篇数统计，一篇论文可包含多个分子结构。[下载分时段统计](benchmarks/journals.csv) · [官网热图](https://app.atomseek.top/#sources)
+
+![人工标注文献的期刊和年份分布，其中 Organic Letters 741 篇，The Journal of Organic Chemistry 720 篇。](benchmarks/journals.png)
 
 ## 安装与推理
 
