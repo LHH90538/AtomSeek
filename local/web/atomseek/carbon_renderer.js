@@ -115,7 +115,7 @@
         hidden:symbol==='C',color:({O:'#df3039',N:'#2958b5',S:'#a88a13',P:'#c87522',F:'#249344',Cl:'#249344',Br:'#923d30',I:'#7740a0'})[atom[2]]||'#191919'};
     }
     return {text:bracket?'['+body+']':body,anchor:REVERSED[body]||((body.match(/[A-Z]/)||body.match(/[a-z?]/)||[body[0]])[0]),
-      reversed:Object.hasOwn(REVERSED,body),variable:/^(R|Ar)(\d+|[a-z]|')?$/.test(body),color:'#191919'};
+      reversed:Object.hasOwn(REVERSED,body),color:'#191919'};
   }
   function render(graph,options={}) {
     const g=validate(graph),width=options.width||1000,height=options.height||700;
@@ -147,7 +147,6 @@
       const charged=info.text.match(/^([A-Z][a-z]?H[0-9]*)([+-])$/);
       if(charged){info.text=charged[1];info.charge=charged[2];continue}
       info.alias=!!info.text && !/^\d*\[/.test(info.text);
-      info.variable=/^(?:R|Ar|Het|X|Y|Z)\d+$/.test(info.text);
     }
     if(marked.some(Boolean))svg.setAttribute('data-generic-ring-version','generic-ring-vertices-v2');
     // Allene/cumulene centers need an explicit dot even in skeletal notation.
@@ -186,12 +185,12 @@
       if(!terminal[j] && !infos[j].hidden && !infos[j].port && d>0 && d<bondLength*.98)
         coords[i]=point(coords[j],coords[i],bondLength/d);
     }
-    function layoutLabel(value,anchorIndex,center,info,x,y) {
+    function layoutLabel(value,anchorIndex,center,x,y) {
       const size=fs;
       const runs=[];let cursor=0,at=0,ax=0,ay=0;
       for(const m of value.matchAll(/\d+|[^\d]+/g)){
         const token=m[0], digit=/^\d+$/.test(token);
-        const raised=digit && (info.variable || (at===0 && /^\d+[A-Z]/.test(value)));
+        const raised=at===0 && /^\d+[A-Z]/.test(value);
         const script=digit && !/^\d+-/.test(value) && !(at===0 && /^\d+\[/.test(value));
         const font=script?size*.68:size, offset=script?(raised?-.36:.21)*size:0;
         const metric=measure(token,font);
@@ -223,7 +222,7 @@
     function extent(i) {
       const info=infos[i];
       if(info.hidden||info.port||!info.text)return [0,0];
-      const {bb}=layoutLabel(info.text,0,true,info,0,0);
+      const {bb}=layoutLabel(info.text,0,true,0,0);
       return [(bb[2]-bb[0])/2,(bb[3]-bb[1])/2];
     }
     for(const [i,j,type] of g.bonds){
@@ -249,8 +248,8 @@
         const offsets=neighbors[i].map(k=>coords[k][1]-y);
         const dir=offsets.every(d=>d<-bondLength*.24)?1:offsets.every(d=>d>bondLength*.24)?-1:0;
         if(dir){
-          const base=layoutLabel('N',0,false,info,x,y);
-          const h=layoutLabel('H',0,false,info,x,y+dir*fs*.84);
+          const base=layoutLabel('N',0,false,x,y);
+          const h=layoutLabel('H',0,false,x,y+dir*fs*.84);
           if(!coords.some(([u,v],k)=>i!==k&&Math.abs(u-x)<fs*.76&&Math.abs(v-y-dir*fs*.84)<fs*.76)){
             base.runs.push(...h.runs);
             base.bb[1]=Math.min(base.bb[1],h.bb[1]);
@@ -260,7 +259,7 @@
         }
       }
       if(!terminal[i] || value.length===1)
-        return layoutLabel(value,Math.max(0,idx),info.alias&&neighbors[i].length!==1,info,x,y);
+        return layoutLabel(value,Math.max(0,idx),info.alias&&neighbors[i].length!==1,x,y);
       const j=neighbors[i][0], dx=x-coords[j][0], dy=y-coords[j][1];
       const vertical=Math.abs(dx)<Math.abs(dy)*.35;
       const forms=orientations.get(value);
@@ -281,7 +280,7 @@
           const center=vertical&&!forms;
           const index=center || side===1 ? 0 : label.length-1;
           const px=x+shift*dx+side*lateral*bondLength,py=y+shift*dy;
-          const candidate=layoutLabel(label,index,center,info,px,py);
+          const candidate=layoutLabel(label,index,center,px,py);
           candidate.position=[px,py];
           // Align a trailing numeric script as part of its group, not as the
           // vertical reference for the bond.
@@ -464,10 +463,14 @@
       const inside=Math.min(...members.map((a,j)=>{const p=coords[a],q=coords[members[(j+1)%members.length]];return Math.abs((q[0]-p[0])*(center[1]-p[1])-(q[1]-p[1])*(center[0]-p[0]))/(dist(p,q)||1)}));
       const tokens=[];
       families.forEach((name,i)=>{
-        if(i)tokens.push({text:'/',scale:1,raised:false});
+        if(i)tokens.push({text:'/',scale:1});
         const parts=name.match(/^(Ar|Het)(.*)$/);
-        tokens.push({text:parts[1],scale:1,raised:false});
-        if(parts[2])tokens.push({text:parts[2],scale:.68,raised:true});
+        tokens.push({text:parts[1],scale:1});
+        if(parts[2]){
+          const numeric=/^\d+$/.test(parts[2]);
+          tokens.push({text:parts[2],scale:.68,offset:numeric ? .21 : -.36,
+            attrs:numeric?{'data-generic-subscript':parts[2]}:{'data-generic-superscript':parts[2]}});
+        }
       });
       const base=fs*.9,measureTokens=size=>tokens.reduce((w,t)=>w+measure(t.text,size*t.scale).width,0);
       const size=base*Math.min(1,inside*1.35/(measureTokens(base)||1),inside*1.1/base);
@@ -480,7 +483,7 @@
         if(families.length>1){layer.setAttribute('data-generic-ambiguous','true');layer.append(element('title',{},'环节点标签编号不一致：'+families.join(' / ')))}
         let x=center[0]-measureTokens(size)/2;
         for(const token of tokens){
-          text(label,token.text,x,center[1]-(token.raised?size*.36:0),size*token.scale,black,{...style,...(token.raised?{'data-generic-superscript':token.text}:{})});
+          text(label,token.text,x,center[1]+(token.offset||0)*size,size*token.scale,black,{...style,...token.attrs});
           x+=measure(token.text,size*token.scale).width;
         }
         layer.append(label);
@@ -499,7 +502,21 @@
       bonds.append(layer);
     }
     // Port is the existing endpoint at the center of a perpendicular wavy boundary.
-    infos.forEach((info,i)=>{if(!info.port)return;const edge=g.bonds.find(e=>e[0]===i||e[1]===i),p=coords[i],neighbor=edge?coords[edge[0]===i?edge[1]:edge[0]]:[p[0]-bondLength,p[1]],l=dist(neighbor,p)||1,nx=-(p[1]-neighbor[1])/l,ny=(p[0]-neighbor[0])/l,ux=ny,uy=-nx,span=bondLength*.55,steps=8;let d='';for(let k=0;k<=steps*4;k++){const s=(k/(steps*4)-.5)*span,amp=Math.sin(s/span*4*Math.PI)*bondLength*.035,pt=[p[0]+nx*s+ux*amp,p[1]+ny*s+uy*amp];d+=(k?' L ':'M ')+pt.join(' ')}path(annotations,d,{'data-port':i})});
+    // Keep the attachment wave centered on the endpoint, perpendicular to its bond.
+    infos.forEach((info,i)=>{
+      if(!info.port)return;
+      const edge=g.bonds.find(e=>e[0]===i||e[1]===i),p=coords[i];
+      const neighbor=edge?coords[edge[0]===i?edge[1]:edge[0]]:[p[0]-bondLength,p[1]];
+      const length=dist(neighbor,p)||1,ux=(p[0]-neighbor[0])/length,uy=(p[1]-neighbor[1])/length;
+      const cycles=2.5,steps=cycles*16;
+      let d='';
+      for(let k=0;k<=steps;k++){
+        const t=k/steps-.5,s=t*bondLength*.55,amp=Math.sin(t*cycles*2*Math.PI)*bondLength*.035;
+        const pt=[p[0]-uy*s+ux*amp,p[1]+ux*s+uy*amp];
+        d+=(k?' L ':'M ')+pt.join(' ');
+      }
+      path(annotations,d,{'data-port':i});
+    });
     // CARBON stores membership, not bracket geometry: reconstruct orientation from crossing bonds.
     const repeatBoxes=[];
     for(const [index,bracket] of (g.brackets||[]).entries()) {
@@ -544,5 +561,5 @@
     if(!Array.isArray(size)||size.length!==2||size.some(v=>!Number.isFinite(v)||v<=0))throw Error('重绘包缺少有效的原图宽高');
     return render(bundle.graph,{...options,width:size[0],height:size[1]});
   }
-  window.Carbon13=Object.freeze({render,renderBundle,validate,version:'compact-carbon-v1.3',revision:'acs-compact-20270101',arcLayoutVersion:'adaptive-v1',genericRingVersion:'generic-ring-vertices-v2'});
+  window.Carbon13=Object.freeze({render,renderBundle,validate,version:'compact-carbon-v1.3',revision:'acs-subscript-20270101',arcLayoutVersion:'adaptive-v1',genericRingVersion:'generic-ring-vertices-v2'});
 })();
