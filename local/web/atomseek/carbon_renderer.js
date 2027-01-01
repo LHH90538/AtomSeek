@@ -7,6 +7,32 @@
   const ELEMENTS = new Set(('H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og').split(' '));
   const REVERSED = {MeO:'O',EtO:'O',MeS:'S',MeO2C:'C',EtO2C:'C',HO2C:'C',
     O2N:'N',OHC:'C',iPrO:'O','i-PrO':'O',PivO:'O',TBDPSO:'O',H3CO:'O',CH3O:'O',Me2N:'N',NaOOC:'C',NaO2C:'C',NaO3S:'S',NaO:'O'};
+  // Pairs are written from the point of attachment outward. Never reverse
+  // arbitrary strings: CN and NC, for example, can be different groups.
+  const orientations = new Map();
+  function pair(right,left) {
+    orientations.set(right,[right,left]);
+    orientations.set(left,[right,left]);
+  }
+  for(const [right,left] of [
+    ['CF3','F3C'],['CCl3','Cl3C'],['CBr3','Br3C'],['CH3','H3C'],
+    ['CHO','OHC'],['COOH','HOOC'],['NO2','O2N'],['NH2','H2N'],
+    ['OH','HO'],['SH','HS'],['NMe2','Me2N'],['NEt2','Et2N'],
+    ['PPh2','Ph2P'],['PPh3','Ph3P'],['SiMe3','Me3Si'],['SO3Na','NaO3S'],
+    ['OCH3','H3CO'],['OCF3','F3CO'],['COONa','NaOOC'],['COOMe','MeOOC']
+  ]) pair(right,left);
+  for(const tail of ['Me','Et','Bn','Ph','Ac','Boc','Cbz','Fmoc','Ts','Ms','Tf','TMS','TBS','TIPS',
+      'TBDMS','TBDPS','Piv','THP','Bz','Tr','PMB','iPr','i-Pr','tBu','t-Bu','nPr','nBu','R','Ar','H','Na']) {
+    pair('O'+tail,tail+'O');
+    pair('S'+tail,tail+'S');
+    pair('CO2'+tail,tail+'O2C');
+    pair('SO2'+tail,tail+'O2S');
+    if(tail!=='H'&&tail!=='Na') {
+      pair('NH'+tail,tail+'HN');
+      pair('N'+tail,tail+'N');
+    }
+  }
+  orientations.set('CH3O',['OCH3','CH3O']);
   const median = xs => {xs=[...xs].sort((a,b)=>a-b);return xs.length?xs[Math.floor(xs.length/2)]:60};
   const dist = (p,q) => Math.hypot(q[0]-p[0],q[1]-p[1]);
   const mean = ps => [ps.reduce((s,p)=>s+p[0],0)/ps.length,ps.reduce((s,p)=>s+p[1],0)/ps.length];
@@ -96,7 +122,7 @@
     if(!Number.isFinite(width)||!Number.isFinite(height)||width<=0||height<=0)throw Error('画布尺寸无效');
     const coords=g.coords.map(([x,y])=>[x*width/1000,y*height/1000]);
     const bondLength=median(g.bonds.filter(e=>e[2]!==9).map(([a,b])=>dist(coords[a],coords[b])));
-    // ACS-style dimensions in points relative to the observed median bond, without relayout.
+    // ACS-style dimensions relative to the median bond before label placement.
     const sw=bondLength*.6/14.4,fs=bondLength*10/14.4,sep=bondLength*.18,black='#000';
     const svg=element('svg',{xmlns:NS,viewBox:`0 0 ${width} ${height}`,width,height,role:'img','aria-label':'CARBON-1.3 标注重绘','data-renderer':'compact-carbon-v1.3'});
     svg.append(element('rect',{width,height,fill:'white'}));
@@ -110,11 +136,18 @@
     const genericCycles=genericBonds.length?cycles({...g,bonds:genericBonds},null,g.symbols.length).filter(c=>c.length>=3):[];
     const genericMembers=new Set(genericCycles.flat());
     const boxes=coords.map(()=>null),infos=g.symbols.map((symbol,i)=>genericMembers.has(i)?{...nodeInfo(marked[i].atom),generic:marked[i]}:nodeInfo(symbol));
-    // Only shorten known display labels. Keep data-symbol and input Mol-JSON intact.
-    const displayAlias = /^\[(?:Me|Et|Ph|Ts|Bn|OMe|iPr|OAc|CF3|CO2Et|R[0-9]*)\]$/;
-    for (const info of infos) {
-      info.color = black;
-      if (displayAlias.test(info.text)) info.text = info.text.slice(1,-1);
+    for(const info of infos) {
+      info.color=black;
+      if(!info.text || info.atom || info.generic)continue;
+      // Strip one encoding wrapper only. Preserve bracketed complexes, explicit
+      // coefficients, nested brackets and all parentheses inside the label.
+      const match=info.text.match(/^\[([^\[\]]+)\]$/);
+      if(match && !/^(?:Fe|Co|Ni|Cr|Pt|Pd|Cu|Ru|Rh|Ir|Mn|Zn|Ag|Au)\(/.test(match[1]))
+        info.text=match[1];
+      const charged=info.text.match(/^([A-Z][a-z]?H[0-9]*)([+-])$/);
+      if(charged){info.text=charged[1];info.charge=charged[2];continue}
+      info.alias=!!info.text && !/^\d*\[/.test(info.text);
+      info.variable=/^(?:R|Ar|Het|X|Y|Z)\d+$/.test(info.text);
     }
     if(marked.some(Boolean))svg.setAttribute('data-generic-ring-version','generic-ring-vertices-v2');
     // Allene/cumulene centers need an explicit dot even in skeletal notation.
@@ -142,9 +175,131 @@
     function line(parent,p,q,attrs={}) {parent.append(element('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:black,'stroke-width':sw,'stroke-linecap':'round',...attrs}))}
     function path(parent,d,attrs={}) {parent.append(element('path',{d,stroke:black,'stroke-width':sw,fill:'none','stroke-linecap':'round','stroke-linejoin':'round',...attrs}))}
     function text(parent,value,x,y,size,color,attrs={}) {parent.append(element('text',{x,y,'font-family':'Arial, Helvetica, sans-serif','font-size':size,fill:color,...attrs},value))}
-    // Compute text runs and glyph anchors independently of the source label geometry.
-    infos.forEach((info,i)=>{
-      const [x,y]=coords[i],layer=element('g',{'data-node':i,'data-symbol':g.symbols[i]});labels.append(layer);
+    const neighbors=coords.map(()=>[]);
+    for(const [a,b,t] of g.bonds)if(t!==9&&t!==14){neighbors[a].push(b);neighbors[b].push(a)}
+    // Keep a visible stem between a labelled atom and a close terminal group.
+    // Only the display projection moves, never graph coordinates or ring vertices.
+    const terminal=infos.map((info,i)=>!!info.alias && neighbors[i].length===1 &&
+      !g.bonds.some(([a,b,t])=>(t===9||t===14)&&(a===i||b===i)));
+    for(let i=0;i<coords.length;i++)if(terminal[i]) {
+      const j=neighbors[i][0], d=dist(coords[i],coords[j]);
+      if(!terminal[j] && !infos[j].hidden && !infos[j].port && d>0 && d<bondLength*.98)
+        coords[i]=point(coords[j],coords[i],bondLength/d);
+    }
+    function layoutLabel(value,anchorIndex,center,info,x,y,size) {
+      const runs=[];let cursor=0,at=0,ax=0,ay=0;
+      for(const m of value.matchAll(/\d+|[^\d]+/g)){
+        const token=m[0], digit=/^\d+$/.test(token);
+        const raised=digit && (info.variable || (at===0 && /^\d+[A-Z]/.test(value)));
+        const script=digit && !/^\d+-/.test(value) && !(at===0 && /^\d+\[/.test(value));
+        const font=script?size*.68:size, offset=script?(raised?-.36:.21)*size:0;
+        const metric=measure(token,font);
+        if(at<=anchorIndex && anchorIndex<at+token.length){
+          const pre=measure(token.slice(0,anchorIndex-at),font).width;
+          const glyph=measure(value[anchorIndex],font);
+          ax=cursor+pre+(glyph.actualBoundingBoxRight-glyph.actualBoundingBoxLeft)/2;
+          ay=offset-((glyph.actualBoundingBoxAscent||font*.72)-(glyph.actualBoundingBoxDescent||0))/2;
+        }
+        runs.push({token,font,offset,cursor,metric});
+        cursor+=metric.width;at+=token.length;
+      }
+      if(center)ax=cursor/2;
+      const bb=[Infinity,Infinity,-Infinity,-Infinity];
+      for(const r of runs) {
+        r.x=x-ax+r.cursor;r.y=y-ay+r.offset;
+        const m=r.metric;
+        bb[0]=Math.min(bb[0],r.x-m.actualBoundingBoxLeft);
+        bb[1]=Math.min(bb[1],r.y-m.actualBoundingBoxAscent);
+        bb[2]=Math.max(bb[2],r.x+m.actualBoundingBoxRight);
+        bb[3]=Math.max(bb[3],r.y+m.actualBoundingBoxDescent);
+      }
+      return {runs,bb,anchor:value[anchorIndex]};
+    }
+    function place(info,i,x,y) {
+      const value=info.text;
+      const idx=info.reversed?value.lastIndexOf(info.anchor):value.indexOf(info.anchor);
+      // For an NH at the tip of a ring, put H in the open vertical sector.
+      if(info.inferredH===1 && !info.charge && neighbors[i].length===2 && info.atom==='N'){
+        const offsets=neighbors[i].map(k=>coords[k][1]-y);
+        const dir=offsets.every(d=>d<-bondLength*.24)?1:offsets.every(d=>d>bondLength*.24)?-1:0;
+        if(dir){
+          const base=layoutLabel('N',0,false,info,x,y,fs);
+          const h=layoutLabel('H',0,false,info,x,y+dir*fs*.84,fs);
+          if(!coords.some(([u,v],k)=>i!==k&&Math.abs(u-x)<fs*.76&&Math.abs(v-y-dir*fs*.84)<fs*.76)){
+            base.runs.push(...h.runs);
+            base.bb[1]=Math.min(base.bb[1],h.bb[1]);
+            base.bb[3]=Math.max(base.bb[3],h.bb[3]);
+            return base;
+          }
+        }
+      }
+      if(info.alias && neighbors[i].length>1){
+        const space=Math.min(...neighbors[i].map(k=>dist(coords[i],coords[k])));
+        const size=fs*Math.max(.5,Math.min(1,space*.79/Math.max(1,measure(value,fs).width)));
+        return layoutLabel(value,0,true,info,x,y,size);
+      }
+      if(!terminal[i] || value.length===1)
+        return layoutLabel(value,Math.max(0,idx),info.alias&&neighbors[i].length!==1,info,x,y,fs);
+      const j=neighbors[i][0], dx=x-coords[j][0], dy=y-coords[j][1];
+      const vertical=Math.abs(dx)<Math.abs(dy)*.35;
+      const forms=orientations.get(value);
+      const preferred=forms && forms[1]===value?-1:1;
+      const sides=vertical?[preferred,-preferred]:[dx>0?1:-1];
+      let best=null,score=Infinity;
+      // Compare actual text bounds with nearby labels and the molecular skeleton.
+      const length=Math.hypot(dx,dy);
+      const trials=[[1,0],[1,.18],[.9,0],[1,.38],[.9,.24],[.8,0],[.9,.52],[.8,.45],[.8,.75]];
+      // A small sideways correction is reserved for crowded vertical single bonds.
+      if(vertical && g.bonds.some(([a,b,t])=>t===1 && (a===i||b===i)))
+        trials.push([1,0,.18],[.9,0,.24],[1,.18,.28],[1,0,.4],[.88,0,.46]);
+      for(const [scale,extend,lateral=0] of trials) {
+        if(extend && (terminal[j]||length>bondLength*1.5))continue;
+        const shift=extend*bondLength/(length||1);
+        for(const side of sides) {
+          const label=forms?forms[side===1?0:1]:value;
+          const center=vertical&&!forms;
+          const index=center || side===1 ? 0 : label.length-1;
+          const px=x+shift*dx+side*lateral*bondLength,py=y+shift*dy;
+          const candidate=layoutLabel(label,index,center,info,px,py,fs*scale);
+          candidate.position=[px,py];
+          // Align a trailing numeric script as part of its group, not as the
+          // vertical reference for the bond.
+          if(index>0 && /[0-9]/.test(label[index]) && !forms){
+            const offset=candidate.runs.at(-1).offset;
+            for(const run of candidate.runs)run.y+=offset;
+            candidate.bb[1]+=offset;candidate.bb[3]+=offset;
+          }
+          const [l,t,r,b]=candidate.bb, gap=sw*2.1;
+          let cost=(1-scale)*3+extend+2*lateral+(vertical&&side!==preferred?.08:0);
+          for(let k=0;k<coords.length;k++)if(k!==i) {
+            const [u,v]=coords[k], box=boxes[k]||[u,v,u,v];
+            const ox=Math.min(r-box[0],box[2]-l)+gap,oy=Math.min(b-box[1],box[3]-t)+gap;
+            if(ox>0&&oy>0)cost+=1+Math.min(ox,oy)/sw;
+          }
+          for(const [a,z,type] of g.bonds) {
+            if(a===i||z===i||type===9||type===14)continue;
+            const p=coords[a],q=coords[z];
+            if(Math.min(p[0],q[0])>r+gap||Math.max(p[0],q[0])<l-gap||
+               Math.min(p[1],q[1])>b+gap||Math.max(p[1],q[1])<t-gap)continue;
+            for(const f of [.25,.5,.75]){
+              const [u,v]=point(p,q,f);
+              if(u>l-gap&&u<r+gap&&v>t-gap&&v<b+gap)cost+=2;
+            }
+          }
+          if(cost<score){best=candidate;score=cost}
+        }
+        if(score<.1)break;
+      }
+      coords[i]=best.position;
+      return best;
+    }
+    // Lay out fixed atoms before their terminal labels, retaining node identities.
+    const order=infos.map((_,i)=>i).sort((a,b)=>Number(terminal[a])-Number(terminal[b]));
+    const nodeLayers=infos.map((_,i)=>element('g',{'data-node':i,'data-symbol':g.symbols[i]}));
+    labels.append(...nodeLayers);
+    order.forEach(i=>{
+      const info=infos[i];
+      const [x,y]=coords[i],layer=nodeLayers[i];
       if(info.generic){layer.setAttribute('data-generic-family',info.generic.family);layer.setAttribute('data-generic-atom',info.generic.atom)}
       if(info.inferredH)layer.setAttribute('data-inferred-hydrogens',info.inferredH);
       if(alleneCenters.has(i)){
@@ -154,33 +309,13 @@
       }
       if(info.hidden||info.port)return;
       if(info.ball){const r=bondLength*.27;layer.append(element('circle',{cx:x,cy:y,r,fill:COLORS[info.ball]}));boxes[i]=[x-r,y-r,x+r,y+r];return}
-      const content=info.text,runs=[];let cursor=0;
-      const parts=content.match(/\d+|[^\d]+/g)||[];
-      for(const p of parts){const digit=/^\d+$/.test(p)&&!/^\d+-/.test(content),size=fs*(digit?.68:1),dy=digit?(info.variable?-.32:.21)*fs:0,m=measure(p,size);runs.push({text:p,start:cursor,size,dy,m});cursor+=m.width}
-      let anchorIndex=info.reversed?content.lastIndexOf(info.anchor):content.indexOf(info.anchor),anchor=info.anchor;
-      // Terminal nicknames expand away from their sole physical neighbor. Keep
-      // the literal spelling and graph coordinates; explicit MeO/EtO2C anchors
-      // and multi-port groups retain their existing attachment semantics.
-      const incident=g.bonds.filter(([a,b,t])=>t!==9&&(a===i||b===i));
-      let centered=false;
-      if(!info.atom&&!info.reversed&&!info.inferredH&&content.length>1&&incident.length===1) {
-        const [a,b]=incident[0],neighbor=coords[a===i?b:a],nx=neighbor[0]-x,ny=neighbor[1]-y;
-        if(nx>Math.abs(ny)*.35) {
-          anchorIndex=content.length-1;anchor=content[anchorIndex];
-        } else if(nx< -Math.abs(ny)*.35) {
-          anchorIndex=0;anchor=content[0];
-        } else centered=true;
-      }
-      let at=0,ax=0,ay=0;
-      for(const r of runs){if(anchorIndex>=at&&anchorIndex<at+r.text.length){const pre=measure(r.text.slice(0,anchorIndex-at),r.size).width,m=measure(anchor,r.size);ax=r.start+pre+(m.actualBoundingBoxRight-m.actualBoundingBoxLeft)/2;ay=r.dy-((m.actualBoundingBoxAscent||r.size*.72)-(m.actualBoundingBoxDescent||0))/2;break}at+=r.text.length}
-      if(centered)ax=cursor/2;
-      const dx=x-ax,dy=y-ay,b=[];
-      for(const r of runs){text(layer,r.text,dx+r.start,dy+r.dy,r.size,info.color);b.push([dx+r.start-r.m.actualBoundingBoxLeft,dy+r.dy-r.m.actualBoundingBoxAscent,dx+r.start+r.m.actualBoundingBoxRight,dy+r.dy+r.m.actualBoundingBoxDescent])}
-      const bb=[Math.min(...b.map(b=>b[0])),Math.min(...b.map(b=>b[1])),Math.max(...b.map(b=>b[2])),Math.max(...b.map(b=>b[3]))];
+      const {runs,bb,anchor}=place(info,i,x,y);
+      for(const r of runs)text(layer,r.token,r.x,r.y,r.font,info.color);
+      layer.setAttribute('data-x',coords[i][0]);layer.setAttribute('data-y',coords[i][1]);
       if(info.mass){const size=fs*.64,m=measure(info.mass,size),tx=bb[0]-m.width-fs*.05,ty=bb[1]+fs*.18;text(layer,info.mass,tx,ty,size,info.color);bb[0]=tx;bb[1]=Math.min(bb[1],ty-size*.75)}
       if(info.radical){text(layer,info.radical,bb[2]+fs*.07,bb[1]+fs*.19,fs*.8,info.color);bb[2]+=measure(info.radical,fs*.8).width+fs*.07}
       if(info.charge){const sign=info.charge.slice(-1)==='-'?'−':'+',magnitude=info.charge.slice(0,-1),r=fs*.24,cx=bb[2]+r+fs*.07,cy=bb[1]+fs*.04;layer.append(element('circle',{cx,cy,r,fill:'white',stroke:info.color,'stroke-width':sw*.7}));text(layer,sign,cx,cy,fs*.40,info.color,{'text-anchor':'middle','dominant-baseline':'central'});if(magnitude)text(layer,magnitude,cx+r*1.25,cy+fs*.12,fs*.58,info.color);bb[2]=cx+r+(magnitude?measure(magnitude,fs*.58).width+fs*.1:0);bb[1]=Math.min(bb[1],cy-r)}
-      boxes[i]=bb;layer.setAttribute('data-anchor',info.anchor);
+      boxes[i]=bb;layer.setAttribute('data-anchor',anchor);
     });
     function trim(p,q,box){if(!box)return p;const dx=q[0]-p[0],dy=q[1]-p[1],pad=bondLength*1.6/14.4,ts=[];if(dx>1e-7)ts.push((box[2]+pad-p[0])/dx);if(dx< -1e-7)ts.push((box[0]-pad-p[0])/dx);if(dy>1e-7)ts.push((box[3]+pad-p[1])/dy);if(dy< -1e-7)ts.push((box[1]-pad-p[1])/dy);const f=Math.max(0,Math.min(.48,...ts));return point(p,q,f)}
     // Choose schematic geometry using only this graph. An alternate non-arc
@@ -378,5 +513,5 @@
     if(!Array.isArray(size)||size.length!==2||size.some(v=>!Number.isFinite(v)||v<=0))throw Error('重绘包缺少有效的原图宽高');
     return render(bundle.graph,{...options,width:size[0],height:size[1]});
   }
-  window.Carbon13=Object.freeze({render,renderBundle,validate,version:'compact-carbon-v1.3',revision:'acs-20270101',arcLayoutVersion:'adaptive-v1',genericRingVersion:'generic-ring-vertices-v2'});
+  window.Carbon13=Object.freeze({render,renderBundle,validate,version:'compact-carbon-v1.3',revision:'acs-labels-20270101',arcLayoutVersion:'adaptive-v1',genericRingVersion:'generic-ring-vertices-v2'});
 })();
