@@ -27,7 +27,7 @@ queries, direct character decoding, bond prediction, and repeat-group prediction
   <a href="https://app.atomseek.top/demo/atomseek-en.mp4?v=638-outputs"><img src="docs/assets/atomseek-demo-en.webp" width="800" alt="AtomSeek web demo showing multi-panel detection, layout and stereochemistry, SMILES, Mol-JSON and ChemDraw paste"></a>
 </p>
 
-The video shows the hosted workspace. This repository provides single-molecule recognition, redraw and export components. The full web app and multi-panel detector are separate.
+The [local workspace](local/README.md) includes the recognition UI shown in the video. Model weights and optional multi-panel detection require separate setup.
 
 ## Set up AtomSeek locally with AI
 
@@ -37,13 +37,11 @@ Copy the prompt below into an AI assistant with terminal access. You can also [c
 <summary>Show the deployment prompt</summary>
 
 ```text
-Deploy AtomSeek locally and open the recognition page in my browser. Use https://app.atomseek.top/#recognize as the UI reference. Keep images and inference on my machine.
-
-1. Check my OS, Python 3.10+, hardware and existing checkout. If needed, clone https://github.com/LHH90538/AtomSeek and follow its README in a virtual environment. Prefer CUDA when available, otherwise use CPU.
-2. Download revision mol-json-q256-ema969312 from https://huggingface.co/Lanva/AtomSeek with the matching weights, configuration and vocabulary. Test atomseek predict on one cropped molecule.
-3. If the full workspace is available, follow its instructions to start the original UI and backend. With only the public repository, build a local page using a persistent Predictor and the renderer in browser/. Support upload, paste, side-by-side original and redraw, Mol-JSON, SMILES when available and ChemDraw CDXML export.
-4. Check for a compatible multi-panel detector and authorized weights. If present, recognize each crop and let me switch between molecules. Otherwise provide manual cropping and list the missing components.
-5. Bind only to 127.0.0.1. Open http://127.0.0.1:18110/#recognize once ready. If the port is busy, use a free one and update the URL. Test a single molecule and a multi-panel image. Report the device, working features, limitations and start/stop commands. Create a one-click launcher. If you cannot execute commands, give step-by-step instructions.
+Deploy AtomSeek locally on this computer using https://github.com/LHH90538/AtomSeek and its bundled recognition workspace. Check local/start.py and local/web/index.html. If missing, get the current release in a new folder or report the missing files. Never generate a replacement UI or send images to a remote service.
+Follow local/README.md. In a Python 3.10 or 3.11 virtual environment run python -m pip install . -r local/requirements.txt. Start with python local/start.py --download for the first download only. Reuse matching local weights when available.
+For authorized multi-panel use, install ultralytics per the guide and add --detect to the first and subsequent launches. Otherwise explain single-molecule mode and use Crop. Do not use the private Lab server.
+Bind only to 127.0.0.1. Check /healthz for workspace atomseek-local and ready=true. Open the printed URL ending in /#recognize. Test a single molecule, SMILES, Mol-JSON, redraw and CDXML. Test multi-panel selection if enabled. Report actual device, URL, limitations and restart instructions.
+Create a one-click launcher.
 ```
 
 </details>

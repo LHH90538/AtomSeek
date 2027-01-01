@@ -26,7 +26,7 @@ AtomSeek 使用 Swin-B 将单个分子结构图片识别为带坐标的 Mol-JSON
   <a href="https://app.atomseek.top/demo/atomseek-zh.mp4?v=638-outputs"><img src="assets/atomseek-demo-zh.webp" width="800" alt="AtomSeek 官网演示，定位组图中的分子、保留布局与手性、导出 SMILES 和 Mol-JSON 并粘贴到 ChemDraw"></a>
 </p>
 
-视频展示官网工作台。公开仓库提供单分子识别、重绘和导出组件。完整工作台和组图检测器需要另行提供。
+[本地工作台](../local/README.md) 已包含视频中的识别界面。模型权重与可选的组图检测器需要单独安装。
 
 ## 用 AI 在本地部署 AtomSeek
 
@@ -36,13 +36,11 @@ AtomSeek 使用 Swin-B 将单个分子结构图片识别为带坐标的 Mol-JSON
 <summary>展开并复制部署提示词</summary>
 
 ```text
-请在本机部署 AtomSeek，完成后在浏览器打开识别页。参考 https://app.atomseek.top/#recognize ，图片和推理都留在本机。
-
-1. 检查操作系统、Python 3.10+、硬件和现有项目。缺少源码时克隆 https://github.com/LHH90538/AtomSeek 。在独立虚拟环境中按 README 安装。优先使用可用的 CUDA，否则用 CPU。
-2. 从 https://huggingface.co/Lanva/AtomSeek 下载 mol-json-q256-ema969312 版本，保留配套的权重、配置和字符表。先用一张单分子图测试 atomseek predict。
-3. 若已有完整工作台，按其文档启动前后端，保留原版识别界面。若只有公开仓库，请用 Predictor 和 browser/ 下的渲染器搭建本地识别页，复用已加载的模型。支持上传、粘贴、原图与重绘对比、Mol-JSON、可转换时的 SMILES 和 ChemDraw CDXML 导出。
-4. 检查是否已安装兼容的组图检测器和授权权重。有则逐框识别并允许切换分子。缺少时提供手动裁剪并说明还需哪些组件。
-5. 仅监听 127.0.0.1，优先用 18110 端口。服务就绪后打开 http://127.0.0.1:18110/#recognize ，若端口冲突请同步更新地址。测试单分子和组图，报告实际设备、可用功能、限制和启停命令，并创建一键启动入口。无法直接操作时请给出分步命令。
+请在本机上部署 https://github.com/LHH90538/AtomSeek 自带的本地识别工作台。检查 local/start.py 和 local/web/index.html。如缺失，请在新目录获取最新版或报告缺失文件。禁止自行搭建替代界面，禁止上传图片到远程服务。
+按 local/README.md 创建 Python 3.10 或 3.11 虚拟环境，执行 python -m pip install . -r local/requirements.txt。首次下载模型时执行 python local/start.py --download，已有匹配权重则省略 --download。
+如有授权并需要组图自动定位，按说明安装 ultralytics，首次下载及后续启动均加 --detect。否则说明单分子模式，指导用“框选裁剪”处理组图。无需私有 Lab 服务。
+仅监听 127.0.0.1。确认 /healthz 返回 workspace 为 atomseek-local 且 ready 为 true，打开终端输出的 /#recognize 地址。验证单分子、SMILES、Mol-JSON、重绘及 CDXML。启用检测时再验证组图切换。报告实际设备、网址、限制和启停方式。
+请创建一键启动入口。
 ```
 
 </details>
