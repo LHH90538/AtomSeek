@@ -96,7 +96,8 @@
     if(!Number.isFinite(width)||!Number.isFinite(height)||width<=0||height<=0)throw Error('画布尺寸无效');
     const coords=g.coords.map(([x,y])=>[x*width/1000,y*height/1000]);
     const bondLength=median(g.bonds.filter(e=>e[2]!==9).map(([a,b])=>dist(coords[a],coords[b])));
-    const sw=bondLength*.028,fs=bondLength*.39,sep=bondLength*.095,black='#202020';
+    // ACS-style dimensions in points relative to the observed median bond, without relayout.
+    const sw=bondLength*.6/14.4,fs=bondLength*10/14.4,sep=bondLength*.18,black='#000';
     const svg=element('svg',{xmlns:NS,viewBox:`0 0 ${width} ${height}`,width,height,role:'img','aria-label':'CARBON-1.3 标注重绘','data-renderer':'compact-carbon-v1.3'});
     svg.append(element('rect',{width,height,fill:'white'}));
     const annotations=element('g',{'data-layer':'annotations'}),bonds=element('g',{'data-layer':'bonds'}),labels=element('g',{'data-layer':'nodes'});
@@ -109,6 +110,12 @@
     const genericCycles=genericBonds.length?cycles({...g,bonds:genericBonds},null,g.symbols.length).filter(c=>c.length>=3):[];
     const genericMembers=new Set(genericCycles.flat());
     const boxes=coords.map(()=>null),infos=g.symbols.map((symbol,i)=>genericMembers.has(i)?{...nodeInfo(marked[i].atom),generic:marked[i]}:nodeInfo(symbol));
+    // Only shorten known display labels. Keep data-symbol and input Mol-JSON intact.
+    const displayAlias = /^\[(?:Me|Et|Ph|Ts|Bn|OMe|iPr|OAc|CF3|CO2Et|R[0-9]*)\]$/;
+    for (const info of infos) {
+      info.color = black;
+      if (displayAlias.test(info.text)) info.text = info.text.slice(1,-1);
+    }
     if(marked.some(Boolean))svg.setAttribute('data-generic-ring-version','generic-ring-vertices-v2');
     // Allene/cumulene centers need an explicit dot even in skeletal notation.
     // Topology, rather than the predicted angle, identifies the central carbon.
@@ -175,7 +182,7 @@
       if(info.charge){const sign=info.charge.slice(-1)==='-'?'−':'+',magnitude=info.charge.slice(0,-1),r=fs*.24,cx=bb[2]+r+fs*.07,cy=bb[1]+fs*.04;layer.append(element('circle',{cx,cy,r,fill:'white',stroke:info.color,'stroke-width':sw*.7}));text(layer,sign,cx,cy,fs*.40,info.color,{'text-anchor':'middle','dominant-baseline':'central'});if(magnitude)text(layer,magnitude,cx+r*1.25,cy+fs*.12,fs*.58,info.color);bb[2]=cx+r+(magnitude?measure(magnitude,fs*.58).width+fs*.1:0);bb[1]=Math.min(bb[1],cy-r)}
       boxes[i]=bb;layer.setAttribute('data-anchor',info.anchor);
     });
-    function trim(p,q,box){if(!box)return p;const dx=q[0]-p[0],dy=q[1]-p[1],pad=sw*1.6,ts=[];if(dx>1e-7)ts.push((box[2]+pad-p[0])/dx);if(dx< -1e-7)ts.push((box[0]-pad-p[0])/dx);if(dy>1e-7)ts.push((box[3]+pad-p[1])/dy);if(dy< -1e-7)ts.push((box[1]-pad-p[1])/dy);const f=Math.max(0,Math.min(.48,...ts));return point(p,q,f)}
+    function trim(p,q,box){if(!box)return p;const dx=q[0]-p[0],dy=q[1]-p[1],pad=bondLength*1.6/14.4,ts=[];if(dx>1e-7)ts.push((box[2]+pad-p[0])/dx);if(dx< -1e-7)ts.push((box[0]-pad-p[0])/dx);if(dy>1e-7)ts.push((box[3]+pad-p[1])/dy);if(dy< -1e-7)ts.push((box[1]-pad-p[1])/dy);const f=Math.max(0,Math.min(.48,...ts));return point(p,q,f)}
     // Choose schematic geometry using only this graph. An alternate non-arc
     // path identifies the local interior; disconnected fragments cannot steer it.
     const arcAdj=coords.map(()=>[]);
@@ -223,18 +230,18 @@
     for(const [a,b,t] of g.bonds) {
       if(t===9){if(!queryGroups.has(a))queryGroups.set(a,[]);queryGroups.get(a).push(b);continue}
       const layer=element('g',{'data-type':t,'data-start':a,'data-end':b});bonds.append(layer);
-      const p=trim(coords[a],coords[b],boxes[a]),q=trim(coords[b],coords[a],boxes[b]),l=dist(p,q),n=Math.max(2,Math.round(l/(bondLength*.12)));
+      const p=trim(coords[a],coords[b],boxes[a]),q=trim(coords[b],coords[a],boxes[b]),l=dist(p,q),n=Math.max(2,Math.round(l/(bondLength*2.5/14.4)));
       if(t!==14&&l>sw)segments.push({a,b,p,q,l,layer,t,gaps:[]});
-      if(t===1||t===4||t===8||t===12)line(layer,p,q,t===8?{stroke:'#000000','stroke-width':sw*3,'stroke-linecap':'butt'}:{});
+      if(t===1||t===4||t===8||t===12)line(layer,p,q,t===8?{stroke:'#000000','stroke-width':bondLength*2/14.4,'stroke-linecap':'butt'}:{});
       if(t===2) {
         const ring=ringCycles.filter(c=>c.some((u,i)=>u===a&&(c[(i+1)%c.length]===b||c[(i+c.length-1)%c.length]===b))).sort((a,b)=>a.length-b.length)[0];
         if(ring){const center=mean(ring.map(i=>coords[i])),cross=(q[0]-p[0])*(center[1]-p[1])-(q[1]-p[1])*(center[0]-p[0]),off=sep*(cross>=0?1:-1);line(layer,p,q);line(layer,point(p,q,.15,off),point(p,q,.85,off))}
         else for(const off of [-sep/2,sep/2])line(layer,point(p,q,0,off),point(p,q,1,off));
       }
       if(t===3)for(const off of [-sep,0,sep])line(layer,point(p,q,0,off),point(p,q,1,off));
-      if(t===5){const pts=[p,point(p,q,1,bondLength*.11),point(p,q,1,-bondLength*.11)];layer.append(element('polygon',{points:pts.map(p=>p.join(',')).join(' '),fill:black}))}
-      if(t===6)for(let k=1;k<=n;k++){const f=k/n,off=bondLength*.11*f;line(layer,point(p,q,f,off),point(p,q,f,-off),{'stroke-width':sw*.85})}
-      if(t===13)for(let k=1;k<=n;k++){const f=(k-.5)/n,off=bondLength*.09;line(layer,point(p,q,f,off),point(p,q,f,-off),{'stroke-width':sw*.85})}
+      if(t===5){const pts=[p,point(p,q,1,bondLength*.1),point(p,q,1,-bondLength*.1)];layer.append(element('polygon',{points:pts.map(p=>p.join(',')).join(' '),fill:black}))}
+      if(t===6)for(let k=1;k<=n;k++){const f=k/n,off=bondLength*.1*f;line(layer,point(p,q,f,off),point(p,q,f,-off),{'stroke-width':sw,'stroke-linecap':'butt'})}
+      if(t===13)for(let k=1;k<=n;k++){const f=(k-.5)/n,off=bondLength*.09;line(layer,point(p,q,f,off),point(p,q,f,-off),{'stroke-width':sw,'stroke-linecap':'butt'})}
       if(t===14){
         const arc=arcGeometry(a,b);
         path(layer,`M ${arc.u.join(' ')} Q ${arc.c.join(' ')} ${arc.v.join(' ')}`,{
@@ -371,5 +378,5 @@
     if(!Array.isArray(size)||size.length!==2||size.some(v=>!Number.isFinite(v)||v<=0))throw Error('重绘包缺少有效的原图宽高');
     return render(bundle.graph,{...options,width:size[0],height:size[1]});
   }
-  window.Carbon13=Object.freeze({render,renderBundle,validate,version:'compact-carbon-v1.3',revision:'ammonium-20261227',arcLayoutVersion:'adaptive-v1',genericRingVersion:'generic-ring-vertices-v2'});
+  window.Carbon13=Object.freeze({render,renderBundle,validate,version:'compact-carbon-v1.3',revision:'acs-20270101',arcLayoutVersion:'adaptive-v1',genericRingVersion:'generic-ring-vertices-v2'});
 })();

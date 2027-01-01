@@ -13,6 +13,10 @@ document.body.append(MolJSON.render(graph, {width: 384, height: 384}));
 </script>
 ```
 
+The default ACS-inspired SVG style scales 0.6 pt strokes and 10 pt labels to a
+14.4 pt median bond, with 18% double-bond spacing. Common abbreviations such
+as `[Ph]` appear as Ph. The original label remains in `data-symbol`.
+
 The renderer uses the same normalized graph schema as the Python package.
 It preserves atom and bond identities and does not modify the graph. Arc14 is
 schematic; options `arcDirection: "reverse"` and `arcCurvature: 0.35` can adjust
