@@ -40,7 +40,7 @@ Copy the prompt below into an AI assistant with terminal access. You can also [c
 Deploy AtomSeek locally on this computer using https://github.com/LHH90538/AtomSeek and its bundled recognition workspace. Check local/start.py and local/web/index.html. If missing, get the current release in a new folder or report the missing files. Never generate a replacement UI or send images to a remote service.
 Follow local/README.md. In a Python 3.10 or 3.11 virtual environment run python -m pip install . -r local/requirements.txt. Start with python local/start.py --download for the first download only. Reuse matching local weights when available.
 For authorized multi-panel use, install ultralytics per the guide and add --detect to the first and subsequent launches. Otherwise explain single-molecule mode and use Crop. Do not use the private Lab server.
-Bind only to 127.0.0.1. Check /healthz for workspace atomseek-local and ready=true. Open the printed URL ending in /#recognize. Test a single molecule, SMILES, Mol-JSON, redraw and CDXML. Test multi-panel selection if enabled. Report actual device, URL, limitations and restart instructions.
+Bind only to 127.0.0.1. Check /healthz for workspace atomseek-local and ready=true. Open the printed URL ending in /#recognize. Test a single molecule, SMILES, Mol-JSON, redraw and CDXML. Test multi-panel selection if enabled. Report actual device, URL and restart instructions.
 Create a one-click launcher.
 ```
 
@@ -48,35 +48,21 @@ Create a one-click launcher.
 
 ## Capabilities
 
-- A single model implementation shared by training, fine-tuning, and inference.
 - Atom labels, normalized coordinates, 14 bond types, and repeat-group membership.
 - Conservative conversion of abbreviations, condensed groups, variables, and salts.
 - Graph-preserving redraw, generic Ar/Het rings, and adaptive schematic arc bonds.
 - E-SMILES and editable ChemDraw XML export for supported structures.
-- Distributed training, EMA checkpoints, deterministic sampling, and full-state resume.
 
 ## Benchmarks
 
-Across **19,880 images**, AtomSeek ranked first on **6 of 8 datasets** with EMA 979055.
-COMO led on CLEF and USPTO-10K. The [local setup](docs/weights.md) downloads EMA 969312.
+The [AtomSeek benchmark](https://app.atomseek.top/#benchmark) compares six models
+on **19,880 images**. AtomSeek ranked first on **6 of 8 datasets**.
+COMO led on CLEF and USPTO-10K.
 
-![Accuracy in percent for six models across eight datasets. AtomSeek leads on Indigo, ACS, Drug and Wild-A through Wild-C.](docs/benchmarks/accuracy-ema979055.png)
+![Accuracy (%) across eight datasets. AtomSeek leads on Indigo, ACS, Drug and all three Wild subsets.](docs/benchmarks/site.png)
 
-**Bold** marks the best score in each column. Underlines mark the next distinct score.
-Ranks use the scores before rounding for display. [Download the full table](docs/benchmarks/accuracy-ema979055.csv).
-The primary metric retains atom chirality and ignores E/Z. The three Wild subsets use
-the official MolRecBench scorer on 2,392 images.
-
-<details>
-<summary>Compare with the website results from 1 January 2027</summary>
-
-The [website](https://app.atomseek.top/#benchmark) reports different AtomSeek scores on
-Drug (96.9%), Wild-A (95.7%) and Wild-C (62.8%). The website does not identify the
-checkpoint for this table. [Download the website scores](docs/benchmarks/accuracy-website.csv).
-
-![Website accuracy table with dataset sizes and all six models](docs/benchmarks/site.png)
-
-</details>
+**Bold** marks the best score in each column. Underlines mark the second-best score.
+[Download accuracy scores (CSV)](docs/benchmarks/accuracy-website.csv)
 
 ### Diverse-1000
 
@@ -122,8 +108,7 @@ An article can contain multiple structures. [Journal counts by period](docs/benc
 
 ## Install
 
-Python 3.10 or newer is required. CUDA is recommended for production training;
-CPU inference and a small CPU training smoke test are supported.
+Python 3.10 or newer is required. AtomSeek supports CPU and CUDA inference.
 
 ```bash
 git clone https://github.com/LHH90538/AtomSeek.git
@@ -152,32 +137,11 @@ atomseek predict molecule.png --weights weights/atomseek.safetensors --config we
 The default model uses 256 heatmap-guided queries, a 256-node capacity,
 384-pixel letterboxing and FP32 inference. For legacy EMA 814004 weights,
 see [weight compatibility](docs/weights.md). Use `--device cpu` for CPU
-inference. For your own trained checkpoint, pass the generated inference config:
-
-```bash
-atomseek predict molecule.png --config runs/atomseek/inference.json \
-  --weights runs/atomseek/checkpoints/completed_step_0100000/ema.safetensors
-```
+inference.
 
 Inputs should contain **one molecule**. Detecting and cropping multiple molecules
 from a page belongs to the host application. Weight access and exact compatibility
 are described in [Weights](docs/weights.md).
-
-## Train
-
-Create JSONL manifests for your own licensed data, prepare the index, and edit
-`configs/train.json` for your device, paths, batch size, and training duration:
-
-```bash
-atomseek prepare --train data/train.jsonl --valid data/valid.jsonl \
-  --output data/prepared
-atomseek train --config configs/train.json --dry-run
-atomseek train --config configs/train.json
-```
-
-[Training guide](docs/training.md) covers initialization, multiple GPUs, resume,
-and evaluation. [Data format](docs/data-format.md) explains graph coordinates,
-source sampling, and vocabulary compatibility.
 
 ## Python API
 
@@ -202,18 +166,7 @@ python -m unittest discover -s tests
 python -m build
 ```
 
-Tests run without private datasets or released weights. They cover graph semantics,
-geometry, source sampling, conversion, dataset indexing, and an actual tiny CPU
-training/checkpoint/resume/inference pipeline. The tiny model verifies the pipeline,
-not recognition accuracy. See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Limitations
-
-Predictions require review. A valid SMILES does not establish that a drawing was
-recognized correctly. Query bonds, symbolic repeats, and arc bonds may not have a
-standard molecular SMILES representation. Arc geometry is schematic because the
-graph format does not encode original curve controls. Source fonts and drawing
-styles not represented in Mol-JSON cannot be reconstructed exactly.
+Tests cover graph semantics, geometry and conversion. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
