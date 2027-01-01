@@ -123,7 +123,7 @@
     const coords=g.coords.map(([x,y])=>[x*width/1000,y*height/1000]);
     const bondLength=median(g.bonds.filter(e=>e[2]!==9).map(([a,b])=>dist(coords[a],coords[b])));
     // ACS-style dimensions relative to the median bond before label placement.
-    const sw=bondLength*.6/14.4,fs=bondLength*10/14.4,sep=bondLength*.18,black='#000';
+    const sw=bondLength*.75/14.4,fs=bondLength*9/14.4,sep=bondLength*.18,black='#000';
     const svg=element('svg',{xmlns:NS,viewBox:`0 0 ${width} ${height}`,width,height,role:'img','aria-label':'CARBON-1.3 标注重绘','data-renderer':'compact-carbon-v1.3'});
     svg.append(element('rect',{width,height,fill:'white'}));
     const annotations=element('g',{'data-layer':'annotations'}),bonds=element('g',{'data-layer':'bonds'}),labels=element('g',{'data-layer':'nodes'});
@@ -186,7 +186,8 @@
       if(!terminal[j] && !infos[j].hidden && !infos[j].port && d>0 && d<bondLength*.98)
         coords[i]=point(coords[j],coords[i],bondLength/d);
     }
-    function layoutLabel(value,anchorIndex,center,info,x,y,size) {
+    function layoutLabel(value,anchorIndex,center,info,x,y) {
+      const size=fs;
       const runs=[];let cursor=0,at=0,ax=0,ay=0;
       for(const m of value.matchAll(/\d+|[^\d]+/g)){
         const token=m[0], digit=/^\d+$/.test(token);
@@ -215,6 +216,31 @@
       }
       return {runs,bb,anchor:value[anchorIndex]};
     }
+    // Reserve room for internal abbreviations before placing the terminal groups.
+    // Stretch only the interval between the two anchors in display coordinates.
+    // Outside that interval the drawing on each side translates rigidly.
+    const bridge=infos.map((info,i)=>info.alias && neighbors[i].length>1);
+    function extent(i) {
+      const info=infos[i];
+      if(info.hidden||info.port||!info.text)return [0,0];
+      const {bb}=layoutLabel(info.text,0,true,info,0,0);
+      return [(bb[2]-bb[0])/2,(bb[3]-bb[1])/2];
+    }
+    for(const [i,j,type] of g.bonds){
+      if(type===9||type===14||(!bridge[i]&&!bridge[j]))continue;
+      const a=extent(i),b=extent(j);
+      const delta=coords[j].map((v,k)=>v-coords[i][k]);
+      const gap=delta.map((v,k)=>Math.abs(v)-a[k]-b[k]);
+      if(Math.max(...gap)>=bondLength*.4)continue;
+      // Keep near-vertical bonds vertical even with a very wide label.
+      const axis=Math.abs(delta[0])<Math.abs(delta[1])*.35?1:
+        Math.abs(delta[1])<Math.abs(delta[0])*.35?0:gap[0]>gap[1]?0:1;
+      const span=Math.abs(delta[axis]);
+      if(!span)continue;
+      const start=Math.min(coords[i][axis],coords[j][axis]);
+      const add=bondLength*.4-gap[axis];
+      for(const p of coords)p[axis]+=add*(Math.max(0,Math.min(1,(p[axis]-start)/span))-.5);
+    }
     function place(info,i,x,y) {
       const value=info.text;
       const idx=info.reversed?value.lastIndexOf(info.anchor):value.indexOf(info.anchor);
@@ -223,8 +249,8 @@
         const offsets=neighbors[i].map(k=>coords[k][1]-y);
         const dir=offsets.every(d=>d<-bondLength*.24)?1:offsets.every(d=>d>bondLength*.24)?-1:0;
         if(dir){
-          const base=layoutLabel('N',0,false,info,x,y,fs);
-          const h=layoutLabel('H',0,false,info,x,y+dir*fs*.84,fs);
+          const base=layoutLabel('N',0,false,info,x,y);
+          const h=layoutLabel('H',0,false,info,x,y+dir*fs*.84);
           if(!coords.some(([u,v],k)=>i!==k&&Math.abs(u-x)<fs*.76&&Math.abs(v-y-dir*fs*.84)<fs*.76)){
             base.runs.push(...h.runs);
             base.bb[1]=Math.min(base.bb[1],h.bb[1]);
@@ -233,13 +259,8 @@
           }
         }
       }
-      if(info.alias && neighbors[i].length>1){
-        const space=Math.min(...neighbors[i].map(k=>dist(coords[i],coords[k])));
-        const size=fs*Math.max(.5,Math.min(1,space*.79/Math.max(1,measure(value,fs).width)));
-        return layoutLabel(value,0,true,info,x,y,size);
-      }
       if(!terminal[i] || value.length===1)
-        return layoutLabel(value,Math.max(0,idx),info.alias&&neighbors[i].length!==1,info,x,y,fs);
+        return layoutLabel(value,Math.max(0,idx),info.alias&&neighbors[i].length!==1,info,x,y);
       const j=neighbors[i][0], dx=x-coords[j][0], dy=y-coords[j][1];
       const vertical=Math.abs(dx)<Math.abs(dy)*.35;
       const forms=orientations.get(value);
@@ -248,11 +269,11 @@
       let best=null,score=Infinity;
       // Compare actual text bounds with nearby labels and the molecular skeleton.
       const length=Math.hypot(dx,dy);
-      const trials=[[1,0],[1,.18],[.9,0],[1,.38],[.9,.24],[.8,0],[.9,.52],[.8,.45],[.8,.75]];
+      const trials=[[0],[.12],[.18],[.38],[.52],[.75],[1],[1.3]];
       // A small sideways correction is reserved for crowded vertical single bonds.
       if(vertical && g.bonds.some(([a,b,t])=>t===1 && (a===i||b===i)))
-        trials.push([1,0,.18],[.9,0,.24],[1,.18,.28],[1,0,.4],[.88,0,.46]);
-      for(const [scale,extend,lateral=0] of trials) {
+        trials.push([0,.18],[0,.24],[.18,.28],[0,.4],[0,.46]);
+      for(const [extend,lateral=0] of trials) {
         if(extend && (terminal[j]||length>bondLength*1.5))continue;
         const shift=extend*bondLength/(length||1);
         for(const side of sides) {
@@ -260,7 +281,7 @@
           const center=vertical&&!forms;
           const index=center || side===1 ? 0 : label.length-1;
           const px=x+shift*dx+side*lateral*bondLength,py=y+shift*dy;
-          const candidate=layoutLabel(label,index,center,info,px,py,fs*scale);
+          const candidate=layoutLabel(label,index,center,info,px,py);
           candidate.position=[px,py];
           // Align a trailing numeric script as part of its group, not as the
           // vertical reference for the bond.
@@ -270,7 +291,14 @@
             candidate.bb[1]+=offset;candidate.bb[3]+=offset;
           }
           const [l,t,r,b]=candidate.bb, gap=sw*2.1;
-          let cost=(1-scale)*3+extend+2*lateral+(vertical&&side!==preferred?.08:0);
+          let cost=extend+2*lateral+(vertical&&side!==preferred?.08:0);
+          // Keep a visible bond between two labels, including diagonal bonds
+          // against descending letters (e.g. P–Cy). Use the same trim as drawing.
+          if(bondLength>0 && boxes[j] && !terminal[j]){
+            const p=trim(coords[j],candidate.position,boxes[j],bridge[j] ? .96 : .48);
+            const q=trim(candidate.position,coords[j],candidate.bb);
+            cost+=4*Math.max(0,.24-dist(p,q)/bondLength);
+          }
           for(let k=0;k<coords.length;k++)if(k!==i) {
             const [u,v]=coords[k], box=boxes[k]||[u,v,u,v];
             const ox=Math.min(r-box[0],box[2]-l)+gap,oy=Math.min(b-box[1],box[3]-t)+gap;
@@ -300,6 +328,7 @@
     order.forEach(i=>{
       const info=infos[i];
       const [x,y]=coords[i],layer=nodeLayers[i];
+      if(!terminal[i]){layer.setAttribute('data-x',x);layer.setAttribute('data-y',y)}
       if(info.generic){layer.setAttribute('data-generic-family',info.generic.family);layer.setAttribute('data-generic-atom',info.generic.atom)}
       if(info.inferredH)layer.setAttribute('data-inferred-hydrogens',info.inferredH);
       if(alleneCenters.has(i)){
@@ -311,13 +340,15 @@
       if(info.ball){const r=bondLength*.27;layer.append(element('circle',{cx:x,cy:y,r,fill:COLORS[info.ball]}));boxes[i]=[x-r,y-r,x+r,y+r];return}
       const {runs,bb,anchor}=place(info,i,x,y);
       for(const r of runs)text(layer,r.token,r.x,r.y,r.font,info.color);
-      layer.setAttribute('data-x',coords[i][0]);layer.setAttribute('data-y',coords[i][1]);
+      if(terminal[i]){
+        layer.setAttribute('data-x',coords[i][0]);layer.setAttribute('data-y',coords[i][1]);
+      }
       if(info.mass){const size=fs*.64,m=measure(info.mass,size),tx=bb[0]-m.width-fs*.05,ty=bb[1]+fs*.18;text(layer,info.mass,tx,ty,size,info.color);bb[0]=tx;bb[1]=Math.min(bb[1],ty-size*.75)}
       if(info.radical){text(layer,info.radical,bb[2]+fs*.07,bb[1]+fs*.19,fs*.8,info.color);bb[2]+=measure(info.radical,fs*.8).width+fs*.07}
       if(info.charge){const sign=info.charge.slice(-1)==='-'?'−':'+',magnitude=info.charge.slice(0,-1),r=fs*.24,cx=bb[2]+r+fs*.07,cy=bb[1]+fs*.04;layer.append(element('circle',{cx,cy,r,fill:'white',stroke:info.color,'stroke-width':sw*.7}));text(layer,sign,cx,cy,fs*.40,info.color,{'text-anchor':'middle','dominant-baseline':'central'});if(magnitude)text(layer,magnitude,cx+r*1.25,cy+fs*.12,fs*.58,info.color);bb[2]=cx+r+(magnitude?measure(magnitude,fs*.58).width+fs*.1:0);bb[1]=Math.min(bb[1],cy-r)}
       boxes[i]=bb;layer.setAttribute('data-anchor',anchor);
     });
-    function trim(p,q,box){if(!box)return p;const dx=q[0]-p[0],dy=q[1]-p[1],pad=bondLength*1.6/14.4,ts=[];if(dx>1e-7)ts.push((box[2]+pad-p[0])/dx);if(dx< -1e-7)ts.push((box[0]-pad-p[0])/dx);if(dy>1e-7)ts.push((box[3]+pad-p[1])/dy);if(dy< -1e-7)ts.push((box[1]-pad-p[1])/dy);const f=Math.max(0,Math.min(.48,...ts));return point(p,q,f)}
+    function trim(p,q,box,limit=.48){if(!box)return p;const dx=q[0]-p[0],dy=q[1]-p[1],pad=bondLength*1.6/14.4,ts=[];if(dx>1e-7)ts.push((box[2]+pad-p[0])/dx);if(dx< -1e-7)ts.push((box[0]-pad-p[0])/dx);if(dy>1e-7)ts.push((box[3]+pad-p[1])/dy);if(dy< -1e-7)ts.push((box[1]-pad-p[1])/dy);const f=Math.max(0,Math.min(limit,...ts));return point(p,q,f)}
     // Choose schematic geometry using only this graph. An alternate non-arc
     // path identifies the local interior; disconnected fragments cannot steer it.
     const arcAdj=coords.map(()=>[]);
@@ -365,7 +396,7 @@
     for(const [a,b,t] of g.bonds) {
       if(t===9){if(!queryGroups.has(a))queryGroups.set(a,[]);queryGroups.get(a).push(b);continue}
       const layer=element('g',{'data-type':t,'data-start':a,'data-end':b});bonds.append(layer);
-      const p=trim(coords[a],coords[b],boxes[a]),q=trim(coords[b],coords[a],boxes[b]),l=dist(p,q),n=Math.max(2,Math.round(l/(bondLength*2.5/14.4)));
+      const p=trim(coords[a],coords[b],boxes[a],bridge[a] ? .96 : .48),q=trim(coords[b],coords[a],boxes[b],bridge[b] ? .96 : .48),l=dist(p,q),n=Math.max(2,Math.round(l/(bondLength*2.5/14.4)));
       if(t!==14&&l>sw)segments.push({a,b,p,q,l,layer,t,gaps:[]});
       if(t===1||t===4||t===8||t===12)line(layer,p,q,t===8?{stroke:'#000000','stroke-width':bondLength*2/14.4,'stroke-linecap':'butt'}:{});
       if(t===2) {
@@ -499,7 +530,7 @@
     svg.append(bonds,annotations,labels);
     if(options.showIndices){const ids=element('g',{'data-layer':'indices'});coords.forEach(([x,y],i)=>{ids.append(element('circle',{cx:x,cy:y,r:sw*1.3,fill:'#1774b9'}));text(ids,String(i),x+sw*3,y-sw*3,fs*.53,'#1774b9',{'paint-order':'stroke',stroke:'white','stroke-width':sw*1.5})});svg.append(ids)}
     // A source node can sit near a crop edge; outward text still needs room.
-    const extents=[...boxes.filter(Boolean),...repeatBoxes],pad=fs*.2;
+    const extents=[...boxes.filter(Boolean),...repeatBoxes,...coords.map(([x,y])=>[x,y,x,y])],pad=fs*.2;
     const left=Math.min(0,...extents.map(b=>b[0]-pad)),top=Math.min(0,...extents.map(b=>b[1]-pad));
     const right=Math.max(width,...extents.map(b=>b[2]+pad)),bottom=Math.max(height,...extents.map(b=>b[3]+pad));
     svg.setAttribute('viewBox',`${left} ${top} ${right-left} ${bottom-top}`);
@@ -513,5 +544,5 @@
     if(!Array.isArray(size)||size.length!==2||size.some(v=>!Number.isFinite(v)||v<=0))throw Error('重绘包缺少有效的原图宽高');
     return render(bundle.graph,{...options,width:size[0],height:size[1]});
   }
-  window.Carbon13=Object.freeze({render,renderBundle,validate,version:'compact-carbon-v1.3',revision:'acs-labels-20270101',arcLayoutVersion:'adaptive-v1',genericRingVersion:'generic-ring-vertices-v2'});
+  window.Carbon13=Object.freeze({render,renderBundle,validate,version:'compact-carbon-v1.3',revision:'acs-compact-20270101',arcLayoutVersion:'adaptive-v1',genericRingVersion:'generic-ring-vertices-v2'});
 })();

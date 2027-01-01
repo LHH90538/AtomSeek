@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Use the same label size for atoms and abbreviations in the browser renderer
+  and local workspace. Adjust spacing to keep bonds visible near labels.
+
 - Breaking API change: use `result["mol_json"]` for the cleaned graph and
   `result["raw_mol_json"]` for the unprocessed graph. Update downstream readers
   when upgrading. Graph fields and model tensor names are unchanged.

@@ -13,8 +13,12 @@ document.body.append(MolJSON.render(graph, {width: 384, height: 384}));
 </script>
 ```
 
-The default ACS-inspired SVG style scales 0.6 pt strokes and 10 pt labels to a
-14.4 pt median bond, with 18% double-bond spacing. Terminal labels face the bond where an equivalent spelling is known,
+The default ACS-inspired SVG style uses 0.75 pt strokes and 9 pt labels
+relative to a 14.4 pt median bond length, with 18% double-bond spacing.
+Atoms and abbreviations share one base font size. Subscripts, superscripts,
+isotopes and charges use smaller type. The renderer adjusts spacing around
+bridging groups and short terminal bonds to keep the connecting strokes visible.
+Terminal labels face the bond where an equivalent spelling is known,
 for example MeO on the left and OMe on the right. Label placement and spacing
 are display-only. The original symbol remains in `data-symbol`.
 
