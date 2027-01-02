@@ -149,7 +149,14 @@ def _ports(graph, members, count):
     if len(boundaries) != 2:
         raise ValueError("repeat_requires_two_attachment_bonds")
     allowed = {1} if any(kind == 13 for _, _, kind in graph["bonds"]) else {1, 8}
-    if any(port[2] not in allowed for port in boundaries):
+    for _, outside_atom, kind, index in boundaries:
+        if kind in allowed:
+            continue
+        # A wedge starting outside the unit belongs to that external center.
+        # Expansion preserves its directed outer bond and only joins copies
+        # with plain singles. Zero copies would discard the wedged bond.
+        if count > 1 and kind in (5, 6) and graph["bonds"][index][0] == outside_atom:
+            continue
         raise ValueError("repeat_attachment_bond_not_unambiguous_single")
     if _component(min(members), internal, set()) != members:
         raise ValueError("repeat_unit_is_disconnected")

@@ -34,6 +34,62 @@ class NumericRepeatTests(unittest.TestCase):
         ]:
             self.assertSmiles(chain(["C", label, "O"], [{"atoms": [1], "repeat": "3"}]), expected)
 
+    def test_external_wedge_on_repeated_alkene(self):
+        # MeO-N(Me)-C(=O)-C*(OH)(Me)-(CH=CH)2-Et
+        graph = {
+            "symbols": ["[Me]", "N", "[MeO]", "C", "C", "O", "C", "C", "C", "C", "C", "O"],
+            "coords": [
+                [184, 494],
+                [336, 388],
+                [337, 182],
+                [487, 486],
+                [487, 691],
+                [337, 799],
+                [484, 872],
+                [630, 777],
+                [773, 691],
+                [919, 772],
+                [919, 932],
+                [630, 402],
+            ],
+            "bonds": [
+                [0, 1, 1],
+                [1, 2, 1],
+                [1, 3, 1],
+                [3, 4, 1],
+                [3, 11, 2],
+                [4, 5, 1],
+                [4, 6, 6],
+                [4, 7, 5],
+                [7, 8, 2],
+                [8, 9, 1],
+                [9, 10, 1],
+            ],
+            "brackets": [{"atoms": [7, 8], "repeat": "2"}],
+        }
+        for solid, hashed, tag in [(5, 6, "@@"), (6, 5, "@")]:
+            graph["bonds"][6][2] = hashed
+            graph["bonds"][7][2] = solid
+            expected = f"CC/C=C/C=C/[C{tag}](C)(O)C(=O)N(C)OC"
+            self.assertSmiles(graph, expected)
+            # Reverse numbering so the wedge is on the exit instead of the entry.
+            reverse = dict(
+                symbols=graph["symbols"][::-1],
+                coords=graph["coords"][::-1],
+                bonds=[[11 - a, 11 - b, t] for a, b, t in graph["bonds"]],
+                brackets=[{"atoms": [4, 3], "repeat": "2"}],
+            )
+            self.assertSmiles(reverse, expected)
+
+    def test_ambiguous_repeat_wedge_remains_rejected(self):
+        for count, bond in [("0", [0, 1, 5]), ("2", [1, 0, 5]), ("3", [1, 0, 6])]:
+            graph = chain(["C", "C", "O"], [{"atoms": [1], "repeat": count}])
+            graph["bonds"][0] = bond
+            with self.assertRaisesRegex(
+                ValueError, "repeat_attachment_bond_not_unambiguous_single"
+            ):
+                from_mol_json(graph)
+
     def test_style_only_bold_boundary(self):
         graph = chain(["C", "C", "O"], [{"atoms": [1], "repeat": "3"}])
         graph["bonds"][0][2] = 8
