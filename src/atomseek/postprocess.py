@@ -27,11 +27,13 @@ def normalize(graph):
     return result, dict(version=METAL_VERSION, changes=changes)
 
 
-"""Remove prediction-only, bond-isolated ordinary C/H/O/N nodes after deduplication."""
+"""Remove isolated annotation text after prediction deduplication."""
 
 from swin_mol_json.schema import validate
 
-ISOLATED_VERSION = "prediction-isolated-ordinary-chon-v2"
+from .mol_json_smiles.graph_postprocessing import keep_isolated_prediction
+
+ISOLATED_VERSION = "prediction-isolated-annotations-v3"
 
 
 def prune(graph):
@@ -48,9 +50,8 @@ def prune(graph):
     connected = {i for a, b, _ in graph["bonds"] for i in (a, b)}
     members = {i for bracket in graph.get("brackets", []) for i in bracket["atoms"]}
     removed = [
-        i
-        for i, s in enumerate(graph["symbols"])
-        if s in ("C", "H", "O", "N") and i not in connected and i not in members
+        i for i, symbol in enumerate(graph["symbols"])
+        if i not in connected and i not in members and not keep_isolated_prediction(symbol)
     ]
     removed_set = set(removed)
     keep = [i for i in range(len(graph["symbols"])) if i not in removed_set]
@@ -95,7 +96,7 @@ def after_dedup(graph, info):
 from swin_mol_json.soft_adaptive import deduplicate as adaptive_deduplicate
 from swin_mol_json.soft import deduplicate as fixed_deduplicate
 
-VERSION = "display-dedup-neutral-metal-isolated-chon-preserve-bonds-v3"
+VERSION = "display-dedup-neutral-metal-isolated-annotations-preserve-bonds-v4"
 
 
 def final_display_graph(graph, image_size, molecular=False):

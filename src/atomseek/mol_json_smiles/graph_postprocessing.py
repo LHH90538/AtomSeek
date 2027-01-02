@@ -39,21 +39,41 @@ def standalone_aliases():
     return frozenset(allowed)
 
 
-def remove_disallowed_isolated_nodes(graph):
-    """Preserve atomic ions; apply table contracts only to abbreviation groups."""
-    used = {i for a, b, _ in graph["bonds"] for i in (a, b)}
 
-    def label(symbol):
-        text = symbol[1:-1] if symbol.startswith("[") and symbol.endswith("]") else symbol
-        return text.replace("’", "'").replace("′", "'").replace("″", "''")
+def standalone_component(symbol, charge=None):
+    """Accept zero-port aliases and explicitly charged components, including NH4+."""
+    text = symbol[1:-1] if symbol.startswith("[") and symbol.endswith("]") else symbol
+    text = text.replace("’", "'").replace("′", "'").replace("″", "''")
+    if text in standalone_aliases() or is_single_atom_ion(symbol, charge):
+        return True
+    # Unlisted counterions must survive even when their connectivity is unknown.
+    # Require a terminal charge, not an internal hyphen as in L-Tyr or 1-Pd(I).
+    return bool(re.search(r"[A-Z]", text) and re.search(r"[+−-](?:[1-9]\d*)?$", text))
+
+
+def keep_isolated_prediction(symbol):
+    """Conservative display cleanup only. Do not infer neutral formula connectivity."""
+    if standalone_component(symbol):
+        return True
+    text = symbol[1:-1] if symbol.startswith("[") and symbol.endswith("]") else symbol
+    if text in {"C", "H", "O", "N"}:
+        return False
+    # Preserve elements, isotopes, simple molecular formulas and legacy 2HCl.
+    atoms = re.findall(r"[A-Z][a-z]?", text)
+    return bool(atoms and all(atom in ATOMIC_SYMBOLS for atom in atoms)
+                and re.fullmatch(r"\d*(?:[A-Z][a-z]?\d*)+•{0,2}", text))
+
+
+def remove_disallowed_isolated_nodes(graph):
+    """Preserve explicitly charged components; apply table contracts only to abbreviation groups."""
+    used = {i for a, b, _ in graph["bonds"] for i in (a, b)}
 
     charges = graph.get("charges") or [None] * len(graph["symbols"])
     removed = {
         i
         for i, symbol in enumerate(graph["symbols"])
         if i not in used
-        and not is_single_atom_ion(symbol, charges[i])
-        and label(symbol) not in standalone_aliases()
+        and not standalone_component(symbol, charges[i])
     }
     result = copy.deepcopy(graph)
     if not removed:
