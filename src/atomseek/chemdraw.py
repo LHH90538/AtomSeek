@@ -7,7 +7,7 @@ import statistics
 import xml.etree.ElementTree as ET
 from rdkit import Chem
 from swin_mol_json.schema import ELEMENTS, validate
-from .mol_json_smiles.compat import all_aliases, allows_external_bonds
+from .mol_json_smiles.compat import all_aliases, allows_external_bonds, STANDALONE
 
 COLORS = {
     "Red": "#e32124",
@@ -377,7 +377,7 @@ def to_cdxml(graph: dict, image_size=(1000, 1000)) -> str:
         if not allows_external_bonds(body, orders):
             nickname(node, body)
             continue
-        molecule, anchor = aliases[body]
+        molecule, anchor = (STANDALONE[body], 0) if not orders and body in STANDALONE else aliases[body]
         molecule = Chem.Mol(molecule)
         # Removing the alias attachment dummy leaves a stale implicit-valence cache.
         molecule.UpdatePropertyCache(strict=False)

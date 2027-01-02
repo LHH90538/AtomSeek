@@ -221,6 +221,13 @@ METALS = (
 )
 
 
+# A label such as TFA or PPh3 can also have a different bonded template.
+STANDALONE = {key: Chem.MolFromSmiles(smiles)
+              for key, smiles in TABLE.get("standalone_variants", {}).items()}
+for _fragment in STANDALONE.values():
+    rdDepictor.Compute2DCoords(_fragment)
+
+
 def expand(rw, index, label, positions=None):
     touch = list(rw.GetAtomWithIdx(index).GetBonds())
     orders = sorted(b.GetBondTypeAsDouble() for b in touch)
@@ -230,6 +237,9 @@ def expand(rw, index, label, positions=None):
         else variable_definition(label, tuple(orders))
     )
     # A ligand bound to a metal may denote a donor rather than a covalent port.
+    if not touch and label in STANDALONE:
+        frag, root = STANDALONE[label], 0
+        entry = {"external_bond_orders": [[]]}
     if frag.GetAtomWithIdx(root).GetAtomicNum() == 15 and (
         entry.get("preserve_unmatched") or label not in EXTRAS
     ):
@@ -403,7 +413,7 @@ def policy():
         "linear_alkyl_formula_rule": LINEAR_ALKYL,
         "variable_template_rules": len(VARIABLE_SPECS),
         "variable_expansion": "Table-defined templates preserve named, numbered and primed R/Ar dummy identities; external arity/order restrictions apply.",
-        "unknown_ambiguous_aliases": "CnH2n+1 uses the user-authorized terminal straight-chain convention; explicit fixed/branched/cyclic aliases take precedence. Clipped text, SP and OCN attachment direction remain unresolved. N2 only accepts one external double bond, N2+ one external single bond.",
+        "unknown_ambiguous_aliases": "CnH2n+1 uses the user-authorized terminal straight-chain convention; explicit fixed/branched/cyclic aliases take precedence. Clipped text, SP and OCN attachment direction remain unresolved. Bonded N2 only accepts one external double bond, N2+ one external single bond.",
         "placeholder_policy": "Anonymous gold accepts declared variables; explicit names and numbered identity relations preserved.",
         "salt_policy": "Only the existing oxygen-alkali bond normalization; retain all fragments and charge.",
         "base_code_sha256": hashlib.sha256((ROOT / "molecular.py").read_bytes()).hexdigest(),
@@ -412,6 +422,8 @@ def policy():
 
 
 def allows_external_bonds(label, orders):
+    if not orders and label in STANDALONE:
+        return True
     entry = POLICIES.get(label, {})
     if len(orders) not in entry.get("external_degrees", [1]):
         return False

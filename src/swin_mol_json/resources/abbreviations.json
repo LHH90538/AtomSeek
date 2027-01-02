@@ -270,7 +270,8 @@
     },
     {
       "aliases": [
-        "BF4-"
+        "BF4-",
+        "F4B-"
       ],
       "smiles": "F[B-](F)(F)F",
       "external_degrees": [
@@ -341,7 +342,8 @@
         "Bu4N+",
         "TBA+",
         "nBu4N+",
-        "(n-Bu)4N+"
+        "(n-Bu)4N+",
+        "NBu4+"
       ],
       "smiles": "CCCC[N+](CCCC)(CCCC)CCCC",
       "external_degrees": [
@@ -1806,7 +1808,9 @@
     },
     {
       "aliases": [
-        "OAc-"
+        "OAc-",
+        "AcO-",
+        "CH3COO-"
       ],
       "smiles": "[O-]C(=O)C",
       "external_degrees": [
@@ -1991,7 +1995,8 @@
     {
       "aliases": [
         "OMs-",
-        "MsO-"
+        "MsO-",
+        "MeSO3-"
       ],
       "smiles": "[O-]S(=O)(=O)C",
       "external_degrees": [
@@ -2211,7 +2216,8 @@
     },
     {
       "aliases": [
-        "PF6-"
+        "PF6-",
+        "F6P-"
       ],
       "smiles": "F[P-](F)(F)(F)(F)F",
       "external_degrees": [
@@ -2227,7 +2233,8 @@
     },
     {
       "aliases": [
-        "Ph4P+"
+        "Ph4P+",
+        "PPh4+"
       ],
       "smiles": "[P+](c1ccccc1)(c1ccccc1)(c1ccccc1)c1ccccc1",
       "external_degrees": [
@@ -2544,7 +2551,8 @@
     },
     {
       "aliases": [
-        "SO42-"
+        "SO42-",
+        "SO4²⁻"
       ],
       "smiles": "[O-]S(=O)(=O)[O-]",
       "external_degrees": [
@@ -3578,6 +3586,608 @@
         []
       ],
       "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "CF3CO2H",
+        "CF3COOH"
+      ],
+      "smiles": "O=C(O)C(F)(F)F",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "MeOH",
+        "CH3OH"
+      ],
+      "smiles": "CO",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "EtOH",
+        "C2H5OH",
+        "CH3CH2OH"
+      ],
+      "smiles": "CCO",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "Et2O"
+      ],
+      "smiles": "CCOCC",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "Et3N",
+        "NEt3"
+      ],
+      "smiles": "CCN(CC)CC",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "DMF"
+      ],
+      "smiles": "CN(C)C=O",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "DCM",
+        "CH2Cl2"
+      ],
+      "smiles": "ClCCl",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "CHCl3"
+      ],
+      "smiles": "ClC(Cl)Cl",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "NaCl"
+      ],
+      "smiles": "[Na+].[Cl-]",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "KCl"
+      ],
+      "smiles": "[K+].[Cl-]",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "HF",
+        "FH"
+      ],
+      "smiles": "F",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "HI",
+        "IH"
+      ],
+      "smiles": "I",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "ClH"
+      ],
+      "smiles": "Cl",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "BrH"
+      ],
+      "smiles": "Br",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "AcOH",
+        "HOAc",
+        "CH3COOH",
+        "CH3CO2H"
+      ],
+      "smiles": "CC(=O)O",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "MeNO2",
+        "CH3NO2"
+      ],
+      "smiles": "C[N+](=O)[O-]",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "PhSSPh"
+      ],
+      "smiles": "c1ccccc1SSc1ccccc1",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "PhSeSePh"
+      ],
+      "smiles": "c1ccccc1[Se][Se]c1ccccc1",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "B2pin2",
+        "B2Pin2"
+      ],
+      "smiles": "CC1(C)OB(B2OC(C)(C)C(C)(C)O2)OC1(C)C",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "PhB(OH)2"
+      ],
+      "smiles": "OB(O)c1ccccc1",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "Et3SiH"
+      ],
+      "smiles": "CC[SiH](CC)CC",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "HNTf2"
+      ],
+      "smiles": "FC(F)(F)S(=O)(=O)NS(=O)(=O)C(F)(F)F",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "TsOH",
+        "HOTs"
+      ],
+      "smiles": "Cc1ccc(S(=O)(=O)O)cc1",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "iPrOH",
+        "i-PrOH"
+      ],
+      "smiles": "CC(C)O",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "tBuOH",
+        "t-BuOH"
+      ],
+      "smiles": "CC(C)(C)O",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "Me2CO"
+      ],
+      "smiles": "CC(C)=O",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "EtOAc",
+        "AcOEt"
+      ],
+      "smiles": "CCOC(C)=O",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "Me2SO"
+      ],
+      "smiles": "CS(C)=O",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "HCO2H",
+        "HCOOH"
+      ],
+      "smiles": "O=CO",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "H3PO4"
+      ],
+      "smiles": "OP(=O)(O)O",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "H2SO4"
+      ],
+      "smiles": "OS(=O)(=O)O",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "NH4+"
+      ],
+      "smiles": "[NH4+]",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "OH-",
+        "HO-"
+      ],
+      "smiles": "[OH-]",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "NO3-"
+      ],
+      "smiles": "[O-][N+](=O)[O-]",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "SO4-2"
+      ],
+      "smiles": "[O-]S(=O)(=O)[O-]",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "CO2"
+      ],
+      "smiles": "O=C=O",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "O2"
+      ],
+      "smiles": "O=O",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "H2"
+      ],
+      "smiles": "[H][H]",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "NH3"
+      ],
+      "smiles": "N",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "NH2OH"
+      ],
+      "smiles": "NO",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "PCl3"
+      ],
+      "smiles": "ClP(Cl)Cl",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "POCl3"
+      ],
+      "smiles": "O=P(Cl)(Cl)Cl",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "Et4N+",
+        "NEt4+"
+      ],
+      "smiles": "CC[N+](CC)(CC)CC",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "NHEt3+"
+      ],
+      "smiles": "CC[NH+](CC)CC",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "NH2Me2+",
+        "Me2NH2+"
+      ],
+      "smiles": "C[NH2+]C",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "iPr2NH2+"
+      ],
+      "smiles": "CC(C)[NH2+]C(C)C",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "MeO-"
+      ],
+      "smiles": "C[O-]",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "t-BuO-",
+        "tBuO-"
+      ],
+      "smiles": "CC(C)(C)[O-]",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "NO2+"
+      ],
+      "smiles": "O=[N+]=O",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "CN-"
+      ],
+      "smiles": "[C-]#N",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "HPO42-"
+      ],
+      "smiles": "OP(=O)([O-])[O-]",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "PhSO3-"
+      ],
+      "smiles": "[O-]S(=O)(=O)c1ccccc1",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "PhS-"
+      ],
+      "smiles": "[S-]c1ccccc1",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "H2NCN"
+      ],
+      "smiles": "NC#N",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "H2SiPh2"
+      ],
+      "smiles": "[SiH2](c1ccccc1)c1ccccc1",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "Ph3PMe+"
+      ],
+      "smiles": "C[P+](c1ccccc1)(c1ccccc1)c1ccccc1",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "B2cat2"
+      ],
+      "smiles": "c1ccc2c(c1)OB(B1Oc3ccccc3O1)O2",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "BrCF2COOEt"
+      ],
+      "smiles": "CCOC(=O)C(F)(F)Br",
+      "external_degrees": [
+        0
+      ],
+      "preserve_unmatched": true
     }
   ],
   "variable_groups": [
@@ -4135,5 +4745,12 @@
         ]
       ]
     }
+  },
+  "standalone_variants": {
+    "TFA": "O=C(O)C(F)(F)F",
+    "PPh3": "P(c1ccccc1)(c1ccccc1)c1ccccc1",
+    "Ph3P": "P(c1ccccc1)(c1ccccc1)c1ccccc1",
+    "N2": "N#N",
+    "CO": "[C-]#[O+]"
   }
 }

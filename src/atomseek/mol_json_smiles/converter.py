@@ -12,7 +12,7 @@ from . import condensed
 from .repeats import normalize_numeric_counts, expand_numeric_repeats, MAX_ATOMS as MAX_REPEAT_ATOMS
 
 base = compat.base
-VERSION = "atomseek-components-20270102"
+VERSION = "atomseek-conservative-20270102"
 FROZEN = dict(compat.all_aliases())
 # The long grammar shares fixed fragments, variable templates and identity
 # allocation with the short-label converter, including two-port bridges.
@@ -282,7 +282,7 @@ def from_mol_json(
     removed_h = []
     removed_isolated = []
     if remove_isolated_h:
-        # Historical flag now enables the user's table-based prediction cleanup.
+        # Apply the same narrow annotation filter as the prediction display.
         # Reference/evaluation adapters can disable it and run their own input stage.
         from .graph_postprocessing import remove_disallowed_isolated_nodes
 
@@ -305,8 +305,11 @@ def from_mol_json(
         positions = {}
         expansions = []
         width, height = image_size
-        for i, (symbol, (x, y)) in enumerate(zip(graph["symbols"], graph["coords"])):
-            atom, alias = base.atom_for_symbol(symbol)
+        from .graph_postprocessing import component_inputs, component_atom
+        nodes, attached = component_inputs(graph, MAX_REPEAT_ATOMS)
+        for i, (symbol, (x, y)) in enumerate(nodes):
+            atom, alias = (base.atom_for_symbol(symbol) if i in attached else
+                           component_atom(symbol, base, FROZEN, len(nodes) == 1))
             rw.AddAtom(atom)
             positions[i] = (x * width / 1000.0, -y * height / 1000.0, 0.0)
             if alias:
@@ -341,7 +344,7 @@ def from_mol_json(
                 bond.SetStereo(Chem.BondStereo.STEREOANY)
         for i, label in expansions:
             expand_at(rw, i, label, positions)
-            if repeat_expansions and rw.GetNumAtoms() > MAX_REPEAT_ATOMS:
+            if rw.GetNumAtoms() > MAX_REPEAT_ATOMS:
                 raise base.ConversionError("repeat_expansion_molecular_atom_limit")
         edges = [
             (LOCAL.routes.get((x, y), x), LOCAL.routes.get((y, x), y), t)
@@ -495,7 +498,7 @@ def policy():
         "condensed": "Fallback after fixed abbreviation lookup; shared table templates plus named/numbered/primed R/Ar atoms compose with explicit-H, halogen, carbonyl, branch and numeric-repeat grammar. Fixed one/two-port fragments reuse their attachment contracts. No ellipsis completion or guessed formula branching. Two different external ports require symmetry or explicit neighbor order.",
         "bold8": "With a type 13 bond anywhere in the graph, infer a solid wedge from the unique potential tetrahedral carbon endpoint when the drawing geometry supports it and it agrees with explicit stereobonds and inferred type 13. Otherwise retain a single bond.",
         "numeric_repeats": "Fixed integer Mol-JSON counts 0..256 expand only with unambiguous two-port single-bond connections, nested groups and rigid rotations preserving local stereo. Symbolic counts, partial overlap and ambiguous stereo/ports are rejected; maximum 2048 graph and expanded molecular atoms.",
-        "isolated_hydrogen": "Prediction-only: retain explicitly charged components independently of the abbreviation table; other degree-zero nodes require an exact original-table alias explicitly permitting zero external bonds. Dynamic parsed aliases are not allowlist entries; bonded nodes and source graphs are preserved.",
+        "isolated_hydrogen": "Only known isolated captions are suppressed. Preserve unresolved labels as queries. Expand detached coefficients separately from isotopes and polymer repeats.",
         "files": {
             name: hashlib.sha256((Path(__file__).parent / name).read_bytes()).hexdigest()
             for name in [

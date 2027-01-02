@@ -88,6 +88,8 @@ def create_app(predictor, detector=None):
             if request.url.path.endswith("export"):
                 return Response(to_cdxml(graph, image_size), media_type="application/xml")
             result = from_mol_json(graph, image_size)
+            if result["has_query_labels"]:
+                return dict(value=result["display_cxsmiles"], format="CXSMILES")
             return dict(value=result["canonical_smiles"], format="SMILES")
         except Exception as exc:
             raise HTTPException(422, "Cannot convert this Mol-JSON structure") from exc

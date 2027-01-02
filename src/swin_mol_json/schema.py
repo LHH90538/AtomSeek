@@ -29,6 +29,13 @@ NODE_CLASSES = BACKGROUND_CLASS + 1
 SCHEMA_VERSION = "mol-json-v1"
 
 
+COMPONENT = re.compile(r"[1-9][0-9]*\[[^\s\[\]]+\]")
+
+
+def decode_label(text):
+    return text if COMPONENT.fullmatch(text) else "[" + text + "]"
+
+
 def validate(graph, active=None, max_nodes=256, allow_empty=False):
     active = tuple(BONDS) if active is None else active
     if (
@@ -46,7 +53,7 @@ def validate(graph, active=None, max_nodes=256, allow_empty=False):
         if (
             not isinstance(s, str)
             or not s
-            or (s not in ELEMENTS and not (s.startswith("[") and s.endswith("]") and len(s) > 2))
+            or (s not in ELEMENTS and not COMPONENT.fullmatch(s) and not (s.startswith("[") and s.endswith("]") and len(s) > 2))
         ):
             raise ValueError("Invalid node symbol")
         if (
@@ -88,6 +95,10 @@ def validate(graph, active=None, max_nodes=256, allow_empty=False):
             or len(set(atoms)) != len(atoms)
         ):
             raise ValueError("Invalid repeat members")
+    components = {i for i, symbol in enumerate(symbols) if COMPONENT.fullmatch(symbol)}
+    if components and (any(a in components or b in components for a, b, _ in bonds)
+                       or any(components.intersection(br["atoms"]) for br in graph.get("brackets", []))):
+        raise ValueError("Coefficient requires a detached component")
     return graph
 
 

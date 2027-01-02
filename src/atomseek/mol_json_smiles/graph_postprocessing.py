@@ -36,7 +36,7 @@ def standalone_aliases():
         orders = row.get("external_bond_orders", [[1] * n for n in degrees])
         if 0 in degrees and [] in orders:
             allowed.update(row["aliases"])
-    return frozenset(allowed)
+    return frozenset(allowed | set(table.get("standalone_variants", {})))
 
 
 
@@ -51,29 +51,86 @@ def standalone_component(symbol, charge=None):
     return bool(re.search(r"[A-Z]", text) and re.search(r"[+−-](?:[1-9]\d*)?$", text))
 
 
+# Prediction cleanup is a denylist. Unknown isolated labels are meaningful until
+# shown otherwise; inability to generate a structure is not grounds to drop them.
+RESIDUE_CAPTION = re.compile(
+    r"(?:[LD]-)?(?:Ala|Arg|Asn|Asp|Cys|Gln|Glu|Gly|His|Ile|Leu|Lys|Met|Phe|Pro|Ser|Thr|Trp|Tyr|Val)(?:I{1,3}|IV|V)?"
+)
+OUTER = re.compile(r"([1-9][0-9]*)\[([^\s\[\]]+)\]")
+LEGACY = re.compile(r"\[([1-9][0-9]*)(HCl|ClH|HBr|BrH|HF|FH|HI|IH|BF4-|TFA)\]")
+
+
 def keep_isolated_prediction(symbol):
-    """Conservative display cleanup only. Do not infer neutral formula connectivity."""
-    if standalone_component(symbol):
+    if OUTER.fullmatch(symbol) or standalone_component(symbol):
         return True
     text = symbol[1:-1] if symbol.startswith("[") and symbol.endswith("]") else symbol
-    if text in {"C", "H", "O", "N"}:
-        return False
-    # Preserve elements, isotopes, simple molecular formulas and legacy 2HCl.
-    atoms = re.findall(r"[A-Z][a-z]?", text)
-    return bool(atoms and all(atom in ATOMIC_SYMBOLS for atom in atoms)
-                and re.fullmatch(r"\d*(?:[A-Z][a-z]?\d*)+•{0,2}", text))
+    return not (
+        text in {"C", "H", "O", "N", "1-Pd(I)", "cis", "trans"}
+        or RESIDUE_CAPTION.fullmatch(text)
+        or re.fullmatch(r"[0-9]+", text)
+    )
+
+
+def component_inputs(graph, limit):
+    """Append extra copies after source atoms so atom indices remain stable."""
+    used = {i for a, b, _ in graph["bonds"] for i in (a, b)}
+    members = {i for br in graph.get("brackets", []) for i in br["atoms"]}
+    nodes = list(zip(graph["symbols"], graph["coords"]))
+    for i, symbol in enumerate(graph["symbols"]):
+        if i in used or i in members:
+            continue
+        match = OUTER.fullmatch(symbol) or LEGACY.fullmatch(symbol)
+        if match:
+            if len(match[1]) > len(str(limit)):
+                raise ValueError("component_expansion_limit")
+            count = int(match[1])
+            if len(nodes) + count - 1 > limit:
+                raise ValueError("component_expansion_limit")
+            nodes[i] = ("[" + match[2] + "]", nodes[i][1])
+            nodes.extend([nodes[i]] * (count - 1))
+    return nodes, used | members
+
+
+def component_atom(symbol, base, table, strict_ports):
+    """Only exact independent structures and explicit atom notation are expanded."""
+    text = symbol[1:-1] if symbol.startswith("[") and symbol.endswith("]") else symbol
+    if text in standalone_aliases():
+        return Chem.Atom(0), text
+    if text in {"D", "T"}:
+        return base.atom_for_symbol("[" + text + "]")
+    if text in {"Ar", "Ac", "Pr", "Y", "Rf", "Ts"} and symbol.startswith("["):
+        return base.query_atom(text), None
+    if text in ATOMIC_SYMBOLS:
+        atom = Chem.Atom(text)
+        atom.SetNoImplicit(True)
+        return atom, None
+    # Never move a leading isotope to the coefficient position.
+    m = re.fullmatch(r"([0-9]+)([A-Z][a-z]?)", text)
+    if m and m[2] in base.ELEMENTS and 0 < int(m[1]) <= 65535:
+        atom = Chem.Atom(m[2])
+        atom.SetIsotope(int(m[1]))
+        atom.SetNoImplicit(True)
+        return atom, None
+    if is_single_atom_ion(symbol) or re.fullmatch(r"\d*[A-Z][a-z]?•{1,2}", text):
+        return base.atom_for_symbol("[" + text + "]")
+    # Validate a lone known fragment against its required attachment ports.
+    # In a mixture keep unresolved fragments as queries to preserve the scaffold.
+    if strict_ports and text in table:
+        return base.atom_for_symbol(symbol)
+    return base.query_atom(text), None
 
 
 def remove_disallowed_isolated_nodes(graph):
-    """Preserve explicitly charged components; apply table contracts only to abbreviation groups."""
+    """Remove only known annotations, never unresolved components or repeat members."""
     used = {i for a, b, _ in graph["bonds"] for i in (a, b)}
 
+    used.update(i for bracket in graph.get("brackets", []) for i in bracket["atoms"])
     charges = graph.get("charges") or [None] * len(graph["symbols"])
     removed = {
         i
         for i, symbol in enumerate(graph["symbols"])
         if i not in used
-        and not standalone_component(symbol, charges[i])
+        and not charges[i] and not keep_isolated_prediction(symbol)
     }
     result = copy.deepcopy(graph)
     if not removed:

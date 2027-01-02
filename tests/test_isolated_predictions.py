@@ -42,3 +42,45 @@ class IsolatedPredictions(unittest.TestCase):
         result, info = prune(graph(["C", "H", "O", "N", "[C]", "[Gln]", "[L-ProII]", "[L-Ser]"]))
         self.assertIsNone(result)
         self.assertTrue(info["all_nodes_removed"])
+
+    def test_detached_aliases(self):
+        for label in standalone_aliases():
+            with self.subTest(label=label):
+                result = convert(graph(["[" + label + "]"]))
+                self.assertFalse(result["has_query_labels"])
+                self.assertEqual(result["removed_disallowed_isolated_nodes"], [])
+        self.assertEqual(convert(graph(["[TFA]"]))["canonical_smiles"], "O=C(O)C(F)(F)F")
+        self.assertEqual(convert(graph(["[EtOH]"]))["canonical_smiles"], "CCO")
+        self.assertEqual(convert(graph(["[NaCl]"]))["formal_charge"], 0)
+
+    def test_coefficients_and_isotopes(self):
+        for label in ("2[HCl]", "[2HCl]"):
+            g = graph([label, "C", "C", "[35Cl-]", "[2H]", "[13C]"])
+            g["bonds"] = [[1, 2, 1]]
+            original = deepcopy(g)
+            self.assertEqual(prune(g)[0], g)
+            result = convert(g)
+            self.assertCountEqual(result["canonical_smiles"].split("."),
+                                  ["CC", "Cl", "Cl", "[35Cl-]", "[2H]", "[13C]"])
+            self.assertEqual(g, original)
+        self.assertEqual(convert(graph(["3[NH4+]", "3[Cl-]"]))["fragments"], 6)
+        self.assertEqual(convert(graph(["2[BF4-]"]))["formal_charge"], -2)
+        self.assertEqual(convert(graph(["[2TFA]"]))["fragments"], 2)
+        self.assertEqual(convert(graph(["2[TFA]"]))["fragments"], 2)
+
+    def test_unknown_components(self):
+        g = graph(["C", "C", "[Unlisted]", "2[BArF-]", "[Rh(acac)(CO)2]", "[PF6]"])
+        g["bonds"] = [[0, 1, 1]]
+        self.assertEqual(prune(g)[0], g)
+        result = convert(g)
+        self.assertEqual(result["fragments"], 6)
+        self.assertCountEqual(result["query_label_map"].values(), ["Unlisted", "BArF-", "Rh(acac)(CO)2", "PF6"])
+        self.assertEqual(result["formal_charge"], 0)
+
+    def test_invalid_coefficients(self):
+        for label in ["0[Cl-]", "999999[HCl]", "2[HCl]"]:
+            g = graph(["C", label])
+            if label == "2[HCl]":
+                g["bonds"] = [[0, 1, 1]]
+            with self.assertRaises(ValueError):
+                convert(g)

@@ -3,7 +3,7 @@
 from functools import lru_cache
 from collections import Counter
 from rdkit import Chem
-from .mol_json_smiles.compat import all_aliases, POLICIES, TABLE_LABELS
+from .mol_json_smiles.compat import all_aliases, POLICIES, TABLE_LABELS, STANDALONE
 
 
 def _replacement(fragment, root: int, degree: int, orders=None) -> str:
@@ -60,6 +60,9 @@ def abbreviation_entries() -> list[dict[str, str]]:
             )
             if text not in alternatives:
                 alternatives.append(text)
+        if label in STANDALONE:
+            alternatives.append("Standalone")
+            replacements.append(Chem.MolToSmiles(STANDALONE[label]))
         rows.append(
             {
                 "abbreviation": label,

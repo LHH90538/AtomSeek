@@ -2,7 +2,7 @@
 
 import torch
 from .model import repeat_vocabulary
-from .schema import BACKGROUND_CLASS, LABEL_CLASS, ELEMENTS, MARKERS, canonicalize
+from .schema import BACKGROUND_CLASS, LABEL_CLASS, ELEMENTS, MARKERS, canonicalize, decode_label
 from .registry import class_mapping, BONDS
 
 
@@ -56,7 +56,7 @@ def decode_batch(
                 node_condition_scale=node_condition_scale,
             )
             for position, text in zip(text_positions, decoded):
-                symbols[position] = "[" + text["text"] + "]" if text["status"] == "ok" else None
+                symbols[position] = decode_label(text["text"]) if text["status"] == "ok" else None
                 text_confidence.append(text["confidence"])
         if any(s is None for s in symbols):
             results.append(
