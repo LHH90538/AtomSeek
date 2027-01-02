@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("_compat_molecular_base", ROOT / "molecular.py")
 base = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(base)
-VERSION = "molecular-compat-unified-table-v6"
+VERSION = "molecular-compat-unified-table-v7"
 VARIABLE = re.compile(r"(?:Ar(?:\d+|'+)?|R(?:\d+|'+)?|[XYZ]\d*)")
 TABLE_PATH = ROOT / "resources/abbreviations.json"
 TABLE = json.loads(TABLE_PATH.read_text(encoding="utf-8"))
@@ -54,6 +54,7 @@ for row in TABLE["groups"]:
     ):
         raise ValueError("Invalid external bond orders")
     entry = dict(
+        preserve_unmatched=row.get("preserve_unmatched", False),
         labels=row["aliases"],
         attachment_smiles=row["smiles"],
         external_degrees=degrees,
@@ -155,11 +156,18 @@ def variable_match(label):
 
 
 @lru_cache(maxsize=2048)
-def variable_definition(label):
+def variable_definition(label, orders_hint=()):
     match = variable_match(label)
     if match is None:
         raise KeyError(label)
     row, captures = match
+    # Terminal NR2 carries two R groups. At a bridge or an imine the
+    # same printed 2 can identify the single substituent R2.
+    if "indexed_variant" in row:
+        if list(orders_hint) in row["indexed_variant"]["external_bond_orders"]:
+            row = row["indexed_variant"]
+        else:
+            captures = dict(captures, v=captures["v"].removesuffix(row["strip_multiplier"]))
     with rdBase.BlockLogs():
         m = Chem.MolFromSmiles(row["smiles"])
     if m is None:
@@ -204,14 +212,42 @@ base.RULE_PATH = TABLE_PATH
 base.aliases = all_aliases
 
 
+METALS = (
+    {3, 4, 11, 12, 13, 19, 20, 31, 37, 38, 49, 50, 55, 56, 81, 82, 83, 87, 88}
+    | set(range(21, 31))
+    | set(range(39, 49))
+    | set(range(57, 81))
+    | set(range(89, 113))
+)
+
+
 def expand(rw, index, label, positions=None):
-    (frag, root), entry = (
-        (EXTRAS[label], POLICIES[label]) if label in EXTRAS else variable_definition(label)
-    )
     touch = list(rw.GetAtomWithIdx(index).GetBonds())
-    if sorted(b.GetBondTypeAsDouble() for b in touch) not in [
-        sorted(v) for v in entry["external_bond_orders"]
-    ]:
+    orders = sorted(b.GetBondTypeAsDouble() for b in touch)
+    (frag, root), entry = (
+        (EXTRAS[label], POLICIES[label])
+        if label in EXTRAS
+        else variable_definition(label, tuple(orders))
+    )
+    # A ligand bound to a metal may denote a donor rather than a covalent port.
+    if frag.GetAtomWithIdx(root).GetAtomicNum() == 15 and (
+        entry.get("preserve_unmatched") or label not in EXTRAS
+    ):
+        if any(
+            b.GetBondType() == Chem.BondType.DATIVE
+            or b.GetOtherAtom(rw.GetAtomWithIdx(index)).GetAtomicNum() in METALS | {0}
+            for b in touch
+        ):
+            rw.ReplaceAtom(index, base.query_atom(label))
+            return
+    if (
+        orders not in [sorted(v) for v in entry["external_bond_orders"]]
+        or any(b.GetBondType() == Chem.BondType.DATIVE for b in touch)
+        and entry.get("preserve_unmatched")
+    ):
+        if entry.get("preserve_unmatched"):
+            rw.ReplaceAtom(index, base.query_atom(label))
+            return
         raise base.ConversionError("abbreviation_external_port_mismatch:" + label)
     rw.ReplaceAtom(index, Chem.Atom(frag.GetAtomWithIdx(root)))
     mapping = {root: index}

@@ -9,7 +9,8 @@
       "aliases": [
         "1-Naph",
         "1-Naphth",
-        "1-naphthyl"
+        "1-naphthyl",
+        "1-Nap"
       ],
       "smiles": "*c1cccc2ccccc12"
     },
@@ -40,7 +41,9 @@
     {
       "aliases": [
         "2-MeC6H4",
-        "o-MeC6H4"
+        "o-MeC6H4",
+        "o-Tol",
+        "2-MePh"
       ],
       "smiles": "*c1ccccc1C"
     },
@@ -54,7 +57,8 @@
     {
       "aliases": [
         "2-Naph",
-        "2-naphthyl"
+        "2-naphthyl",
+        "2-Nap"
       ],
       "smiles": "*c1ccc2ccccc2c1"
     },
@@ -111,7 +115,9 @@
     {
       "aliases": [
         "3-MeC6H4",
-        "m-MeC6H4"
+        "m-MeC6H4",
+        "m-Tol",
+        "3-MePh"
       ],
       "smiles": "*c1cccc(C)c1"
     },
@@ -137,7 +143,8 @@
       "aliases": [
         "4-BrC6H4",
         "p-BrC6H4",
-        "p-BrPh"
+        "p-BrPh",
+        "C6H4(p-Br)"
       ],
       "smiles": "*c1ccc(Br)cc1"
     },
@@ -153,7 +160,9 @@
         "4-ClC6H4",
         "C6H4Cl-4",
         "p-ClC6H4",
-        "C6H4p-Cl"
+        "C6H4p-Cl",
+        "4-ClPh",
+        "p-ClPh"
       ],
       "smiles": "*c1ccc(Cl)cc1"
     },
@@ -213,7 +222,8 @@
     {
       "aliases": [
         "Alloc",
-        "CO2All"
+        "CO2All",
+        "CO2allyl"
       ],
       "smiles": "*C(=O)OCC=C"
     },
@@ -240,7 +250,8 @@
     },
     {
       "aliases": [
-        "Bdan"
+        "Bdan",
+        "B(dan)"
       ],
       "smiles": "*B1Nc2cccc3cccc(N1)c23"
     },
@@ -268,7 +279,8 @@
     },
     {
       "aliases": [
-        "BMIDA"
+        "BMIDA",
+        "B(MIDA)"
       ],
       "smiles": "*[B-]12OC(=O)C[N+]1(C)CC(=O)O2"
     },
@@ -328,7 +340,8 @@
       "aliases": [
         "Bu4N+",
         "TBA+",
-        "nBu4N+"
+        "nBu4N+",
+        "(n-Bu)4N+"
       ],
       "smiles": "CCCC[N+](CCCC)(CCCC)CCCC",
       "external_degrees": [
@@ -590,7 +603,12 @@
       "aliases": [
         "CO2iPr",
         "COOiPr",
-        "iPrO2C"
+        "iPrO2C",
+        "iPrOOC",
+        "CO2i-Pr",
+        "COOi-Pr",
+        "i-PrO2C",
+        "i-PrOOC"
       ],
       "smiles": "*C(=O)OC(C)C"
     },
@@ -610,7 +628,12 @@
       "aliases": [
         "CO2nBu",
         "COOnBu",
-        "nBuO2C"
+        "nBuO2C",
+        "nBuOOC",
+        "CO2n-Bu",
+        "COOn-Bu",
+        "n-BuO2C",
+        "n-BuOOC"
       ],
       "smiles": "*C(=O)OCCCC"
     },
@@ -657,7 +680,8 @@
     {
       "aliases": [
         "COO-",
-        "CO2-"
+        "CO2-",
+        "O2C-"
       ],
       "smiles": "*C(=O)[O-]"
     },
@@ -706,7 +730,8 @@
       "aliases": [
         "Cy",
         "c-C6H11",
-        "c-Hex"
+        "c-Hex",
+        "cHex"
       ],
       "smiles": "*C1CCCCC1"
     },
@@ -907,14 +932,17 @@
     },
     {
       "aliases": [
-        "Mts"
+        "Mts",
+        "SO2Mes",
+        "MesO2S"
       ],
       "smiles": "*S(=O)(=O)c1c(C)cc(C)cc1C"
     },
     {
       "aliases": [
         "N(Boc)2",
-        "Boc2N"
+        "Boc2N",
+        "NBoc2"
       ],
       "smiles": "*N(C(=O)OC(C)(C)C)C(=O)OC(C)(C)C"
     },
@@ -1416,7 +1444,8 @@
     },
     {
       "aliases": [
-        "NMe3+"
+        "NMe3+",
+        "Me3N+"
       ],
       "smiles": "*[N+](C)(C)C"
     },
@@ -1713,7 +1742,8 @@
     {
       "aliases": [
         "NPhth",
-        "PhthN"
+        "PhthN",
+        "PhtN"
       ],
       "smiles": "*N1C(=O)c2ccccc2C1=O"
     },
@@ -1785,7 +1815,8 @@
     },
     {
       "aliases": [
-        "OAll"
+        "OAll",
+        "OAllyl"
       ],
       "smiles": "*OCC=C"
     },
@@ -1976,7 +2007,8 @@
     },
     {
       "aliases": [
-        "ONf"
+        "ONf",
+        "NfO"
       ],
       "smiles": "*OS(=O)(=O)C(F)(F)C(F)(F)C(F)(F)C(F)(F)F"
     },
@@ -2390,7 +2422,8 @@
       "aliases": [
         "SiMe2Ph",
         "SiPhMe2",
-        "PhMe2Si"
+        "PhMe2Si",
+        "Me2PhSi"
       ],
       "smiles": "*[Si](C)(C)c1ccccc1"
     },
@@ -2599,7 +2632,8 @@
     },
     {
       "aliases": [
-        "Tf2N-"
+        "Tf2N-",
+        "NTf2-"
       ],
       "smiles": "[N-](S(=O)(=O)C(F)(F)F)S(=O)(=O)C(F)(F)F",
       "external_degrees": [
@@ -3189,6 +3223,361 @@
           1
         ]
       ]
+    },
+    {
+      "aliases": [
+        "13CO2H"
+      ],
+      "smiles": "*[13C](=O)O"
+    },
+    {
+      "aliases": [
+        "4-BrC6H4SO2",
+        "SO2C6H4Br-4"
+      ],
+      "smiles": "*S(=O)(=O)c1ccc(Br)cc1"
+    },
+    {
+      "aliases": [
+        "C6D5"
+      ],
+      "smiles": "*c1c([2H])c([2H])c([2H])c([2H])c1[2H]"
+    },
+    {
+      "aliases": [
+        "CF2D",
+        "DF2C"
+      ],
+      "smiles": "*C(F)(F)[2H]"
+    },
+    {
+      "aliases": [
+        "CF3CO2-",
+        "CF3COO-",
+        "TFA-"
+      ],
+      "smiles": "FC(F)(F)C(=O)[O-]",
+      "external_degrees": [
+        0
+      ],
+      "external_bond_orders": [
+        []
+      ]
+    },
+    {
+      "aliases": [
+        "CO2CH2tBu"
+      ],
+      "smiles": "*C(=O)OCC(C)(C)C"
+    },
+    {
+      "aliases": [
+        "DMSO"
+      ],
+      "smiles": "CS(C)=O",
+      "external_degrees": [
+        0
+      ],
+      "external_bond_orders": [
+        []
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "GaCl4-"
+      ],
+      "smiles": "Cl[Ga-](Cl)(Cl)Cl",
+      "external_degrees": [
+        0
+      ],
+      "external_bond_orders": [
+        []
+      ]
+    },
+    {
+      "aliases": [
+        "MeCN",
+        "CH3CN"
+      ],
+      "smiles": "CC#N",
+      "external_degrees": [
+        0
+      ],
+      "external_bond_orders": [
+        []
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "NCO2Et",
+        "EtO2CN"
+      ],
+      "smiles": "*NC(=O)OCC",
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "NCO2Me",
+        "MeO2CN"
+      ],
+      "smiles": "*NC(=O)OC",
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "NMs",
+        "MsN"
+      ],
+      "smiles": "*NS(=O)(=O)C",
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "TsN"
+      ],
+      "smiles": "*NS(=O)(=O)c1ccc(C)cc1",
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "aliases": [
+        "ONPhth",
+        "PhthNO"
+      ],
+      "smiles": "*ON1C(=O)c2ccccc2C1=O"
+    },
+    {
+      "aliases": [
+        "OSiPh3",
+        "Ph3SiO"
+      ],
+      "smiles": "*O[Si](c1ccccc1)(c1ccccc1)c1ccccc1"
+    },
+    {
+      "aliases": [
+        "P(O)Ph2",
+        "P(=O)Ph2",
+        "Ph2P(O)"
+      ],
+      "smiles": "*P(=O)(c1ccccc1)c1ccccc1"
+    },
+    {
+      "aliases": [
+        "P(OEt)2",
+        "(EtO)2P"
+      ],
+      "smiles": "*P(OCC)OCC"
+    },
+    {
+      "aliases": [
+        "P(OMe)2",
+        "(MeO)2P"
+      ],
+      "smiles": "*P(OC)OC"
+    },
+    {
+      "aliases": [
+        "PCy3",
+        "Cy3P"
+      ],
+      "smiles": "*=P(C1CCCCC1)(C1CCCCC1)C1CCCCC1",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          2
+        ]
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "PEt2",
+        "Et2P"
+      ],
+      "smiles": "*P(CC)CC",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "PiPr2",
+        "iPr2P",
+        "P(iPr)2",
+        "(iPr)2P",
+        "P(i-Pr)2",
+        "(i-Pr)2P"
+      ],
+      "smiles": "*P(C(C)C)C(C)C",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "PMe2",
+        "Me2P"
+      ],
+      "smiles": "*P(C)C",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "PMe3",
+        "Me3P"
+      ],
+      "smiles": "*=P(C)(C)C",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          2
+        ]
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "PPh3",
+        "Ph3P"
+      ],
+      "smiles": "*=P(c1ccccc1)(c1ccccc1)c1ccccc1",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          2
+        ]
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "PtBu2",
+        "tBu2P",
+        "P(tBu)2",
+        "(tBu)2P",
+        "P(t-Bu)2",
+        "(t-Bu)2P"
+      ],
+      "smiles": "*P(C(C)(C)C)C(C)(C)C",
+      "external_degrees": [
+        1
+      ],
+      "external_bond_orders": [
+        [
+          1
+        ]
+      ],
+      "preserve_unmatched": true
+    },
+    {
+      "aliases": [
+        "SiHPh2",
+        "Ph2HSi"
+      ],
+      "smiles": "*[SiH](c1ccccc1)c1ccccc1"
+    },
+    {
+      "aliases": [
+        "SiPh3",
+        "Ph3Si"
+      ],
+      "smiles": "*[Si](c1ccccc1)(c1ccccc1)c1ccccc1"
+    },
+    {
+      "aliases": [
+        "SO3-",
+        "O3S-"
+      ],
+      "smiles": "*S(=O)(=O)[O-]"
+    },
+    {
+      "aliases": [
+        "THF",
+        "thf"
+      ],
+      "smiles": "C1CCOC1",
+      "external_degrees": [
+        0
+      ],
+      "external_bond_orders": [
+        []
+      ],
+      "preserve_unmatched": true
     }
   ],
   "variable_groups": [
@@ -3301,6 +3690,421 @@
       "query_labels": {
         "1": "{ar}",
         "2": "{ar}"
+      }
+    },
+    {
+      "patterns": [
+        "O(?P<v>Ar(?:\\d+|'+)?)",
+        "(?P<v>Ar(?:\\d+|'+)?)O"
+      ],
+      "examples": [
+        "OAr",
+        "ArO"
+      ],
+      "smiles": "*O[*:1]",
+      "query_labels": {
+        "1": "{v}"
+      }
+    },
+    {
+      "patterns": [
+        "S(?P<v>Ar(?:\\d+|'+)?)",
+        "(?P<v>Ar(?:\\d+|'+)?)S"
+      ],
+      "examples": [
+        "SAr",
+        "ArS"
+      ],
+      "smiles": "*S[*:1]",
+      "query_labels": {
+        "1": "{v}"
+      }
+    },
+    {
+      "patterns": [
+        "NH(?P<v>Ar(?:\\d+|'+)?)",
+        "(?P<v>Ar(?:\\d+|'+)?)HN"
+      ],
+      "examples": [
+        "NHAr",
+        "ArHN"
+      ],
+      "smiles": "*[NH][*:1]",
+      "query_labels": {
+        "1": "{v}"
+      }
+    },
+    {
+      "patterns": [
+        "(?:COO|CO2)(?P<v>Ar(?:\\d+|'+)?)",
+        "(?P<v>Ar(?:\\d+|'+)?)(?:OOC|O2C)"
+      ],
+      "examples": [
+        "CO2Ar",
+        "ArO2C"
+      ],
+      "smiles": "*C(=O)O[*:1]",
+      "query_labels": {
+        "1": "{v}"
+      }
+    },
+    {
+      "patterns": [
+        "Se(?P<v>R(?:\\d+|'+)?|Ar(?:\\d+|'+)?)",
+        "(?P<v>R(?:\\d+|'+)?|Ar(?:\\d+|'+)?)Se"
+      ],
+      "examples": [
+        "SeR",
+        "RSe"
+      ],
+      "smiles": "*[Se][*:1]",
+      "query_labels": {
+        "1": "{v}"
+      }
+    },
+    {
+      "patterns": [
+        "SO2(?P<v>R(?:\\d+|'+)?|Ar(?:\\d+|'+)?)",
+        "(?P<v>R(?:\\d+|'+)?|Ar(?:\\d+|'+)?)O2S"
+      ],
+      "examples": [
+        "SO2R",
+        "RO2S"
+      ],
+      "smiles": "*S(=O)(=O)[*:1]",
+      "query_labels": {
+        "1": "{v}"
+      }
+    },
+    {
+      "patterns": [
+        "NHSO2(?P<v>R(?:\\d+|'+)?|Ar(?:\\d+|'+)?)",
+        "(?P<v>R(?:\\d+|'+)?|Ar(?:\\d+|'+)?)O2SHN"
+      ],
+      "examples": [
+        "NHSO2R",
+        "R1O2SHN"
+      ],
+      "smiles": "*NS(=O)(=O)[*:1]",
+      "query_labels": {
+        "1": "{v}"
+      }
+    },
+    {
+      "patterns": [
+        "CONH(?P<v>R(?:\\d+|'+)?|Ar(?:\\d+|'+)?)",
+        "(?P<v>R(?:\\d+|'+)?|Ar(?:\\d+|'+)?)HNOC"
+      ],
+      "examples": [
+        "CONHR",
+        "RHNOC"
+      ],
+      "smiles": "*C(=O)N[*:1]",
+      "query_labels": {
+        "1": "{v}"
+      }
+    },
+    {
+      "patterns": [
+        "NHCO(?P<v>R(?:\\d+|'+)?|Ar(?:\\d+|'+)?)",
+        "(?P<v>R(?:\\d+|'+)?|Ar(?:\\d+|'+)?)COHN"
+      ],
+      "examples": [
+        "NHCOR",
+        "RCOHN"
+      ],
+      "smiles": "*NC(=O)[*:1]",
+      "query_labels": {
+        "1": "{v}"
+      }
+    },
+    {
+      "patterns": [
+        "CF2(?P<v>R(?:\\d+|'+)?|Ar(?:\\d+|'+)?)",
+        "(?P<v>R(?:\\d+|'+)?|Ar(?:\\d+|'+)?)F2C"
+      ],
+      "examples": [
+        "CF2R",
+        "RF2C"
+      ],
+      "smiles": "*C(F)(F)[*:1]",
+      "query_labels": {
+        "1": "{v}"
+      }
+    },
+    {
+      "patterns": [
+        "OC(?:O|\\(O\\))(?P<v>R(?:\\d+|'+)?|Ar(?:\\d+|'+)?)"
+      ],
+      "examples": [
+        "OC(O)R"
+      ],
+      "smiles": "*OC(=O)[*:1]",
+      "query_labels": {
+        "1": "{v}"
+      }
+    },
+    {
+      "patterns": [
+        "N(?P<a>R(?:\\d+|'+)?)(?P<b>R(?:\\d+|'+)?)",
+        "N\\((?P<a>R(?:\\d+|'+)?)\\)(?P<b>R(?:\\d+|'+)?)"
+      ],
+      "examples": [
+        "NR1R2",
+        "NR'R''",
+        "N(R1)R2"
+      ],
+      "smiles": "*N([*:1])[*:2]",
+      "query_labels": {
+        "1": "{a}",
+        "2": "{b}"
+      }
+    },
+    {
+      "patterns": [
+        "Si(?P<v>R'*|Ar'*)3",
+        "(?P<v>R'*|Ar'*)3Si"
+      ],
+      "examples": [
+        "SiR3",
+        "R3Si"
+      ],
+      "smiles": "*[Si]([*:1])([*:2])[*:3]",
+      "query_labels": {
+        "1": "{v}",
+        "2": "{v}",
+        "3": "{v}"
+      }
+    },
+    {
+      "patterns": [
+        "OSi(?P<v>R'*|Ar'*)3",
+        "(?P<v>R'*|Ar'*)3SiO"
+      ],
+      "examples": [
+        "OSiR3",
+        "R3SiO"
+      ],
+      "smiles": "*O[Si]([*:1])([*:2])[*:3]",
+      "query_labels": {
+        "1": "{v}",
+        "2": "{v}",
+        "3": "{v}"
+      }
+    },
+    {
+      "patterns": [
+        "Ge(?P<v>R'*|Ar'*)3",
+        "(?P<v>R'*|Ar'*)3Ge"
+      ],
+      "examples": [
+        "GeR3",
+        "R3Ge"
+      ],
+      "smiles": "*[Ge]([*:1])([*:2])[*:3]",
+      "query_labels": {
+        "1": "{v}",
+        "2": "{v}",
+        "3": "{v}"
+      }
+    },
+    {
+      "patterns": [
+        "B\\(O(?P<v>R(?:\\d+|'+)?|Ar(?:\\d+|'+)?)\\)2",
+        "\\((?P<v>R(?:\\d+|'+)?|Ar(?:\\d+|'+)?)O\\)2B"
+      ],
+      "examples": [
+        "B(OR)2",
+        "(RO)2B"
+      ],
+      "smiles": "*B(O[*:1])O[*:2]",
+      "query_labels": {
+        "1": "{v}",
+        "2": "{v}"
+      }
+    },
+    {
+      "patterns": [
+        "P\\(O\\)\\(O(?P<v>R(?:\\d+|'+)?|Ar(?:\\d+|'+)?)\\)2",
+        "\\((?P<v>R(?:\\d+|'+)?|Ar(?:\\d+|'+)?)O\\)2P\\(O\\)"
+      ],
+      "examples": [
+        "P(O)(OR)2",
+        "(RO)2P(O)"
+      ],
+      "smiles": "*P(=O)(O[*:1])O[*:2]",
+      "query_labels": {
+        "1": "{v}",
+        "2": "{v}"
+      }
+    },
+    {
+      "patterns": [
+        "N(?P<v>R(?:2|'+2))",
+        "(?P<v>R(?:2|'+2))N"
+      ],
+      "examples": [
+        "NR2",
+        "R2N"
+      ],
+      "smiles": "*N([*:1])[*:2]",
+      "query_labels": {
+        "1": "{v}",
+        "2": "{v}"
+      },
+      "strip_multiplier": "2",
+      "indexed_variant": {
+        "smiles": "*N[*:1]",
+        "query_labels": {
+          "1": "{v}"
+        },
+        "external_degrees": [
+          1,
+          2
+        ],
+        "external_bond_orders": [
+          [
+            2
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "patterns": [
+        "P(?P<v>R(?:2|'+2)|Ar(?:2|'+2))",
+        "(?P<v>R(?:2|'+2)|Ar(?:2|'+2))P"
+      ],
+      "examples": [
+        "PR2",
+        "R2P"
+      ],
+      "smiles": "*P([*:1])[*:2]",
+      "query_labels": {
+        "1": "{v}",
+        "2": "{v}"
+      },
+      "strip_multiplier": "2",
+      "indexed_variant": {
+        "smiles": "*P[*:1]",
+        "query_labels": {
+          "1": "{v}"
+        },
+        "external_degrees": [
+          1,
+          2
+        ],
+        "external_bond_orders": [
+          [
+            2
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "patterns": [
+        "N(?P<v>R(?!2$|'+2$)(?:\\d+|'+)?)",
+        "(?P<v>R(?!2N$|'+2N$)(?:\\d+|'+)?)N"
+      ],
+      "examples": [
+        "NR",
+        "NR1",
+        "RN",
+        "R1N"
+      ],
+      "smiles": "*N[*:1]",
+      "query_labels": {
+        "1": "{v}"
+      },
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "patterns": [
+        "NC(?:O|\\(O\\))(?P<v>R(?:\\d+|'+)?|Ar(?:\\d+|'+)?)",
+        "(?P<v>R(?:\\d+|'+)?|Ar(?:\\d+|'+)?)CON"
+      ],
+      "examples": [
+        "NCOR",
+        "RCON"
+      ],
+      "smiles": "*NC(=O)[*:1]",
+      "query_labels": {
+        "1": "{v}"
+      },
+      "external_degrees": [
+        1,
+        2
+      ],
+      "external_bond_orders": [
+        [
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "patterns": [
+        "B(?P<v>R\\x27*|Ar\\x27*)2",
+        "(?P<v>R\\x27*|Ar\\x27*)2B"
+      ],
+      "examples": [
+        "BR2",
+        "R2B"
+      ],
+      "smiles": "*B([*:1])[*:2]",
+      "query_labels": {
+        "1": "{v}",
+        "2": "{v}"
+      }
+    },
+    {
+      "patterns": [
+        "C\\(O\\)(?P<v>R(?:\\d+|'+)?|Ar(?:\\d+|'+)?)",
+        "(?P<v>R(?:\\d+|'+)?|Ar(?:\\d+|'+)?)C\\(O\\)"
+      ],
+      "examples": [
+        "C(O)R",
+        "RC(O)"
+      ],
+      "smiles": "*C(=O)[*:1]",
+      "query_labels": {
+        "1": "{v}"
+      }
+    },
+    {
+      "patterns": [
+        "O2C(?P<v>R(?:\\d+|'+)?|Ar(?:\\d+|'+)?)",
+        "(?P<v>R(?:\\d+|'+)?|Ar(?:\\d+|'+)?)CO2"
+      ],
+      "examples": [
+        "O2CAr",
+        "ArCO2"
+      ],
+      "smiles": "*OC(=O)[*:1]",
+      "query_labels": {
+        "1": "{v}"
       }
     }
   ],

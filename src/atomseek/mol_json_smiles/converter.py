@@ -12,7 +12,7 @@ from . import condensed
 from .repeats import normalize_numeric_counts, expand_numeric_repeats, MAX_ATOMS as MAX_REPEAT_ATOMS
 
 base = compat.base
-VERSION = "atomseek-main-aligned-20261221"
+VERSION = "atomseek-aliases-20270102"
 FROZEN = dict(compat.all_aliases())
 # The long grammar shares fixed fragments, variable templates and identity
 # allocation with the short-label converter, including two-port bridges.
@@ -419,7 +419,12 @@ def from_mol_json(
         inferred_type8_count = sum(e["status"] == "inferred" for e in bold_records)
         result.update(
             converter_version=VERSION,
-            abbreviations_expanded=[s for i, s in expansions],
+            abbreviations_expanded=[
+                s for i, s in expansions if rw.GetAtomWithIdx(i).GetAtomicNum() != 0
+            ],
+            abbreviations_preserved=[
+                s for i, s in expansions if rw.GetAtomWithIdx(i).GetAtomicNum() == 0
+            ],
             condensed_parses=copy.deepcopy(LOCAL.parses),
             unresolved_condensed_groups=copy.deepcopy(LOCAL.unresolved),
             type13_interpretations=records,
