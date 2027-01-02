@@ -33,7 +33,7 @@ from swin_mol_json.schema import validate
 
 from .mol_json_smiles.graph_postprocessing import keep_isolated_prediction
 
-ISOLATED_VERSION = "prediction-isolated-captions-v4"
+ISOLATED_VERSION = "prediction-isolated-captions-v5"
 
 
 def prune(graph):
@@ -96,7 +96,7 @@ def after_dedup(graph, info):
 from swin_mol_json.soft_adaptive import deduplicate as adaptive_deduplicate
 from swin_mol_json.soft import deduplicate as fixed_deduplicate
 
-VERSION = "display-dedup-neutral-metal-isolated-captions-preserve-bonds-v5"
+VERSION = "display-dedup-neutral-metal-isolated-captions-preserve-bonds-v6"
 
 
 def final_display_graph(graph, image_size, molecular=False):

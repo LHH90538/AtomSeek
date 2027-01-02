@@ -84,3 +84,21 @@ class IsolatedPredictions(unittest.TestCase):
                 g["bonds"] = [[0, 1, 1]]
             with self.assertRaises(ValueError):
                 convert(g)
+
+    def test_numbered_residue_captions(self):
+        captions = ["Proe", "Pro5", "Pro⁵", "Pro5′", "D-Phe4'", "D-Phe⁴", "Val1",
+                    "Orn²", "Leu3", "D-Pro4", "Val¹′", "i+2", "i+1"]
+        g = graph(["C", "O"] + ["[" + label + "]" for label in captions])
+        g["bonds"] = [[0, 1, 1]]
+        source = deepcopy(g)
+        cleaned, info = final_display_graph(g, [768, 768])
+        self.assertEqual(cleaned["symbols"], ["C", "O"])
+        self.assertEqual(info["isolated_ch"]["removed_nodes"], len(captions))
+        self.assertEqual(convert(g)["canonical_smiles"], "CO")
+        self.assertEqual(g, source)
+
+    def test_residue_guardrails(self):
+        g = graph(["C", "[Proe]", "[Pro5]", "[Proline]", "[ProEt]", "[Pro+]",
+                   "[I+2]", "[HCl]", "2[Cl-]", "[TFA]", "[Ornithine]", "[Unknown]"])
+        g.update(bonds=[[0, 1, 1]], brackets=[dict(atoms=[2], repeat="n")])
+        self.assertEqual(prune(g)[0], g)

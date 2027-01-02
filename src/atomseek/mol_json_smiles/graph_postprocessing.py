@@ -53,9 +53,17 @@ def standalone_component(symbol, charge=None):
 
 # Prediction cleanup is a denylist. Unknown isolated labels are meaningful until
 # shown otherwise; inability to generate a structure is not grounds to drop them.
+# Residue indices may be printed as superscripts or followed by a prime.
+# Match whole captions only: never discard arbitrary labels beginning with Pro.
 RESIDUE_CAPTION = re.compile(
-    r"(?:[LD]-)?(?:Ala|Arg|Asn|Asp|Cys|Gln|Glu|Gly|His|Ile|Leu|Lys|Met|Phe|Pro|Ser|Thr|Trp|Tyr|Val)(?:I{1,3}|IV|V)?"
+    r"(?:[LD][-‐‑–])?(?:Ala|Arg|Asn|Asp|Cys|Gln|Glu|Gly|His|Ile|Leu|Lys|Met|Orn|Phe|Pro|Ser|Thr|Trp|Tyr|Val)"
+    r"(?:I{1,3}|IV|V|\^?[0-9⁰¹²³⁴⁵⁶⁷⁸⁹]+)?['′’″]{0,2}"
 )
+# In the cyclic peptide example the superscript in Pro⁵ was read as "e".
+RESIDUE_MISREAD = re.compile(r"(?:[LD][-‐‑–])?Proe['′’″]?")
+SEQUENCE_OFFSET = re.compile(r"i\s*[+−-]\s*[0-9]+")
+
+
 OUTER = re.compile(r"([1-9][0-9]*)\[([^\s\[\]]+)\]")
 LEGACY = re.compile(r"\[([1-9][0-9]*)(HCl|ClH|HBr|BrH|HF|FH|HI|IH|BF4-|TFA)\]")
 
@@ -66,7 +74,9 @@ def keep_isolated_prediction(symbol):
     text = symbol[1:-1] if symbol.startswith("[") and symbol.endswith("]") else symbol
     return not (
         text in {"C", "H", "O", "N", "1-Pd(I)", "cis", "trans"}
-        or RESIDUE_CAPTION.fullmatch(text)
+        or RESIDUE_CAPTION.fullmatch(text.strip())
+        or RESIDUE_MISREAD.fullmatch(text.strip())
+        or SEQUENCE_OFFSET.fullmatch(text.strip())
         or re.fullmatch(r"[0-9]+", text)
     )
 
