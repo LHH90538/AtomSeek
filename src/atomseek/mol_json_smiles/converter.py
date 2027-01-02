@@ -308,10 +308,14 @@ def from_mol_json(
         expansions = []
         width, height = image_size
         from .graph_postprocessing import component_inputs, component_atom
+
         nodes, attached = component_inputs(graph, MAX_REPEAT_ATOMS)
         for i, (symbol, (x, y)) in enumerate(nodes):
-            atom, alias = (base.atom_for_symbol(symbol) if i in attached else
-                           component_atom(symbol, base, FROZEN, len(nodes) == 1))
+            atom, alias = (
+                base.atom_for_symbol(symbol)
+                if i in attached
+                else component_atom(symbol, base, FROZEN, len(nodes) == 1)
+            )
             rw.AddAtom(atom)
             positions[i] = (x * width / 1000.0, -y * height / 1000.0, 0.0)
             if alias:

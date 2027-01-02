@@ -222,8 +222,9 @@ METALS = (
 
 
 # A label such as TFA or PPh3 can also have a different bonded template.
-STANDALONE = {key: Chem.MolFromSmiles(smiles)
-              for key, smiles in TABLE.get("standalone_variants", {}).items()}
+STANDALONE = {
+    key: Chem.MolFromSmiles(smiles) for key, smiles in TABLE.get("standalone_variants", {}).items()
+}
 for _fragment in STANDALONE.values():
     rdDepictor.Compute2DCoords(_fragment)
 

@@ -7,12 +7,18 @@ from atomseek.mol_json_smiles import from_mol_json as convert
 
 
 def graph(symbols):
-    return dict(symbols=symbols, coords=[[50 * (i % 18), 50 * (i // 18)] for i in range(len(symbols))], bonds=[])
+    return dict(
+        symbols=symbols,
+        coords=[[50 * (i % 18), 50 * (i // 18)] for i in range(len(symbols))],
+        bonds=[],
+    )
 
 
 class IsolatedPredictions(unittest.TestCase):
     def test_annotations(self):
-        g = graph(["[Phe]", "C", "[Gln]", "[L-Tyr]", "[1-Pd(I)]", "O", "[Phe]", "[cis]", "[trans]", "H"])
+        g = graph(
+            ["[Phe]", "C", "[Gln]", "[L-Tyr]", "[1-Pd(I)]", "O", "[Phe]", "[cis]", "[trans]", "H"]
+        )
         g.update(bonds=[[5, 1, 5], [1, 6, 8]], brackets=[dict(atoms=[9], repeat="n")])
         original = deepcopy(g)
         for molecular in (True, False):
@@ -31,7 +37,9 @@ class IsolatedPredictions(unittest.TestCase):
         self.assertEqual(prune(g)[0], g)
 
     def test_ions(self):
-        g = graph(["[K+]", "[Cl-]", "[Fe3+]", "[35Cl-]", "[NH4+]", "[OH-]", "[BF4-]", "[NO3-]", "[HCl]"])
+        g = graph(
+            ["[K+]", "[Cl-]", "[Fe3+]", "[35Cl-]", "[NH4+]", "[OH-]", "[BF4-]", "[NO3-]", "[HCl]"]
+        )
         self.assertEqual(prune(g)[0], g)
         self.assertEqual(convert(g)["removed_disallowed_isolated_nodes"], [])
         self.assertEqual(convert(graph(["[NH4+]"]))["canonical_smiles"], "[NH4+]")
@@ -60,8 +68,10 @@ class IsolatedPredictions(unittest.TestCase):
             original = deepcopy(g)
             self.assertEqual(prune(g)[0], g)
             result = convert(g)
-            self.assertCountEqual(result["canonical_smiles"].split("."),
-                                  ["CC", "Cl", "Cl", "[35Cl-]", "[2H]", "[13C]"])
+            self.assertCountEqual(
+                result["canonical_smiles"].split("."),
+                ["CC", "Cl", "Cl", "[35Cl-]", "[2H]", "[13C]"],
+            )
             self.assertEqual(g, original)
         self.assertEqual(convert(graph(["3[NH4+]", "3[Cl-]"]))["fragments"], 6)
         self.assertEqual(convert(graph(["2[BF4-]"]))["formal_charge"], -2)
@@ -86,8 +96,20 @@ class IsolatedPredictions(unittest.TestCase):
                 convert(g)
 
     def test_numbered_residue_captions(self):
-        captions = ["Pro5", "Pro⁵", "Pro5′", "D-Phe4'", "D-Phe⁴", "Val1",
-                    "Orn²", "Leu3", "D-Pro4", "Val¹′", "i+2", "i+1"]
+        captions = [
+            "Pro5",
+            "Pro⁵",
+            "Pro5′",
+            "D-Phe4'",
+            "D-Phe⁴",
+            "Val1",
+            "Orn²",
+            "Leu3",
+            "D-Pro4",
+            "Val¹′",
+            "i+2",
+            "i+1",
+        ]
         g = graph(["C", "O"] + ["[" + label + "]" for label in captions])
         g["bonds"] = [[0, 1, 1]]
         source = deepcopy(g)
@@ -100,15 +122,22 @@ class IsolatedPredictions(unittest.TestCase):
     def test_parse_or_table_independent_of_scaffold(self):
         dropped = ["[Proe]", "[Unlisted]", "[L-Phe]", "[Caption]", "2[Unlisted]"]
         kept = ["[Mes]", "[HCl]", "[35Cl-]", "2[Cl-]", "[CH3CH2CH2OH]", "[R2]", "[Co(CO)4]"]
-        for atoms, bonds in [(["C", "O"], [[0, 1, 1]]),
-                             (["O", "C", "N", "C", "C", "O", "N"],
-                              [[0, 1, 2], [1, 2, 1], [2, 3, 1], [3, 4, 1], [4, 5, 2], [4, 6, 1]])]:
+        for atoms, bonds in [
+            (["C", "O"], [[0, 1, 1]]),
+            (
+                ["O", "C", "N", "C", "C", "O", "N"],
+                [[0, 1, 2], [1, 2, 1], [2, 3, 1], [3, 4, 1], [4, 5, 2], [4, 6, 1]],
+            ),
+        ]:
             g = graph(atoms + dropped + kept)
             g["bonds"] = bonds
             before = deepcopy(g)
             cleaned, info = final_display_graph(g, [768, 768])
             self.assertEqual(cleaned["symbols"], atoms + kept)
-            self.assertEqual(convert(g)["removed_disallowed_isolated_nodes"], info["isolated_ch"]["removed_raw_indices"])
+            self.assertEqual(
+                convert(g)["removed_disallowed_isolated_nodes"],
+                info["isolated_ch"]["removed_raw_indices"],
+            )
             self.assertEqual(g, before)
 
     def test_closed_formula_and_unknown_only(self):

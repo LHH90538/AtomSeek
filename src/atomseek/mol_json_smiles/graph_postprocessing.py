@@ -40,7 +40,6 @@ def standalone_aliases():
     return frozenset(allowed | set(table.get("standalone_variants", {})))
 
 
-
 def standalone_component(symbol, charge=None):
     """Accept zero-port aliases and explicitly charged components, including NH4+."""
     text = symbol[1:-1] if symbol.startswith("[") and symbol.endswith("]") else symbol
@@ -71,7 +70,10 @@ def recognized_component(symbol):
         return True
     # Elemental formulas identify components even when connectivity is ambiguous.
     if re.fullmatch(r"\d*(?:[A-Z][a-z]?\d*|\((?:[A-Z][a-z]?\d*)+\)\d*)+•{0,2}", text):
-        if all(element in ATOMIC_SYMBOLS or compat.VARIABLE.fullmatch(element) for element in re.findall(r"[A-Z][a-z]?", text)):
+        if all(
+            element in ATOMIC_SYMBOLS or compat.VARIABLE.fullmatch(element)
+            for element in re.findall(r"[A-Z][a-z]?", text)
+        ):
             return True
     return condensed.component_fragment(text) is not None
 
@@ -128,6 +130,7 @@ def component_atom(symbol, base, table, strict_ports):
     if is_single_atom_ion(symbol) or re.fullmatch(r"\d*[A-Z][a-z]?•{1,2}", text):
         return base.atom_for_symbol("[" + text + "]")
     from . import condensed, compat
+
     if text not in table and not compat.variable_match(text):
         fragment = condensed.component_fragment(text)
         if fragment is not None and not fragment.ports:
