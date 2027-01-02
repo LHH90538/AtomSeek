@@ -12,7 +12,7 @@ from . import condensed
 from .repeats import normalize_numeric_counts, expand_numeric_repeats, MAX_ATOMS as MAX_REPEAT_ATOMS
 
 base = compat.base
-VERSION = "atomseek-residue-captions-20270102"
+VERSION = "atomseek-peptide-context-20270102"
 FROZEN = dict(compat.all_aliases())
 # The long grammar shares fixed fragments, variable templates and identity
 # allocation with the short-label converter, including two-port bridges.

@@ -2,6 +2,7 @@
 
 import copy, json, re
 from functools import lru_cache
+from math import dist
 from rdkit import Chem
 
 ATOMIC_SYMBOLS = frozenset(Chem.GetPeriodicTable().GetElementSymbol(i) for i in range(1, 119)) | {
@@ -51,34 +52,84 @@ def standalone_component(symbol, charge=None):
     return bool(re.search(r"[A-Z]", text) and re.search(r"[+−-](?:[1-9]\d*)?$", text))
 
 
-# Prediction cleanup is a denylist. Unknown isolated labels are meaningful until
-# shown otherwise; inability to generate a structure is not grounds to drop them.
-# Residue indices may be printed as superscripts or followed by a prime.
-# Match whole captions only: never discard arbitrary labels beginning with Pro.
-RESIDUE_CAPTION = re.compile(
-    r"(?:[LD][-‐‑–])?(?:Ala|Arg|Asn|Asp|Cys|Gln|Glu|Gly|His|Ile|Leu|Lys|Met|Orn|Phe|Pro|Ser|Thr|Trp|Tyr|Val)"
-    r"(?:I{1,3}|IV|V|\^?[0-9⁰¹²³⁴⁵⁶⁷⁸⁹]+)?['′’″]{0,2}"
-)
-# In the cyclic peptide example the superscript in Pro⁵ was read as "e".
-RESIDUE_MISREAD = re.compile(r"(?:[LD][-‐‑–])?Proe['′’″]?")
-SEQUENCE_OFFSET = re.compile(r"i\s*[+−-]\s*[0-9]+")
-
-
 OUTER = re.compile(r"([1-9][0-9]*)\[([^\s\[\]]+)\]")
 LEGACY = re.compile(r"\[([1-9][0-9]*)(HCl|ClH|HBr|BrH|HF|FH|HI|IH|BF4-|TFA)\]")
 
 
-def keep_isolated_prediction(symbol):
-    if OUTER.fullmatch(symbol) or standalone_component(symbol):
-        return True
-    text = symbol[1:-1] if symbol.startswith("[") and symbol.endswith("]") else symbol
-    return not (
-        text in {"C", "H", "O", "N", "1-Pd(I)", "cis", "trans"}
-        or RESIDUE_CAPTION.fullmatch(text.strip())
-        or RESIDUE_MISREAD.fullmatch(text.strip())
-        or SEQUENCE_OFFSET.fullmatch(text.strip())
-        or re.fullmatch(r"[0-9]+", text)
-    )
+# Keep the vocabulary independent of OCR errors. Normalize printed residue
+# indices and stereochemical prefixes, not chemical labels in the graph.
+RESIDUES = frozenset(
+    "Ala Arg Asn Asp Cys Gln Glu Gly His Ile Leu Lys Met Orn Phe Pro Ser Thr Trp Tyr Val".split()
+)
+RESIDUE_CAPTION = re.compile(
+    r"(?:[LD][-‐‑–])?([A-Z][a-z]{2,3})(?:I{1,3}|IV|V|\^?[0-9⁰¹²³⁴⁵⁶⁷⁸⁹]+)?['′’″]{0,2}"
+)
+SEQUENCE_OFFSET = re.compile(r"i\s*[+−-]\s*[0-9]+")
+
+
+def _near_residue(word):
+    # One substitution or an extra OCR glyph. Never fuzzy-match two-letter
+    # element symbols, digits, mixed-case formulas or charge marks.
+    if len(word) == 4:
+        return any(word[:i] + word[i+1:] in RESIDUES for i in range(4))
+    return any(sum(a != b for a, b in zip(word, code)) == 1 for code in RESIDUES)
+
+
+def _peptide_sites(graph):
+    """Find alpha carbons flanked by two amides: O=C-N-Cα-C(=O)-N."""
+    atoms = [s.strip("[]") for s in graph["symbols"]]
+    adjacent = [set() for _ in atoms]
+    carbonyl = set()
+    for a, b, kind in graph["bonds"]:
+        if kind in (1, 5, 6, 8, 13):
+            adjacent[a].add(b)
+            adjacent[b].add(a)
+        elif kind == 2 and {atoms[a], atoms[b]} == {"C", "O"}:
+            carbonyl.add(a if atoms[a] == "C" else b)
+    nitrogens = {i for i, atom in enumerate(atoms) if atom in {"N", "NH", "HN"}}
+    amides = {c for c in carbonyl if adjacent[c] & nitrogens}
+    xy = graph["coords"]
+    for c in amides:
+        for alpha in adjacent[c]:
+            if atoms[alpha] != "C" or alpha in carbonyl:
+                continue
+            for n in adjacent[alpha] & nitrogens:
+                if (adjacent[n] & amides) - {c}:
+                    span = (dist(xy[c], xy[alpha]) + dist(xy[n], xy[alpha])) / 2
+                    if span:
+                        yield xy[alpha], span
+                    break
+
+
+def isolated_annotations(graph):
+    """Share identical removal decisions between recognition and conversion."""
+    from .compat import TABLE_LABELS
+
+    used = {i for a, b, _ in graph["bonds"] for i in (a, b)}
+    used.update(i for br in graph.get("brackets", []) for i in br["atoms"])
+    charges = graph.get("charges") or [None] * len(graph["symbols"])
+    sites = None
+    for i, symbol in enumerate(graph["symbols"]):
+        if i in used or charges[i] or OUTER.fullmatch(symbol) or standalone_component(symbol):
+            continue
+        text = symbol.strip("[]").strip()
+        if text in {"C", "H", "O", "N", "1-Pd(I)", "cis", "trans"} or SEQUENCE_OFFSET.fullmatch(text) or text.isdecimal():
+            yield i
+            continue
+        match = RESIDUE_CAPTION.fullmatch(text)
+        if not match:
+            continue
+        word = match[1]
+        if word in TABLE_LABELS or text in TABLE_LABELS:
+            continue
+        if word in RESIDUES:
+            yield i
+        elif _near_residue(word):
+            if sites is None:
+                sites = list(_peptide_sites(graph))
+            # Leave uncertain text far from the peptide (e.g. another component).
+            if any(dist(graph["coords"][i], xy) <= 5 * span for xy, span in sites):
+                yield i
 
 
 def component_inputs(graph, limit):
@@ -132,16 +183,7 @@ def component_atom(symbol, base, table, strict_ports):
 
 def remove_disallowed_isolated_nodes(graph):
     """Remove only known annotations, never unresolved components or repeat members."""
-    used = {i for a, b, _ in graph["bonds"] for i in (a, b)}
-
-    used.update(i for bracket in graph.get("brackets", []) for i in bracket["atoms"])
-    charges = graph.get("charges") or [None] * len(graph["symbols"])
-    removed = {
-        i
-        for i, symbol in enumerate(graph["symbols"])
-        if i not in used
-        and not charges[i] and not keep_isolated_prediction(symbol)
-    }
+    removed = set(isolated_annotations(graph))
     result = copy.deepcopy(graph)
     if not removed:
         return result, []

@@ -86,7 +86,7 @@ class IsolatedPredictions(unittest.TestCase):
                 convert(g)
 
     def test_numbered_residue_captions(self):
-        captions = ["Proe", "Pro5", "Pro⁵", "Pro5′", "D-Phe4'", "D-Phe⁴", "Val1",
+        captions = ["Pro5", "Pro⁵", "Pro5′", "D-Phe4'", "D-Phe⁴", "Val1",
                     "Orn²", "Leu3", "D-Pro4", "Val¹′", "i+2", "i+1"]
         g = graph(["C", "O"] + ["[" + label + "]" for label in captions])
         g["bonds"] = [[0, 1, 1]]
@@ -101,4 +101,20 @@ class IsolatedPredictions(unittest.TestCase):
         g = graph(["C", "[Proe]", "[Pro5]", "[Proline]", "[ProEt]", "[Pro+]",
                    "[I+2]", "[HCl]", "2[Cl-]", "[TFA]", "[Ornithine]", "[Unknown]"])
         g.update(bonds=[[0, 1, 1]], brackets=[dict(atoms=[2], repeat="n")])
+        self.assertEqual(prune(g)[0], g)
+
+    def test_noisy_captions_need_a_nearby_peptide(self):
+        labels = ["[Proe]", "[Glne]", "[L-Vxl²]", "[D-Phec4′]"]
+        kept = ["[Mes]", "[Trt]", "[ProEt]", "[Proline]", "[TFA]", "[HCl]", "[Pro+]", "2[Cl-]", "[Glyx]"]
+        g = graph(["O", "C", "N", "C", "C", "O", "N"] + labels + kept)
+        g["bonds"] = [[0, 1, 2], [1, 2, 1], [2, 3, 5], [3, 4, 1], [4, 5, 2], [4, 6, 1]]
+        g["coords"] = [[100,100], [100,200], [200,200], [300,200], [400,200], [400,100], [500,200]]
+        g["coords"] += [[90+60*i,350] for i in range(len(labels+kept)-1)] + [[990,990]]
+        before = deepcopy(g)
+        cleaned, info = final_display_graph(g, [768, 768])
+        self.assertEqual(cleaned["symbols"], g["symbols"][:7] + kept)
+        self.assertEqual(info["isolated_ch"]["removed_raw_indices"], [7, 8, 9, 10])
+        self.assertEqual(convert(g)["removed_disallowed_isolated_nodes"], [7, 8, 9, 10])
+        self.assertEqual(g, before)
+        g["bonds"][4][2] = 1  # keep the atoms connected, break the second carbonyl
         self.assertEqual(prune(g)[0], g)

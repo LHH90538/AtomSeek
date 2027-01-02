@@ -188,38 +188,20 @@
     function layoutLabel(value,anchorIndex,center,x,y) {
       const size=fs;
       const runs=[];let cursor=0,at=0,ax=0,ay=0;
-      // Split only alkyl prefixes, never the second letter of Sn, Si, Li, etc.
-      // Keep punctuation and the original spelling for SVG text and export.
-      const prefixes=new Set();
-      for(const m of value.matchAll(/[in](?=-?(?:Pr|Bu|Pent|Hex|Hept|Oct|Non|Dec|Amyl))|[st](?=-?(?:Bu|Pent|Amyl))/g)){
-        const left=value.slice(0,m.index);
-        if(!left || /[0-9(OHNP]$|Si$/.test(left) || (left.endsWith("S") && m[0]==="t"))
-          prefixes.add(m.index);
-      }
-      const parts=value.split(/(\d+)/);
-      for(const part of parts){
-        if(!part)continue;
-        const end=at+part.length;
-        while(at<end){
-          const prefix=prefixes.has(at);
-          let stop=at+1;
-          if(!prefix)while(stop<end && !prefixes.has(stop))stop++;
-          const token=value.slice(at,stop), digit=/^\d+$/.test(token);
-          const raised=prefix || (at===0 && /^\d+[A-Z]/.test(value));
-          const script=prefix || (digit && !/^\d+-/.test(value) && !(at===0 && /^\d+\[/.test(value)));
-          const font=script?size*.68:size, offset=script?(raised?-.36:.21)*size:0;
-          const metric=measure(token,font);
-          if(at<=anchorIndex && anchorIndex<at+token.length){
-            const pre=measure(token.slice(0,anchorIndex-at),font).width;
-            const glyph=measure(value[anchorIndex],font);
-            ax=cursor+pre+(glyph.actualBoundingBoxRight-glyph.actualBoundingBoxLeft)/2;
-            // A leading raised prefix must not lower the whole label.
-            const ref=prefix?measure('B',size):glyph;
-            ay=prefix?-(ref.actualBoundingBoxAscent||size*.72)/2:offset-((glyph.actualBoundingBoxAscent||font*.72)-(glyph.actualBoundingBoxDescent||0))/2;
-          }
-          runs.push({token,font,offset,cursor,metric});
-          cursor+=metric.width;at+=token.length;
+      for(const m of value.matchAll(/\d+|[^\d]+/g)){
+        const token=m[0], digit=/^\d+$/.test(token);
+        const raised=at===0 && /^\d+[A-Z]/.test(value);
+        const script=digit && !/^\d+-/.test(value) && !(at===0 && /^\d+\[/.test(value));
+        const font=script?size*.68:size, offset=script?(raised?-.36:.21)*size:0;
+        const metric=measure(token,font);
+        if(at<=anchorIndex && anchorIndex<at+token.length){
+          const pre=measure(token.slice(0,anchorIndex-at),font).width;
+          const glyph=measure(value[anchorIndex],font);
+          ax=cursor+pre+(glyph.actualBoundingBoxRight-glyph.actualBoundingBoxLeft)/2;
+          ay=offset-((glyph.actualBoundingBoxAscent||font*.72)-(glyph.actualBoundingBoxDescent||0))/2;
         }
+        runs.push({token,font,offset,cursor,metric});
+        cursor+=metric.width;at+=token.length;
       }
       if(center)ax=cursor/2;
       const bb=[Infinity,Infinity,-Infinity,-Infinity];
@@ -579,5 +561,5 @@
     if(!Array.isArray(size)||size.length!==2||size.some(v=>!Number.isFinite(v)||v<=0))throw Error('重绘包缺少有效的原图宽高');
     return render(bundle.graph,{...options,width:size[0],height:size[1]});
   }
-  window.Carbon13=Object.freeze({render,renderBundle,validate,version:'compact-carbon-v1.3',revision:'acs-prefix-20270102',arcLayoutVersion:'adaptive-v1',genericRingVersion:'generic-ring-vertices-v2'});
+  window.Carbon13=Object.freeze({render,renderBundle,validate,version:'compact-carbon-v1.3',revision:'acs-inline-20270102',arcLayoutVersion:'adaptive-v1',genericRingVersion:'generic-ring-vertices-v2'});
 })();
