@@ -71,10 +71,10 @@ class IsolatedPredictions(unittest.TestCase):
     def test_unknown_components(self):
         g = graph(["C", "C", "[Unlisted]", "2[BArF-]", "[Rh(acac)(CO)2]", "[PF6]"])
         g["bonds"] = [[0, 1, 1]]
-        self.assertEqual(prune(g)[0], g)
+        self.assertEqual(prune(g)[0]["symbols"], ["C", "C", "2[BArF-]", "[PF6]"])
         result = convert(g)
-        self.assertEqual(result["fragments"], 6)
-        self.assertCountEqual(result["query_label_map"].values(), ["Unlisted", "BArF-", "Rh(acac)(CO)2", "PF6"])
+        self.assertEqual(result["fragments"], 4)
+        self.assertCountEqual(result["query_label_map"].values(), ["BArF-", "PF6"])
         self.assertEqual(result["formal_charge"], 0)
 
     def test_invalid_coefficients(self):
@@ -97,24 +97,26 @@ class IsolatedPredictions(unittest.TestCase):
         self.assertEqual(convert(g)["canonical_smiles"], "CO")
         self.assertEqual(g, source)
 
-    def test_residue_guardrails(self):
-        g = graph(["C", "[Proe]", "[Pro5]", "[Proline]", "[ProEt]", "[Pro+]",
-                   "[I+2]", "[HCl]", "2[Cl-]", "[TFA]", "[Ornithine]", "[Unknown]"])
-        g.update(bonds=[[0, 1, 1]], brackets=[dict(atoms=[2], repeat="n")])
-        self.assertEqual(prune(g)[0], g)
+    def test_parse_or_table_independent_of_scaffold(self):
+        dropped = ["[Proe]", "[Unlisted]", "[L-Phe]", "[Caption]", "2[Unlisted]"]
+        kept = ["[Mes]", "[HCl]", "[35Cl-]", "2[Cl-]", "[CH3CH2CH2OH]", "[R2]", "[Co(CO)4]"]
+        for atoms, bonds in [(["C", "O"], [[0, 1, 1]]),
+                             (["O", "C", "N", "C", "C", "O", "N"],
+                              [[0, 1, 2], [1, 2, 1], [2, 3, 1], [3, 4, 1], [4, 5, 2], [4, 6, 1]])]:
+            g = graph(atoms + dropped + kept)
+            g["bonds"] = bonds
+            before = deepcopy(g)
+            cleaned, info = final_display_graph(g, [768, 768])
+            self.assertEqual(cleaned["symbols"], atoms + kept)
+            self.assertEqual(convert(g)["removed_disallowed_isolated_nodes"], info["isolated_ch"]["removed_raw_indices"])
+            self.assertEqual(g, before)
 
-    def test_noisy_captions_need_a_nearby_peptide(self):
-        labels = ["[Proe]", "[Glne]", "[L-Vxl²]", "[D-Phec4′]"]
-        kept = ["[Mes]", "[Trt]", "[ProEt]", "[Proline]", "[TFA]", "[HCl]", "[Pro+]", "2[Cl-]", "[Glyx]"]
-        g = graph(["O", "C", "N", "C", "C", "O", "N"] + labels + kept)
-        g["bonds"] = [[0, 1, 2], [1, 2, 1], [2, 3, 5], [3, 4, 1], [4, 5, 2], [4, 6, 1]]
-        g["coords"] = [[100,100], [100,200], [200,200], [300,200], [400,200], [400,100], [500,200]]
-        g["coords"] += [[90+60*i,350] for i in range(len(labels+kept)-1)] + [[990,990]]
-        before = deepcopy(g)
-        cleaned, info = final_display_graph(g, [768, 768])
-        self.assertEqual(cleaned["symbols"], g["symbols"][:7] + kept)
-        self.assertEqual(info["isolated_ch"]["removed_raw_indices"], [7, 8, 9, 10])
-        self.assertEqual(convert(g)["removed_disallowed_isolated_nodes"], [7, 8, 9, 10])
-        self.assertEqual(g, before)
-        g["bonds"][4][2] = 1  # keep the atoms connected, break the second carbonyl
+    def test_closed_formula_and_unknown_only(self):
+        self.assertEqual(convert(graph(["[CH3CH2CH2OH]"]))["canonical_smiles"], "CCCO")
+        self.assertEqual(convert(graph(["[CH3OCH3]"]))["canonical_smiles"], "COC")
+        self.assertIsNone(prune(graph(["[Proe]", "[NoSuchLabel]"]))[0])
+
+    def test_bonded_and_repeat_protection(self):
+        g = graph(["C", "[Proe]", "[Unknown]"])
+        g.update(bonds=[[0, 1, 1]], brackets=[dict(atoms=[2], repeat="n")])
         self.assertEqual(prune(g)[0], g)

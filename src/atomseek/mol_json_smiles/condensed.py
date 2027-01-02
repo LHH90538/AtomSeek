@@ -173,7 +173,7 @@ class Builder:
             used[b] += t
         return [c - u for c, u in zip(self.caps, used)]
 
-    def finish(self, first, last, segments):
+    def finish(self, first, last, segments, allow_complete=False):
         deficits = self.deficits()
         ports = []
         for i, d in enumerate(deficits):
@@ -182,7 +182,7 @@ class Builder:
             if d > 2:
                 raise CondensedError("condensed_unspecified_valence")
             ports.extend([i] * int(round(d)))
-        if not 0 < len(ports) <= 2:
+        if len(ports) > 2 or (not ports and not allow_complete):
             raise CondensedError("condensed_requires_one_or_two_single_ports")
         rw = Chem.RWMol()
         for atom, cap in zip(self.atoms, self.caps):
@@ -378,7 +378,7 @@ class Parser:
         self.segments.append(self.text[start : self.i])
         return root, root
 
-    def run(self):
+    def run(self, allow_complete=False):
         first = current = None
         pending = 1
         while self.i < len(self.text):
@@ -435,15 +435,23 @@ class Parser:
             pending = 1
         if first is None:
             raise CondensedError("empty_condensed_formula")
-        return self.b.finish(first, current, self.segments)
+        return self.b.finish(first, current, self.segments, allow_complete)
 
 
 @lru_cache(maxsize=2048)
-def parse_cached(text):
+def parse_cached(text, allow_complete=False):
     try:
-        return Parser(text).run(), None
+        return Parser(text).run(allow_complete), None
     except (ValueError, RuntimeError, KeyError, IndexError) as e:
         return None, str(e)
+
+
+def component_fragment(text):
+    """Only a top-level detached label may have no open valences."""
+    text = normalize(text)
+    if not candidate(text):
+        return None
+    return parse_cached(text, allow_complete=True)[0]
 
 
 def parse_condensed(text):

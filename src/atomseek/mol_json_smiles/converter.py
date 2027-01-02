@@ -12,7 +12,7 @@ from . import condensed
 from .repeats import normalize_numeric_counts, expand_numeric_repeats, MAX_ATOMS as MAX_REPEAT_ATOMS
 
 base = compat.base
-VERSION = "atomseek-peptide-context-20270102"
+VERSION = "atomseek-parse-filter-20270102"
 FROZEN = dict(compat.all_aliases())
 # The long grammar shares fixed fragments, variable templates and identity
 # allocation with the short-label converter, including two-port bridges.
@@ -78,6 +78,8 @@ def expand_at(rw, index, label, positions=None):
     if label in FROZEN or compat.variable_match(label):
         return compat.expand(rw, index, label, positions)
     f, error = parsed(label)
+    if not rw.GetAtomWithIdx(index).GetDegree():
+        f = condensed.component_fragment(label)
     if f is None:
         raise base.ConversionError("condensed_parse_failed:" + str(error))
     touching = list(rw.GetAtomWithIdx(index).GetBonds())
@@ -96,7 +98,7 @@ def expand_at(rw, index, label, positions=None):
             neighbors = sorted(neighbors)
         else:
             raise base.ConversionError("condensed_external_orientation_ambiguous:" + label)
-    root = f.ports[0]
+    root = f.ports[0] if f.ports else f.first
     frag = f.copy_mol()
     rw.ReplaceAtom(index, Chem.Atom(frag.GetAtomWithIdx(root)))
     mapping = {root: index}
@@ -498,7 +500,7 @@ def policy():
         "condensed": "Fallback after fixed abbreviation lookup; shared table templates plus named/numbered/primed R/Ar atoms compose with explicit-H, halogen, carbonyl, branch and numeric-repeat grammar. Fixed one/two-port fragments reuse their attachment contracts. No ellipsis completion or guessed formula branching. Two different external ports require symmetry or explicit neighbor order.",
         "bold8": "With a type 13 bond anywhere in the graph, infer a solid wedge from the unique potential tetrahedral carbon endpoint when the drawing geometry supports it and it agrees with explicit stereobonds and inferred type 13. Otherwise retain a single bond.",
         "numeric_repeats": "Fixed integer Mol-JSON counts 0..256 expand only with unambiguous two-port single-bond connections, nested groups and rigid rotations preserving local stereo. Symbolic counts, partial overlap and ambiguous stereo/ports are rejected; maximum 2048 graph and expanded molecular atoms.",
-        "isolated_hydrogen": "Only known isolated captions are suppressed. Preserve unresolved labels as queries. Expand detached coefficients separately from isotopes and polymer repeats.",
+        "isolated_hydrogen": "Keep isolated ions, recognized formulas and abbreviation table entries. Remove unparsed isolated text. Expand detached coefficients separately from isotopes and polymer repeats.",
         "files": {
             name: hashlib.sha256((Path(__file__).parent / name).read_bytes()).hexdigest()
             for name in [
